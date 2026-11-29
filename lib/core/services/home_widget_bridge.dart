@@ -35,3 +35,36 @@ class HomeWidgetBridge {
   static Future<bool> requestPin(String provider) =>
       _call('requestPin', {'provider': provider});
 }
+
+/// The channel a widget settings screen uses while it runs inside the native
+/// `WidgetSettingsActivity` (placement or long press > Widget settings). Only
+/// answers inside that activity.
+class WidgetSettingsBridge {
+  const WidgetSettingsBridge._();
+
+  static const _channel = MethodChannel('com.grs.kuber/widget_config');
+
+  /// `{kind, provider, config (JSON string), editing, sdk, width, height}` for the
+  /// widget being configured, or null when not inside the activity.
+  static Future<Map<String, dynamic>?> info() async {
+    try {
+      final r = await _channel.invokeMethod<Map<Object?, Object?>>('info');
+      return r == null ? null : Map<String, dynamic>.from(r);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Saves [optionsJson] for this widget, redraws it and closes the activity.
+  static Future<void> confirm(String optionsJson) async {
+    try {
+      await _channel.invokeMethod('confirm', {'value': optionsJson});
+    } catch (_) {}
+  }
+
+  static Future<void> cancel() async {
+    try {
+      await _channel.invokeMethod('cancel');
+    } catch (_) {}
+  }
+}

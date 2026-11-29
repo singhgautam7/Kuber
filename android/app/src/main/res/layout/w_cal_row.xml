@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One week of the spending calendar. The height is set per size on Android 12+. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_cr"
+    android:layout_width="match_parent"
+    android:layout_height="24dp"
+    android:orientation="horizontal" />

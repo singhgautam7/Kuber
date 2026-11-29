@@ -5,6 +5,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/category_icon.dart';
 import '../../../shared/widgets/kuber_skeleton.dart';
 import '../../../shared/widgets/kuber_progress.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../core/utils/l10n_ext.dart';
 import '../../../core/utils/currency_formatter.dart';
@@ -106,7 +107,8 @@ class _BudgetRow extends ConsumerWidget {
       double.infinity,
     );
 
-    return Pressable(kind: PressKind.card, child: InkWell(
+    return KuberInkWell(
+      press: PressKind.card,
       onTap: category == null
           ? null
           : () {
@@ -186,6 +188,6 @@ class _BudgetRow extends ConsumerWidget {
           ],
         ),
       ),
-    ));
+    );
   }
 }

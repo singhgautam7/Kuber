@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../features/settings/screens/configure_add_transaction_screen.dart';
+import '../../features/settings/screens/import_flow_screen.dart';
 import '../../features/settings/screens/theme_screen.dart';
 import 'package:go_router/go_router.dart';
 
@@ -427,8 +429,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/history',
-                builder: (context, state) =>
-                    const ScreenEntrance(id: 'history', child: HistoryScreen()),
+                builder: (context, state) => ScreenEntrance(
+                  id: 'history',
+                  child: HistoryScreen(
+                    date: DateTime.tryParse(state.uri.queryParameters['date'] ?? ''),
+                  ),
+                ),
               ),
             ],
           ),
@@ -486,6 +492,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                         path: 'preferences',
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (_, s) => AppPreferencesScreen(highlight: _row(s)),
+                        routes: [
+                          GoRoute(
+                            path: 'add-transaction',
+                            parentNavigatorKey: rootNavigatorKey,
+                            builder: (_, _) =>
+                                const ConfigureAddTransactionScreen(),
+                          ),
+                        ],
                       ),
                       GoRoute(
                         path: 'privacy',
@@ -529,6 +543,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (_, _) => const AutomaticBackupsScreen(),
                       ),
+                      GoRoute(
+                        path: 'import',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (_, s) =>
+                            ImportFlowScreen(args: s.extra! as ImportFlowArgs),
+                      ),
                     ],
                   ),
                   GoRoute(
@@ -569,6 +589,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, state) => AskKuberScreen(
                       initialQuery: state.extra as String?,
                       draftQuery: state.uri.queryParameters['draft'],
+                      focusInput: state.uri.queryParameters['focus'] == '1',
                     ),
                   ),
                   GoRoute(

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Donut with the total in its hole; takes an equal share of a horizontal box. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_d"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_weight="1">
+    <ImageView android:id="@+id/w_img" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitCenter" />
+    <TextView android:id="@+id/w_d_center" style="@style/W.Title" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_gravity="center" android:maxLines="1" />
+</FrameLayout>

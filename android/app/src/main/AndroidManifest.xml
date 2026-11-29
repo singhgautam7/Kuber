@@ -146,6 +146,7 @@
         <!-- ==================== Home-screen widgets ==================== -->
         <receiver
             android:name=".widgets.MonthlyNetWidgetProvider"
+            android:label="@string/w_name_monthly_net"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -155,6 +156,7 @@
         </receiver>
         <receiver
             android:name=".widgets.AccountBalanceWidgetProvider"
+            android:label="@string/w_name_account_balance"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -164,6 +166,7 @@
         </receiver>
         <receiver
             android:name=".widgets.SmsImportBadgeWidgetProvider"
+            android:label="@string/w_name_sms_badge"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -173,6 +176,7 @@
         </receiver>
         <receiver
             android:name=".widgets.UpcomingEventsWidgetProvider"
+            android:label="@string/w_name_upcoming_events"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -182,6 +186,7 @@
         </receiver>
         <receiver
             android:name=".widgets.RecentTransactionsWidgetProvider"
+            android:label="@string/w_name_recent_transactions"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -190,25 +195,18 @@
                 android:resource="@xml/appwidget_recent_transactions" />
         </receiver>
         <receiver
-            android:name=".widgets.QuickActionsWidgetProvider"
+            android:name=".widgets.QuickActionsV2WidgetProvider"
+            android:label="@string/w_name_quick_actions"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_quick_actions" />
-        </receiver>
-        <receiver
-            android:name=".widgets.ChartCompactWidgetProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_chart_compact" />
+                android:resource="@xml/appwidget_quick_actions_v2" />
         </receiver>
         <receiver
             android:name=".widgets.ChartWithRangeWidgetProvider"
+            android:label="@string/w_name_trends"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -218,6 +216,7 @@
         </receiver>
         <receiver
             android:name=".widgets.CategoryDonutWidgetProvider"
+            android:label="@string/w_name_category_donut"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -227,6 +226,7 @@
         </receiver>
         <receiver
             android:name=".widgets.BudgetStatusWidgetProvider"
+            android:label="@string/w_name_budget_status"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -235,16 +235,8 @@
                 android:resource="@xml/appwidget_budget_status" />
         </receiver>
         <receiver
-            android:name=".widgets.QuickActionsExtendedWidgetProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider"
-                android:resource="@xml/appwidget_quick_actions_extended" />
-        </receiver>
-        <receiver
             android:name=".widgets.NotesWidgetProvider"
+            android:label="@string/w_name_notes"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -252,26 +244,119 @@
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/appwidget_notes" />
         </receiver>
+        <receiver
+            android:name=".widgets.AskKuberWidgetProvider"
+            android:label="@string/w_name_ask_kuber"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_ask_kuber" />
+        </receiver>
+        <receiver
+            android:name=".widgets.VoiceAddWidgetProvider"
+            android:label="@string/w_name_voice_add"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_voice_add" />
+        </receiver>
+        <receiver
+            android:name=".widgets.QuickAddWidgetProvider"
+            android:label="@string/w_name_quick_add"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_quick_add" />
+        </receiver>
+        <receiver
+            android:name=".widgets.TodaySpendingWidgetProvider"
+            android:label="@string/w_name_today_spending"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_today_spending" />
+        </receiver>
+        <receiver
+            android:name=".widgets.LedgerWidgetProvider"
+            android:label="@string/w_name_lent_borrowed"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_lent_borrowed" />
+        </receiver>
+        <receiver
+            android:name=".widgets.SpendingCalendarWidgetProvider"
+            android:label="@string/w_name_spending_calendar"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_spending_calendar" />
+        </receiver>
+        <receiver
+            android:name=".widgets.ChartCompactWidgetProvider"
+            android:label="@string/w_name_chart_compact"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_chart_compact" />
+        </receiver>
+        <receiver
+            android:name=".widgets.QuickActionsWidgetProvider"
+            android:label="@string/w_name_quick_actions_retired"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_quick_actions" />
+        </receiver>
+        <receiver
+            android:name=".widgets.QuickActionsExtendedWidgetProvider"
+            android:label="@string/w_name_quick_actions_extended"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/appwidget_quick_actions_extended" />
+        </receiver>
 
         <!-- Trends range-chip switch (in-app explicit broadcast only) -->
         <receiver
             android:name=".widgets.RangeSwitchReceiver"
             android:exported="false" />
 
-        <!-- Widget configuration activities (launched by the launcher on placement) -->
-        <activity
-            android:name=".widgets.AccountBalanceConfigActivity"
-            android:exported="true"
-            android:theme="@style/LaunchTheme"
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
-            android:hardwareAccelerated="true"
-            android:windowSoftInputMode="adjustResize">
+        <!-- Midnight alarm, date / time / time zone change, boot and app update: redraw widgets. -->
+        <receiver
+            android:name=".widgets.WidgetDateReceiver"
+            android:exported="false">
             <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+                <action android:name="com.grs.kuber.widgets.MIDNIGHT" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
-        </activity>
+        </receiver>
+
+        <!-- The one widget settings activity (placement and long press > Widget settings) -->
         <activity
-            android:name=".widgets.TrendsRangeConfigActivity"
+            android:name=".widgets.WidgetSettingsActivity"
             android:exported="true"
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"

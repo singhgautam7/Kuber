@@ -8148,5 +8148,943 @@
       }
     }
   },
-  "setKwFloatingHeader": "floating header pill sticky top bar scroll hide app bar title bar"
+  "setKwFloatingHeader": "floating header pill sticky top bar scroll hide app bar title bar",
+  "aboutChangelogTitle": "Changelog",
+  "aboutChangelogSubtitle": "What changed in each version",
+  "txnFallbackExpense": "Expense",
+  "txnFallbackIncome": "Income",
+  "addSetTitle": "Configure add transaction",
+  "addSetRow": "Add transaction",
+  "addSetRowSub": "Autofill and quick amounts",
+  "addSetSecAutofill": "Autofill",
+  "addSetAutofillRow": "Autofill from a suggestion",
+  "addSetFills": "Fills {value}",
+  "@addSetFills": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetOff": "Off: only the name is filled",
+  "addSetAutofillHint": "When you pick a past transaction while typing a name.",
+  "addSetSheetSub": "What Kuber copies when you pick a past transaction",
+  "addSetExampleLabel": "Example: you type \"Gro\" and pick",
+  "addSetExampleName": "Weekly groceries",
+  "addSetExampleSub": "{amount} · Groceries · Cash · 2 tags · a note",
+  "@addSetExampleSub": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetFAmount": "Amount",
+  "addSetFCategory": "Category",
+  "addSetFAccount": "Account",
+  "addSetFNote": "Note",
+  "addSetFTags": "Tags",
+  "addSetVCategory": "Groceries",
+  "addSetVAccount": "Cash",
+  "addSetVNote": "\"BigBasket, weekly order\"",
+  "addSetVTags": "#home, #monthly",
+  "addSetLeftEmpty": "Left empty",
+  "addSetNever": "Kuber never replaces something you already typed: the amount and note fill only when empty, tags are added to yours.",
+  "addSetDone": "Done",
+  "addSetSecQuick": "Quick amounts",
+  "addSetShowQuick": "Show quick amounts",
+  "addSetShowQuickSub": "Chips under the amount that add or take away",
+  "addSetAmounts": "Amounts",
+  "addSetTapChange": "Tap to change",
+  "addSetReset": "Reset to defaults",
+  "addSetUsing": "Using {list}",
+  "@addSetUsing": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetBackTo": "Back to {list}",
+  "@addSetBackTo": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetQaSub": "+ adds to the amount, − takes away",
+  "addSetChip": "Chip {n}",
+  "@addSetChip": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetQaNote": "Whole rupees, more than 0, each chip different. They show in this order.",
+  "addSetErrEmpty": "Enter an amount",
+  "addSetErrZero": "Must be more than {zero}",
+  "@addSetErrZero": {
+    "placeholders": {
+      "zero": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetErrDup": "Already used by chip {n}",
+  "@addSetErrDup": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "addSetSave": "Save",
+  "addSetSaved": "Quick amounts saved",
+  "addSetKw": "add transaction autofill suggestion fill quick amounts chips plus minus name form defaults configure",
+  "addFormNameOptional": "Name (optional)",
+  "addFormConfigure": "Configure add transaction",
+  "addFormSetBy": "Set by {source}",
+  "@addFormSetBy": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "addFormYouCanChange": "You can change",
+  "linkedPartOf": "Part of {name}",
+  "@linkedPartOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedPartOfLedger": "Part of a ledger entry",
+  "linkedShowIn": "Show in {name}",
+  "@linkedShowIn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedShowLedger": "Show ledger entry",
+  "linkedUpdatedFrom": "Updated from {source}",
+  "@linkedUpdatedFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedSetBy": "Set by {source}",
+  "@linkedSetBy": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedYouCanChange": "You can change",
+  "linkedTheLedger": "the ledger",
+  "linkedWhyChangeTitle": "Change this in {source}",
+  "@linkedWhyChangeTitle": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyDeleteTitle": "Delete this in {source}",
+  "@linkedWhyDeleteTitle": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyLoan": "This payment belongs to {name}. Change it there so the loan stays correct.",
+  "@linkedWhyLoan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyLoanDelete": "This payment belongs to {name}. Delete or change it there so the loan stays correct.",
+  "@linkedWhyLoanDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyLent": "This money lent belongs to the ledger entry with {name}. Change it there so what {name} owes stays correct.",
+  "@linkedWhyLent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyLentDelete": "This money lent belongs to the ledger entry with {name}. Delete or change it there so what {name} owes stays correct.",
+  "@linkedWhyLentDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyBorrowed": "This money borrowed belongs to the ledger entry with {name}. Change it there so what you owe stays correct.",
+  "@linkedWhyBorrowed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyBorrowedDelete": "This money borrowed belongs to the ledger entry with {name}. Delete or change it there so what you owe stays correct.",
+  "@linkedWhyBorrowedDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyInvestment": "This contribution belongs to {name}. Change it there so the investment stays correct.",
+  "@linkedWhyInvestment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWhyInvestmentDelete": "This contribution belongs to {name}. Delete or change it there so the investment stays correct.",
+  "@linkedWhyInvestmentDelete": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedFieldLine": "You tried to change: {field}. Note, tags and attachments can be changed here.",
+  "@linkedFieldLine": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRemovedLoan": "This payment was removed from {name}",
+  "@linkedRemovedLoan": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedRemovedLedger": "This entry was removed from the ledger",
+  "linkedRemovedInvestment": "This contribution was removed from {name}",
+  "@linkedRemovedInvestment": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedSwipe": "Linked to {source}. Change it there.",
+  "@linkedSwipe": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedShowAction": "Show",
+  "linkedBulkSkipped": "{m} linked transactions are skipped. Change those from their loan or ledger entry.",
+  "@linkedBulkSkipped": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBulkDone": "{n} deleted. {m} linked transactions skipped.",
+  "@linkedBulkDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedDeleteN": "Delete {n}",
+  "@linkedDeleteN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedNothingTitle": "Nothing to delete",
+  "linkedNothingBody": "All {m} selected transactions belong to a loan or the ledger. Change them there.",
+  "@linkedNothingBody": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedWasLoan": "Was part of a deleted loan",
+  "linkedWasInvestment": "Was part of a deleted investment",
+  "linkedWasLedger": "Was part of a deleted ledger entry",
+  "linkedLocked": "Locked",
+  "linkedRowLabel": "Linked",
+  "wdgAdd": "Add",
+  "wdgViewAll": "View all",
+  "wdgTryAgain": "Try again",
+  "wdgCantLoadLong": "Can't load right now",
+  "wdgCantLoad": "Can't load",
+  "wdgIncome": "Income",
+  "wdgExpense": "Expense",
+  "wdgToday": "Today",
+  "wdgYesterday": "Yesterday",
+  "wdgNetTitle": "{month} net",
+  "@wdgNetTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgNetWeek": "This week",
+  "wdgNetEmpty": "No transactions this month yet",
+  "wdgAcctTitle": "Account balance",
+  "wdgAcctRemoved": "This account was removed",
+  "wdgPickOne": "Pick one",
+  "wdgAccountKind": "Account",
+  "wdgCreditCard": "Credit card",
+  "wdgOwedLimit": "Owed · limit {amount}",
+  "@wdgOwedLimit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgSmsToReview": "{n} to review",
+  "@wdgSmsToReview": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgSmsBank": "Bank SMS",
+  "wdgSmsCaughtUp": "All caught up",
+  "wdgSmsNone": "No new bank SMS",
+  "wdgEventsTitle": "Next 30 days",
+  "wdgEventsShort": "Due",
+  "wdgMore": "+{n} more",
+  "@wdgMore": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgEventsEmpty": "Nothing due in the next 30 days",
+  "wdgAddReminder": "Add reminder",
+  "wdgRecentTitle": "Recent",
+  "wdgRecentEmpty": "Your transactions will show here",
+  "wdgAddTxn": "Add transaction",
+  "wdgTrendTitle": "Spending trend",
+  "wdgTrendShort": "Spending",
+  "wdgLast7": "last 7 days",
+  "wdgLast4w": "last 4 weeks",
+  "wdgLast6m": "last 6 months",
+  "wdgTrendEmpty": "Add a few transactions to see a trend",
+  "wdgDonutTitle": "{month} by category",
+  "@wdgDonutTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgDonutEmpty": "No spending this month yet",
+  "wdgOther": "Other",
+  "wdgBudgetTitle": "Budgets · {month}",
+  "@wdgBudgetTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgBudgetEmpty": "Set a budget to track it here",
+  "wdgAddBudget": "Add budget",
+  "wdgNotesTitle": "Notes",
+  "wdgAddNote": "Add note",
+  "wdgViewAllNotes": "View all notes",
+  "wdgNotesEmpty": "Jot down a list or a split. Kuber can turn lines into transactions.",
+  "wdgUntitled": "Untitled note",
+  "wdgQaAdd": "Add",
+  "wdgQaVoice": "Voice",
+  "wdgQaRecurring": "Recurring",
+  "wdgQaLoan": "Loan",
+  "wdgQaInvest": "Invest",
+  "wdgQaLend": "Lend",
+  "wdgQaAsk": "Ask",
+  "wdgQaCalc": "Calc",
+  "wdgQaNotes": "Notes",
+  "wdgQaSms": "SMS",
+  "wdgSetAdd": "Add widget",
+  "wdgSetSave": "Save",
+  "wdgSetColours": "Colours",
+  "wdgModeApp": "App accent",
+  "wdgModeWall": "Wallpaper colours",
+  "wdgModeLight": "Light",
+  "wdgModeDark": "Dark",
+  "wdgSetBackground": "Background",
+  "wdgSetHide": "Hide amounts",
+  "wdgSetHideSub": "Shows {mask} instead",
+  "@wdgSetHideSub": {
+    "placeholders": {
+      "mask": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgSetPeriod": "Period",
+  "wdgPeriodMonth": "This month",
+  "wdgPeriodWeek": "This week",
+  "wdgSetAccount": "Account",
+  "wdgSetNoAccounts": "No accounts yet",
+  "wdgSetButtons": "Buttons",
+  "wdgSetButtonsCount": "{n} of 8",
+  "@wdgSetButtonsCount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgSetStartOn": "Start on",
+  "wdgSetButtonsHint": "The 4×1 size shows the first four; larger sizes show up to eight.",
+  "wdgBtnAdd": "Add transaction",
+  "wdgBtnVoice": "Voice add",
+  "wdgBtnRecurring": "Add recurring",
+  "wdgBtnLoan": "Add loan",
+  "wdgBtnInvest": "Add investment",
+  "wdgBtnLend": "Lend / borrow",
+  "wdgBtnAsk": "Ask Kuber",
+  "wdgBtnCalc": "Calculators",
+  "wdgBtnNotes": "Notes",
+  "wdgBtnSms": "SMS import",
+  "wdgNameNet": "Monthly net",
+  "wdgNameAccount": "Account balance",
+  "wdgNameSms": "SMS import badge",
+  "wdgNameEvents": "Upcoming events",
+  "wdgNameRecent": "Recent transactions",
+  "wdgNameQuick": "Quick actions",
+  "wdgNameTrends": "Trends",
+  "wdgNameDonut": "Category donut",
+  "wdgNameBudget": "Budget status",
+  "wdgNameNotes": "Notes",
+  "csvImpCardTitle": "Moving from another app?",
+  "csvImpCardDesc": "Now with account_type, so card and wallet accounts come in right",
+  "csvImpSeeColumns": "See the columns",
+  "csvImpColsTitle": "Template columns",
+  "csvImpRequired": "Required",
+  "csvImpOptional": "Optional",
+  "csvImpOptionalNew": "Optional · new",
+  "csvImpTransfersTag": "Transfers",
+  "csvImpColsNote": "account_type sets the type of a new account. Leave it empty and Kuber guesses from the name (for example \"Card\" means credit card); guesses are marked in the preview.",
+  "csvImpExDate": "2026-11-28 or 28/11/2026",
+  "csvImpExType": "expense, income or transfer",
+  "csvImpExTags": "Tags split by |",
+  "csvImpExIds": "Used by Kuber exports",
+  "csvImpPageTitle": "Import from CSV",
+  "csvImpPreviewTitle": "Import preview",
+  "csvImpNothingSaved": "{size} · nothing saved yet",
+  "@csvImpNothingSaved": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpGuessOne": "1 account type was guessed from the name. Check it before you import.",
+  "csvImpGuessMany": "{n} account types were guessed from the name. Check them before you import.",
+  "@csvImpGuessMany": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpSummary": "Summary",
+  "csvImpRowsFound": "Rows found",
+  "csvImpDateRange": "Date range",
+  "csvImpNExpenses": "{n} expenses",
+  "@csvImpNExpenses": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpNIncome": "{n} income",
+  "@csvImpNIncome": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpNTransfers": "{n} transfers",
+  "@csvImpNTransfers": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpDuplicates": "Possible duplicates",
+  "csvImpCategories": "Categories",
+  "csvImpTags": "Tags",
+  "csvImpNExisting": "{n} existing",
+  "@csvImpNExisting": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpNNew": "{n} new",
+  "@csvImpNNew": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpNone": "none",
+  "csvImpSkipDup": "Skip possible duplicates",
+  "csvImpSkipDupSub": "Same date, amount and account as a saved one",
+  "csvImpAccountsHeader": "Accounts in the file · {n}",
+  "@csvImpAccountsHeader": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpAccountsHint": "Tap one to change its type or use an account you already have.",
+  "csvImpNewAccount": "New account",
+  "csvImpMatches": "Matches {account}",
+  "@csvImpMatches": {
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpAccountSub": "{count, plural, =1{1 row · {state}} other{{rows} rows · {state}}}",
+  "@csvImpAccountSub": {
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGuessedPill": "Guessed, check it",
+  "csvImpExistingPill": "Existing",
+  "csvImpNewCategories": "New categories · {n}",
+  "@csvImpNewCategories": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpImportN": "{count, plural, =1{Import 1 row} other{Import {n} rows}}",
+  "@csvImpImportN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpFromFile": "From the file",
+  "csvImpType": "Type",
+  "csvImpAddAs": "Add as",
+  "csvImpANew": "A new account",
+  "csvImpKuberCreates": "Kuber creates \"{name}\"",
+  "@csvImpKuberCreates": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpAnExisting": "An account I already have",
+  "csvImpPickBelow": "Pick one below",
+  "csvImpRowsGoBelow": "Rows go into the account below",
+  "csvImpYourAccounts": "Your accounts",
+  "csvImpGuessNote": "Guessed from \"{word}\" in the name. The file has no account_type column.",
+  "@csvImpGuessNote": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpGuessNoteBad": "Guessed from \"{word}\" in the name. The account_type value was not recognised.",
+  "@csvImpGuessNoteBad": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpGuessNoteBank": "Nothing in the name says more, so Kuber guessed a bank account.",
+  "csvImpNRows": "{count, plural, =1{1 row} other{{n} rows}}",
+  "@csvImpNRows": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpImporting": "Importing",
+  "csvImpNOfTotal": "{n} of {total}",
+  "@csvImpNOfTotal": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpSecondsLeft": "About {s} seconds left",
+  "@csvImpSecondsLeft": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpFewSeconds": "A few seconds left",
+  "csvImpImported": "Imported",
+  "csvImpSkippedDup": "Skipped as duplicates",
+  "csvImpFailed": "Failed",
+  "csvImpFailedSoFar": "Failed so far",
+  "csvImpKeepOpen": "Keep Kuber open until this finishes. If you leave, the import pauses and continues when you come back.",
+  "csvImpStop": "Stop import",
+  "csvImpStopTitle": "Stop the import?",
+  "csvImpStopBody": "{count, plural, =1{1 row is already imported and stays. The other {m} are not imported.} other{{n} rows are already imported and stay. The other {m} are not imported.}}",
+  "@csvImpStopBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpStopBodyAtomic": "Stopping cancels the whole import. Nothing is erased and nothing is imported.",
+  "csvImpKeepGoing": "Keep going",
+  "csvImpStopBtn": "Stop",
+  "csvImpResultTitle": "Import result",
+  "csvImpFinished": "Import finished",
+  "csvImpAllImported": "Every row was imported.",
+  "csvImpSomeFailed": "{count, plural, =1{1 row could not be imported. Download it, fix it and import only that row.} other{{n} rows could not be imported. Download them, fix them and import only those.}}",
+  "@csvImpSomeFailed": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpOneFailed": "1 row could not be imported. Download it, fix it and import only that one.",
+  "csvImpNothingImported": "Nothing was imported",
+  "csvImpAllFailedBody": "Every row had a problem. Fix them in the file and try again.",
+  "csvImpStopped": "Import stopped",
+  "csvImpStoppedBody": "{count, plural, =1{1 row was imported before you stopped. {m} were not imported.} other{{n} rows were imported before you stopped. {m} were not imported.}}",
+  "@csvImpStoppedBody": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpWhyFailed": "Why rows failed",
+  "csvImpGDate": "{count, plural, =1{1 row: date not recognised} other{{n} rows: date not recognised}}",
+  "@csvImpGDate": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGAmount": "{count, plural, =1{1 row: amount missing or not a number} other{{n} rows: amount missing or not a number}}",
+  "@csvImpGAmount": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGType": "{count, plural, =1{1 row: type is not expense, income or transfer} other{{n} rows: type is not expense, income or transfer}}",
+  "@csvImpGType": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGTransfer": "{count, plural, =1{1 row: transfer is missing an account} other{{n} rows: transfer is missing an account}}",
+  "@csvImpGTransfer": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGAccountType": "{count, plural, =1{1 row: account type not recognised} other{{n} rows: account type not recognised}}",
+  "@csvImpGAccountType": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpGLayout": "{count, plural, =1{1 row: file uses a different column layout} other{{n} rows: file uses a different column layout}}",
+  "@csvImpGLayout": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csvImpHDate": "Use a date like 2026-11-28 or 28/11/2026",
+  "csvImpHAmount": "Use digits only, like 1240.50",
+  "csvImpHType": "Use one of: expense, income, transfer",
+  "csvImpHTransfer": "Fill in from_account and to_account",
+  "csvImpHAccountType": "Use bank, cash, wallet, credit_card or overdraft",
+  "csvImpHLayout": "Columns found: {cols}",
+  "@csvImpHLayout": {
+    "placeholders": {
+      "cols": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpDownloadFailed": "Download failed rows",
+  "csvImpDownloadFailedSub": "Saves a CSV with the original columns and a failure_reason column. Fix them and import that file; only those rows come in.",
+  "csvImpSaved": "Saved kuber_failed_rows.csv",
+  "csvImpGoHistory": "Go to History",
+  "csvImpChooseAnother": "Choose another file",
+  "csvImpFailedOverline": "Failed",
+  "csvImpGuessedOverline": "Imported, type guessed",
+  "csvImpRowN": "Row {n}",
+  "@csvImpRowN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpAndMore": "and {n} more",
+  "@csvImpAndMore": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpNotCsv": "This is not a CSV file",
+  "csvImpNotCsvBody": "\"{file}\" is not a CSV file. Export your data as CSV (comma separated) and pick that file.",
+  "@csvImpNotCsvBody": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpEmptyTitle": "This file has no rows",
+  "csvImpEmptyBody": "\"{file}\" has the column names but no transactions under them.",
+  "@csvImpEmptyBody": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpMissingTitle": "A required column is missing",
+  "csvImpMissingBody": "\"{file}\" has no {column} column. Kuber needs date, amount and type; the rest are optional.",
+  "@csvImpMissingBody": {
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "csvImpFound": "Found",
+  "csvImpMissing": "Missing",
+  "scVoiceAddTitle": "Voice add",
+  "scVoiceAddSub": "Say it, Kuber fills in the rest",
+  "scNew": "New",
+  "scAlwaysHere": "Always here",
+  "scAlwaysHereSub": "Always here, can't be removed",
+  "scYourActions": "Your actions · {n} of 8",
+  "@scYourActions": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "scAddMenuHint": "Long press + to open this menu. Drag to reorder.",
+  "csvImpRange": "{from} to {to}",
+  "@csvImpRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgNameAsk": "Ask Kuber bar",
+  "wdgNameVoice": "Voice add",
+  "wdgNameQadd": "Quick add",
+  "wdgNameToday": "Today's spending",
+  "wdgNameLedger": "Lent and borrowed",
+  "wdgNameCal": "Spending calendar",
+  "wdgAskHint": "Ask Kuber about your money",
+  "wdgTodayTitle": "Spent today",
+  "wdgTodayNothing": "Nothing yet today",
+  "wdgTodayWeek": "Week {amount}",
+  "@wdgTodayWeek": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgTodayLeft": "{amount} left this week",
+  "@wdgTodayLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgLedgerGet": "You get back",
+  "wdgLedgerOwe": "You owe",
+  "wdgLedgerNext": "Next: {name}",
+  "@wdgLedgerNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgLedgerEmpty": "Track money you lend or borrow",
+  "wdgCalLess": "Less",
+  "wdgCalMore": "More",
+  "wdgCalEmpty": "Days fill in as you spend",
+  "wdgDescAsk": "Looks like a search bar; opens Ask Kuber with the keyboard up",
+  "wdgDescVoice": "Starts voice add straight away",
+  "wdgDescQadd": "Opens Add transaction",
+  "wdgDescToday": "Spent today and this week, plus budget left",
+  "wdgDescLedger": "What you get back, what you owe, and the next due",
+  "wdgDescCal": "This month as a grid of days, coloured by spending",
+  "wdgGalTitle": "Home screen widgets",
+  "wdgGalSub": "{n} widgets, all free. Long press a widget on your home screen to resize it or change its settings.",
+  "@wdgGalSub": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "wdgGalAll": "All",
+  "wdgGalGlance": "At a glance",
+  "wdgGalLists": "Lists",
+  "wdgGalCharts": "Charts",
+  "wdgGalShortcuts": "Shortcuts",
+  "wdgGalNew": "New",
+  "wdgGalSizes": "Sizes",
+  "wdgGalAddHome": "Add to home screen",
+  "wdgGalNote": "Settings on placement: colours, background and hide amounts.",
+  "wdgGalFallbackTitle": "Add from your home screen",
+  "wdgGalFallbackBody": "Your launcher doesn't support adding widgets directly. Long press an empty spot on your home screen, tap Widgets, and find Kuber in the list.",
+  "wdgDescNet": "This month's net, income and expense",
+  "wdgDescAccount": "One account's balance",
+  "wdgDescSms": "Bank messages waiting to review",
+  "wdgDescEvents": "EMIs, SIPs, reminders and more in the next 30 days",
+  "wdgDescRecent": "Your latest transactions",
+  "wdgDescQuick": "Up to 8 buttons you pick",
+  "wdgDescTrends": "Spending trend with 7D, 4W and 6M",
+  "wdgDescDonut": "This month's spending by category",
+  "wdgDescBudget": "Top budgets and how close they are to the limit",
+  "wdgDescNotes": "Recent notes with Add note"
 }

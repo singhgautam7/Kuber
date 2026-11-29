@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 7D / 4W / 6M range chips. Each chip is a tinted pill behind its label. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="30dp">
+    <ImageView
+        android:id="@+id/w_c_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/w_pill" />
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="3dp">
+        <FrameLayout android:id="@+id/w_c0" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@+id/w_c0_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_pill" />
+            <TextView android:id="@+id/w_c0_t" style="@style/W.Label" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_c1" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@+id/w_c1_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_pill" />
+            <TextView android:id="@+id/w_c1_t" style="@style/W.Label" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/w_c2" android:layout_width="wrap_content" android:layout_height="match_parent">
+            <ImageView android:id="@+id/w_c2_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_pill" />
+            <TextView android:id="@+id/w_c2_t" style="@style/W.Label" android:layout_width="wrap_content"
+                android:layout_height="match_parent" android:gravity="center" android:paddingStart="10dp" android:paddingEnd="10dp" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

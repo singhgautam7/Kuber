@@ -1,4 +1,5 @@
 import 'package:kuber/core/theme/app_theme.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:flutter/material.dart';
 
 class SquircleIcon extends StatelessWidget {
@@ -82,7 +83,7 @@ class SettingsCardSelector<T> extends StatelessWidget {
                     ),
                   ),
                   clipBehavior: Clip.antiAlias,
-                  child: InkWell(
+                  child: KuberInkWell(
                     onTap: () => onSelected(option.value),
                     child: Stack(
                       children: [

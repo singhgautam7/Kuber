@@ -8,6 +8,8 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../screens/import_flow_screen.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/services/save_file_service.dart';
@@ -437,6 +439,24 @@ class _DataImportBottomSheetState extends ConsumerState<DataImportBottomSheet> {
 
     final filePath = picked?.path;
     if (filePath == null) return;
+
+    if (!mounted) return;
+    if (_format == _ImportFmt.csv) {
+      // v7.1.0: CSV goes through the preview / progress / result flow.
+      final router = GoRouter.of(context);
+      final size = await File(filePath).length();
+      if (!mounted) return;
+      final override = _override;
+      Navigator.of(context).pop();
+      router.push('/more/data/import',
+          extra: ImportFlowArgs(
+            path: filePath,
+            fileName: picked?.name ?? filePath.split('/').last,
+            sizeBytes: size,
+            override: override,
+          ));
+      return;
+    }
 
     final content = await File(filePath).readAsString();
 

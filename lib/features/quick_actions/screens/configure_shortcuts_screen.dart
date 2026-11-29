@@ -3,6 +3,7 @@ import '../../../shared/widgets/kuber_list.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/l10n_ext.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
 import '../../../shared/widgets/kuber_segmented_control.dart';
@@ -61,18 +62,19 @@ class _ConfigureShortcutsScreenState
     super.initState();
     // Snapshot the current list once; all edits mutate this draft and are only
     // persisted on Save.
-    final current = _isShortcuts
-        ? ref.read(quickActionShortcutsProvider)
-        : ref.read(addMenuActionsProvider);
-    _draft = [...current];
+    // Add menu: the core three are always there and live outside the draft.
+    _draft = _isShortcuts
+        ? [...ref.read(quickActionShortcutsProvider)]
+        : addMenuWithCore(
+            ref.read(addMenuActionsProvider),
+          ).where((id) => !kCoreAddActions.contains(id)).toList();
   }
 
   String get _title =>
-      _isShortcuts ? 'Customize Shortcuts' : 'Customize Add Menu';
+      _isShortcuts ? 'Customize Shortcuts' : 'Add menu';
 
-  String get _description => _isShortcuts
-      ? 'Pick and arrange the shortcuts shown when you long-press a bottom-nav tab.'
-      : 'Pick and arrange the add-entry actions shown when you long-press the + button.';
+  static const _description =
+      'Pick and arrange the shortcuts shown when you long-press a bottom-nav tab.';
 
   /// Full catalog for this kind, mapped to the unified model.
   List<ConfigurableItem> get _catalog {
@@ -90,7 +92,8 @@ class _ConfigureShortcutsScreenState
     // Add menu: the full add-action catalog (all entries are configurable).
     return [
       for (final a in kAddActionCatalog)
-        ConfigurableItem(
+        if (!kCoreAddActions.contains(a.id))
+          ConfigurableItem(
           id: a.id,
           label: a.label,
           icon: a.icon,
@@ -108,7 +111,10 @@ class _ConfigureShortcutsScreenState
   ConfigurableItem? _itemById(String id) =>
       _catalog.where((c) => c.id == id).firstOrNull;
 
-  void _remove(String id) => setState(() => _draft = [..._draft]..remove(id));
+  void _remove(String id) {
+    if (!_isShortcuts && kCoreAddActions.contains(id)) return;
+    setState(() => _draft = [..._draft]..remove(id));
+  }
 
   void _add(String id) {
     if (_draft.contains(id)) return;
@@ -129,7 +135,7 @@ class _ConfigureShortcutsScreenState
     if (_isShortcuts) {
       notifier.setQuickActionShortcuts(_draft);
     } else {
-      notifier.setAddMenuActions(_draft);
+      notifier.setAddMenuActions(addMenuWithCore(_draft));
     }
     Navigator.of(context).pop();
   }
@@ -146,7 +152,8 @@ class _ConfigureShortcutsScreenState
         header: KuberAppBar(
           showBack: true,
           title: _title,
-          subtitle: _description,
+          // Add menu: the line is body text below (a one-line subtitle cuts it).
+          subtitle: _isShortcuts ? _description : null,
         ),
         body: SafeArea(
           top: false,
@@ -158,6 +165,20 @@ class _ConfigureShortcutsScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (!_isShortcuts)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            KuberSpace.screenMargin,
+                            0,
+                            KuberSpace.screenMargin,
+                            KuberSpace.md,
+                          ),
+                          child: Text(
+                            context.l10n.scAddMenuHint,
+                            style: Theme.of(context).textTheme.bodyMedium!
+                                .copyWith(color: cs.onSurfaceVariant),
+                          ),
+                        ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           KuberSpace.screenMargin,
@@ -198,11 +219,16 @@ class _ConfigureShortcutsScreenState
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (!_isShortcuts) _buildAlwaysHere(cs),
         Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: KuberSpace.screenMargin,
           ),
-          child: KuberSectionHeader(title: 'IN YOUR LIST · ${items.length}'),
+          child: KuberSectionHeader(
+            title: _isShortcuts
+                ? 'IN YOUR LIST · ${items.length}'
+                : context.l10n.scYourActions(items.length.toString()),
+          ),
         ),
         ReorderableListView.builder(
           shrinkWrap: true,
@@ -229,6 +255,60 @@ class _ConfigureShortcutsScreenState
           },
         ),
       ],
+    );
+  }
+
+  /// Voice add and the core types: locked, outside the eight slots.
+  Widget _buildAlwaysHere(ColorScheme cs) {
+    final lock = Icon(
+      Icons.lock_outline_rounded,
+      size: 20,
+      color: cs.onSurfaceVariant,
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        KuberSpace.screenMargin,
+        0,
+        KuberSpace.screenMargin,
+        KuberSpace.xl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          KuberSectionHeader(title: context.l10n.scAlwaysHere),
+          KuberGroup(
+            children: [
+              KuberListRow(
+                leading: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: cs.primary,
+                    shape: BoxShape.circle,
+                  ),
+                  child: SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: Icon(Icons.mic_rounded, size: 20, color: cs.onPrimary),
+                  ),
+                ),
+                title: context.l10n.scVoiceAddTitle,
+                subtitle: context.l10n.scAlwaysHereSub,
+                subtitleLines: 2,
+                trailing: lock,
+              ),
+              for (final id in kCoreAddActions)
+                KuberListRow(
+                  leading: Icon(
+                    addActionById(id)!.icon,
+                    size: 24,
+                    color: cs.onSurfaceVariant,
+                  ),
+                  title: addActionById(id)!.label,
+                  trailing: lock,
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 

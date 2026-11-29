@@ -44,7 +44,7 @@ MerchantAnalysisResult computeMerchantAnalysis(AnalyticsInput input) {
   );
   final previous = _expensesInRange(input.transactions, previousRange);
   final previousTotals = <String, double>{};
-  for (final t in previous) {
+  for (final t in previous.where((t) => t.name.trim().isNotEmpty)) {
     previousTotals[t.name] = (previousTotals[t.name] ?? 0) + t.amount;
   }
 
@@ -53,7 +53,8 @@ MerchantAnalysisResult computeMerchantAnalysis(AnalyticsInput input) {
   for (final t
       in input.transactions
           .map(_Txn.new)
-          .where((t) => t.type == 'expense' && !_skip(t))) {
+          .where((t) =>
+              t.type == 'expense' && !_skip(t) && t.name.trim().isNotEmpty)) {
     final currentFirst = firstSeen[t.name];
     if (currentFirst == null || t.date.isBefore(currentFirst)) {
       firstSeen[t.name] = t.date;
@@ -80,6 +81,7 @@ List<MerchantRow> _merchantRows(
 ) {
   final mutable = <String, _MerchantMutable>{};
   for (final t in txns) {
+    if (t.name.trim().isEmpty) continue; // nameless rows are not merchants
     final m = mutable.putIfAbsent(t.name, () => _MerchantMutable(t.name));
     m.total += t.amount;
     m.count++;

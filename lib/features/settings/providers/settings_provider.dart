@@ -150,6 +150,9 @@ const List<String> kDefaultQuickActionShortcuts = [
   'ask_kuber',
   'kuber_cards',
   'categories',
+  // v7.1.0. Users who never edited their shortcuts have no stored list and
+  // read this default, so they get Data; a saved custom list is kept as is.
+  'data',
 ];
 
 /// Default Add menu (FAB long-press) — the full ordered list of add-entry

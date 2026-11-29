@@ -126,7 +126,7 @@ void main() {
     final before = await isar.transactions.count();
     final rows = [
       'date,name,amount,type,category,account',
-      for (var i = 0; i < 60; i++) '2026-01-01,Row $i,100,expense,Food,Cash',
+      for (var i = 0; i < 1200; i++) '2026-01-01,Row $i,100,expense,Food,Cash',
     ].join('\n');
     final seen = <int>[];
     var calls = 0;
@@ -134,9 +134,9 @@ void main() {
       rows,
       onProgress: (done, total) {
         seen.add(done);
-        expect(total, 60);
+        expect(total, 1200);
       },
-      cancelled: () => ++calls > 40,
+      cancelled: () => ++calls > 1, // checked between 500-row batches
     );
     expect(r.error, ImportCancelled.message);
     expect(seen, isNotEmpty);

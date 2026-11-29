@@ -16,6 +16,8 @@ class QuickAddVoiceOverlay extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onTypeInstead;
   final VoidCallback onRetry;
+  final VoidCallback onAllowMic;
+  final VoidCallback onOpenSettings;
 
   const QuickAddVoiceOverlay({
     super.key,
@@ -24,6 +26,8 @@ class QuickAddVoiceOverlay extends StatelessWidget {
     required this.onCancel,
     required this.onTypeInstead,
     required this.onRetry,
+    required this.onAllowMic,
+    required this.onOpenSettings,
   });
 
   @override
@@ -67,7 +71,46 @@ class QuickAddVoiceOverlay extends StatelessWidget {
                         reducedMotion,
                       ),
                       VoiceState.processing => _processing(context, cs),
+                      VoiceState.error when controller.isUnavailable =>
+                        _message(
+                          context,
+                          cs,
+                          title: 'Voice add isn’t available on this phone',
+                          body:
+                              'This phone has no speech recognition. You can still type it.',
+                          primary: null,
+                        ),
                       VoiceState.error => _error(context, cs),
+                      VoiceState.micOff => _message(
+                        context,
+                        cs,
+                        title: 'Microphone is off',
+                        body:
+                            'Kuber needs the microphone to hear you. You can still type it.',
+                        primary: AppButton(
+                          label: 'Allow microphone',
+                          type: AppButtonType.primary,
+                          icon: Icons.mic_rounded,
+                          height: 52,
+                          fullWidth: true,
+                          onPressed: onAllowMic,
+                        ),
+                      ),
+                      VoiceState.micBlocked => _message(
+                        context,
+                        cs,
+                        title: 'Microphone is blocked',
+                        body:
+                            'Turn it on in Android settings › Apps › Kuber › Permissions.',
+                        primary: AppButton(
+                          label: 'Open settings',
+                          type: AppButtonType.primary,
+                          icon: Icons.open_in_new_rounded,
+                          height: 52,
+                          fullWidth: true,
+                          onPressed: onOpenSettings,
+                        ),
+                      ),
                       VoiceState.idle => const SizedBox.shrink(),
                     },
                   ),
@@ -187,6 +230,63 @@ class QuickAddVoiceOverlay extends StatelessWidget {
             onPressed: onCancel,
           ),
         ),
+      ],
+    );
+  }
+
+  /// v71.E1 state: 96 dp mic-off tile, title, body, then Type instead plus an
+  /// optional primary action.
+  Widget _message(
+    BuildContext context,
+    ColorScheme cs, {
+    required String title,
+    required String body,
+    required Widget? primary,
+  }) {
+    final theme = Theme.of(context);
+    final typeInstead = AppButton(
+      label: 'Type instead',
+      type: AppButtonType.outline,
+      height: 52,
+      fullWidth: true,
+      onPressed: onTypeInstead,
+    );
+    return Column(
+      children: [
+        const Spacer(),
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(
+            color: cs.secondaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.mic_off_rounded,
+            size: 40,
+            color: cs.onSecondaryContainer,
+          ),
+        ),
+        const SizedBox(height: KuberSpace.xl),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineSmall!.copyWith(color: cs.onSurface),
+        ),
+        const SizedBox(height: KuberSpace.sm),
+        Text(
+          body,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge!.copyWith(
+            color: cs.onSurfaceVariant,
+          ),
+        ),
+        const Spacer(),
+        // Stacked, primary first: side by side the two labels do not fit a
+        // 360 dp screen (design shows a row; deviation logged).
+        ?primary,
+        if (primary != null) const SizedBox(height: KuberSpace.sm),
+        typeInstead,
       ],
     );
   }

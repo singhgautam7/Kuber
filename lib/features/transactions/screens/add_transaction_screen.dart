@@ -24,10 +24,15 @@ import '../data/transaction.dart';
 import '../../loans/domain/loan_engine.dart' show isEditableEmi;
 import '../../loans/domain/loan_service.dart';
 import '../../../shared/widgets/kuber_form_widgets.dart' show KuberAmountField, KuberCallout, KuberCalloutTone, KuberFormScaffold;
-import '../providers/suggestion_provider.dart';
+import '../data/transaction_suggestion.dart';
+import '../helpers/transaction_display.dart' show linkedKindOf;
+import '../providers/add_txn_prefs.dart';
+import '../widgets/linked/linked_source.dart';
 import '../providers/transaction_provider.dart';
 import '../services/suggestion_service.dart';
 import '../../../shared/widgets/app_button.dart';
+import '../../../core/models/overflow_config.dart';
+import '../../../shared/widgets/app_icon_button.dart';
 import '../../../shared/widgets/timed_snackbar.dart';
 import '../widgets/account_picker_sheet.dart';
 import '../widgets/amount_input.dart';
@@ -58,6 +63,10 @@ const _kAddTxnPinSpec = PinShortcutSpec(
 );
 
 class AddTransactionScreen extends ConsumerStatefulWidget {
+  /// The new transaction's default date; goldens pin it.
+  @visibleForTesting
+  static DateTime Function() now = DateTime.now;
+
   final Transaction? transaction;
   final String? initialType;
   final int? initialAccountId;
@@ -105,9 +114,12 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   int? _selectedAccountId;
   int? _selectedFromAccountId;
   int? _selectedToAccountId;
-  DateTime _selectedDate = DateTime.now();
+  DateTime _selectedDate = AddTransactionScreen.now();
   bool _suppressSuggestions = false;
+  int _suggestGen = 0;
+  static const _suggestDebounce = Duration(milliseconds: 150);
   List<Tag> _selectedTags = [];
+  Set<int>? _initialTagIds; // transfer edit: tags as loaded
 
   // Attachment state
   List<String> _attachmentPaths = [];
@@ -187,7 +199,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         _loadTransferPair(t);
       }
       _attachmentPaths = List.from(t.attachmentPaths);
-      _loadTags();
+      if (!t.isTransfer) _loadTags();
       if (_isEmi) {
         _principalController.text = _fmtPart(t.principalPart!);
         _interestController.text = _fmtPart(t.interestPart!);
@@ -210,6 +222,9 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     }
   }
 
+  static bool _categoryFits(String catType, String type) =>
+      catType == 'both' || catType == type;
+
   void _onTypeChanged(String newType) {
     setState(() {
       _type = newType;
@@ -219,12 +234,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             .where((c) => c.id == _selectedCategoryId)
             .firstOrNull;
         if (selectedCat != null) {
-          final catType = selectedCat.type;
-          final isStillValid =
-              catType == 'both' ||
-              (newType == 'expense' && catType == 'expense') ||
-              (newType == 'income' && catType == 'income');
-          if (!isStillValid) {
+          if (!_categoryFits(selectedCat.type, newType)) {
             _selectedCategoryId = null;
           }
         }
@@ -257,13 +267,21 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   }
 
   Future<void> _loadTransferPair(Transaction t) async {
-    if (t.transferId == null) return;
-    final pair = await ref
-        .read(transactionRepositoryProvider)
-        .findTransferPair(t.transferId!, t.id);
-    if (pair != null && mounted) {
-      setState(() => _selectedToAccountId = int.tryParse(pair.accountId));
-    }
+    final pair = t.transferId == null
+        ? null
+        : await ref
+              .read(transactionRepositoryProvider)
+              .findTransferPair(t.transferId!, t.id);
+    // Tags live on the expense leg, whichever leg was opened.
+    final tagLegId = t.type == 'expense' || pair == null ? t.id : pair.id;
+    final tags =
+        await ref.read(tagRepositoryProvider).getTagsForTransaction(tagLegId);
+    if (!mounted) return;
+    setState(() {
+      if (pair != null) _selectedToAccountId = int.tryParse(pair.accountId);
+      _selectedTags = tags;
+      _initialTagIds = tags.map((t) => t.id).toSet();
+    });
   }
 
   Color get _typeColor {
@@ -283,6 +301,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     final textTheme = theme.textTheme;
     final categoryMap = ref.watch(categoryMapProvider);
     final accounts = ref.watch(accountListProvider);
+    final linked = _linkedInfo(watch: true);
 
     // Listen for pending category selection from Add Category flow
     ref.listen<int?>(pendingCategorySelectionProvider, (_, catId) {
@@ -323,10 +342,33 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   : context.l10n.editTransaction)
             : context.l10n.addTransaction,
         pinShortcut: _isEditing ? null : _kAddTxnPinSpec,
+        overflowConfig: _isEditing
+            ? null
+            : KuberOverflowConfig(items: [
+                KuberOverflowItem(
+                  icon: Icons.tune_rounded,
+                  label: context.l10n.addFormConfigure,
+                  onTap: () =>
+                      context.push('/more/settings/preferences/add-transaction'),
+                ),
+              ]),
+        actions: linked == null
+            ? null
+            : [
+                AppIconButton(
+                  icon: Icons.delete_outline_rounded,
+                  semanticLabel: context.l10n.deleteLabel,
+                  onPressed: () => showLinkedWhySheet(context, ref, linked,
+                      delete: true),
+                ),
+              ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (linked != null)
+            ..._buildLinkedBody(linked, accounts)
+          else ...[
           // Type segmented button
           TransactionTypeSelector(
             key: TutorialStepKeys.transactionTypeToggle,
@@ -370,6 +412,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             // Shared form fields
             ..._buildSharedFormFields(showNotesPrefixIcon: false),
           ],
+          ],
 
           // Save & Add Another — only for new (non-edit) entries.
           // Sits in the scrolling form area, NOT in the sticky
@@ -387,6 +430,84 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       ),
       bottomAction: _buildSaveButton(cs),
     );
+  }
+
+  /// The source of a loan / ledger / investment transaction being edited, or
+  /// null (normal form). Field check first, so nothing else pays for the
+  /// provider. A source that no longer exists reads as null: fully editable.
+  LinkedSourceInfo? _linkedInfo({bool watch = false}) {
+    final t = widget.transaction;
+    if (t == null || linkedKindOf(t) == null) return null;
+    final v = watch
+        ? ref.watch(linkedSourceInfoProvider(t))
+        : ref.read(linkedSourceInfoProvider(t));
+    return v.valueOrNull;
+  }
+
+  /// Linked edit page (v71.D1): the source banner, amount / type / date /
+  /// account as locked fields ("Set by {source}"), then note, tags and
+  /// attachments ("You can change").
+  List<Widget> _buildLinkedBody(
+    LinkedSourceInfo info,
+    AsyncValue<List<Account>> accounts,
+  ) {
+    final l = context.l10n;
+    final t = widget.transaction!;
+    final fmt = ref.watch(formatterProvider);
+    final account = accounts.valueOrNull
+        ?.firstWhereOrNull((a) => a.id.toString() == t.accountId);
+    final income = t.type == 'income';
+    Widget locked(String label, String value, IconData icon) => Padding(
+      padding: const EdgeInsets.only(bottom: KuberSpace.md),
+      child: LockedField(
+        label: label,
+        value: value,
+        icon: icon,
+        onTap: () => showLinkedWhySheet(context, ref, info, field: label),
+      ),
+    );
+    return [
+      LinkedSourceBanner(info: info),
+      const SizedBox(height: KuberSpace.lg),
+      KuberSectionHeader(title: l.addFormSetBy(info.name)),
+      locked(l.amountTitle, fmt.formatCurrency(t.amount), Icons.payments_outlined),
+      locked(
+        l.typeLabel,
+        income ? l.incomeLabel : l.expenseLabel,
+        income ? Icons.south_west_rounded : Icons.north_east_rounded,
+      ),
+      locked(
+        l.dateTimeTitle,
+        DateTimeTile.formatDate(context, t.createdAt),
+        Icons.calendar_today,
+      ),
+      locked(
+        l.accountLabel,
+        account?.name ?? '',
+        account != null ? resolveAccountIcon(account) : Icons.account_balance_outlined,
+      ),
+      const SizedBox(height: KuberSpace.sm),
+      KuberSectionHeader(title: l.addFormYouCanChange),
+      NotesField(
+        key: TutorialStepKeys.notesField,
+        controller: _notesController,
+        showPrefixIcon: true,
+      ),
+      const SizedBox(height: KuberSpace.md),
+      KuberGroup(
+        children: [
+          TagsTile(selectedTags: _selectedTags, onTap: _showTagSelector),
+          AttachmentsSection(
+            displayPaths: _displayPaths,
+            canAdd: _totalAttachmentCount < 5,
+            onFileAdded: (path) =>
+                setState(() => _pendingAttachments.add(path)),
+            onFileRemoved: _removeAttachment,
+          ),
+        ],
+      ),
+      const SizedBox(height: KuberSpace.lg),
+    ];
   }
 
   /// Overdraft: spending past the limit is allowed, with a warning.
@@ -636,17 +757,21 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       focusNode: _nameFocusNode,
       displayStringForOption: (s) => s.displayName,
       optionsBuilder: (textEditingValue) async {
+        final gen = ++_suggestGen;
         if (_suppressSuggestions) {
           _suppressSuggestions = false;
-          return [];
+          return const [];
         }
         final query = textEditingValue.text.trim();
-        if (query.isEmpty) return [];
-        ref.read(suggestionQueryProvider.notifier).state = query;
+        if (query.isEmpty) return const [];
+        // Debounce: the query only runs once typing pauses, so it never
+        // competes with a keystroke.
+        await Future<void>.delayed(_suggestDebounce);
+        if (gen != _suggestGen || !mounted) return const [];
         try {
-          return await ref.read(suggestionProvider.future);
+          return await ref.read(suggestionServiceProvider).search(query);
         } catch (_) {
-          return [];
+          return const [];
         }
       },
       onSelected: (suggestion) {
@@ -662,7 +787,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           textCapitalization: TextCapitalization.sentences,
           style: textTheme.bodyLarge?.copyWith(color: cs.onSurface),
           decoration: InputDecoration(
-            hintText: context.l10n.transactionNameHint,
+            hintText: context.l10n.addFormNameOptional,
             hintStyle: textTheme.bodyLarge?.copyWith(
               color: cs.onSurfaceVariant,
             ),
@@ -926,27 +1051,34 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   // ── Suggestions ──────────────────────────────────────────────────────────
 
+  /// Picking a suggestion always fills the name. The other fields follow the
+  /// Configure add transaction switches and never overwrite what is typed:
+  /// amount and note only when empty, tags are added to any already picked.
   void _applySuggestion(TransactionSuggestion suggestion) {
+    final prefs = ref.read(addTxnPrefsProvider);
     final accounts = ref.read(accountListProvider).valueOrNull ?? [];
     final categories = ref.read(categoryListProvider).valueOrNull ?? [];
-
-    final accountExists =
-        suggestion.accountId != null &&
-        accounts.any((a) => a.id.toString() == suggestion.accountId);
-    final categoryExists =
-        suggestion.categoryId != null &&
-        categories.any((c) => c.id.toString() == suggestion.categoryId);
+    // Edit keeps its type (the selector is locked there).
+    final type = !_isEditing && suggestion.type != null && _type != 'transfer'
+        ? suggestion.type!
+        : _type;
 
     setState(() {
       _nameController.text = suggestion.displayName;
-      // Respect a user-entered amount: only autofill when the field is
-      // empty or parses to zero. The amount field uses thousands grouping
-      // (commas), so strip those before parsing.
+      if (type != _type) {
+        _type = type;
+        final cur = categories
+            .firstWhereOrNull((c) => c.id == _selectedCategoryId);
+        if (cur != null && !_categoryFits(cur.type, type)) {
+          _selectedCategoryId = null;
+        }
+      }
+      // The amount field uses thousands grouping (commas): strip before parsing.
       final currentAmount = double.tryParse(
         _amountController.text.trim().replaceAll(',', ''),
       );
       final amountIsEmpty = currentAmount == null || currentAmount == 0;
-      if (suggestion.amount != null && amountIsEmpty) {
+      if (prefs.autofillAmount && suggestion.amount != null && amountIsEmpty) {
         final isIndian =
             ref.read(formatterProvider).system == NumberSystem.indian;
         final unformattedText =
@@ -965,18 +1097,48 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               ),
             );
       }
-      if (categoryExists) {
-        _selectedCategoryId = int.tryParse(suggestion.categoryId!);
+      if (prefs.autofillCategory && suggestion.categoryId != null) {
+        // Never a category whose type conflicts with the selected type.
+        final cat = categories.firstWhereOrNull(
+          (c) => c.id.toString() == suggestion.categoryId,
+        );
+        if (cat != null && _categoryFits(cat.type, type)) {
+          _selectedCategoryId = cat.id;
+        }
       }
-      if (accountExists) {
+      if (prefs.autofillAccount &&
+          suggestion.accountId != null &&
+          accounts.any((a) => a.id.toString() == suggestion.accountId)) {
         _selectedAccountId = int.tryParse(suggestion.accountId!);
       }
-      if (suggestion.type != null && _type != 'transfer') {
-        _type = suggestion.type!;
-      }
     });
-    ref.read(suggestionQueryProvider.notifier).state = '';
+    if (prefs.autofillNote || prefs.autofillTags) {
+      _autofillNoteAndTags(suggestion.nameLower, prefs).ignore();
+    }
     _nameFocusNode.requestFocus();
+  }
+
+  /// A suggestion has no note or tags, so they come from the newest
+  /// transaction with that name (one indexed lookup, only on a pick).
+  Future<void> _autofillNoteAndTags(String nameLower, AddTxnPrefs prefs) async {
+    final latest =
+        await ref.read(suggestionServiceProvider).latestNamed(nameLower);
+    if (latest == null || !mounted) return;
+    final tags = prefs.autofillTags
+        ? await ref.read(tagRepositoryProvider).getTagsForTransaction(latest.id)
+        : const <Tag>[];
+    if (!mounted) return;
+    final note = latest.notes?.trim() ?? '';
+    setState(() {
+      if (prefs.autofillNote &&
+          note.isNotEmpty &&
+          _notesController.text.trim().isEmpty) {
+        _notesController.text = note;
+      }
+      final have = _selectedTags.map((t) => t.id).toSet();
+      final add = tags.where((t) => !have.contains(t.id)).toList();
+      if (add.isNotEmpty) _selectedTags = [..._selectedTags, ...add];
+    });
   }
 
   // ── Save Logic ───────────────────────────────────────────────────────────
@@ -987,43 +1149,63 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   /// amount field. Disabled in edit mode.
   Future<void> _save({bool keepOpen = false}) async {
     final l10n = context.l10n;
+    // A linked transaction saves only note, tags and attachments.
+    final locked = _linkedInfo() != null;
     if (_type == 'transfer') {
       await _saveTransfer(keepOpen: keepOpen);
       return;
     }
 
+    // The name is optional: spaces-only is stored empty.
     final name = _nameController.text.trim();
     final amount = double.tryParse(
       _amountController.text.trim().replaceAll(',', ''),
     );
 
-    if (name.isEmpty) {
-      KuberHaptics.reject();
-      showKuberSnackBar(context, l10n.enterTransactionName, isError: true);
-      return;
-    }
-    if (amount == null || amount <= 0) {
-      KuberHaptics.reject();
-      showKuberSnackBar(context, l10n.enterValidAmount, isError: true);
-      return;
-    }
-    if (_selectedCategoryId == null) {
-      KuberHaptics.reject();
-      showKuberSnackBar(context, l10n.selectCategoryError, isError: true);
-      return;
-    }
-    if (_selectedAccountId == null) {
-      KuberHaptics.reject();
-      showKuberSnackBar(context, l10n.selectAccountError, isError: true);
-      return;
-    }
-
-    if (_splitInvalid) {
-      KuberHaptics.reject();
-      showKuberSnackBar(context, l10n.msTxnSplitErr, isError: true);
-      return;
+    if (!locked) {
+      if (amount == null || amount <= 0) {
+        KuberHaptics.reject();
+        showKuberSnackBar(context, l10n.enterValidAmount, isError: true);
+        return;
+      }
+      if (_selectedCategoryId == null) {
+        KuberHaptics.reject();
+        showKuberSnackBar(context, l10n.selectCategoryError, isError: true);
+        return;
+      }
+      if (_selectedAccountId == null) {
+        KuberHaptics.reject();
+        showKuberSnackBar(context, l10n.selectAccountError, isError: true);
+        return;
+      }
+      if (_splitInvalid) {
+        KuberHaptics.reject();
+        showKuberSnackBar(context, l10n.msTxnSplitErr, isError: true);
+        return;
+      }
     }
     final t = _isEditing ? widget.transaction! : Transaction();
+    if (!locked) _fillFields(t, name, amount!);
+    t.notes = _notesController.text.trim().isEmpty
+        ? null
+        : _notesController.text.trim();
+    t.updatedAt = DateTime.now();
+    if (!_isEditing && widget.sourceNoteId != null) {
+      t.sourceNoteId = widget.sourceNoteId;
+    }
+
+    // Set attachment paths for existing attachments (edit mode)
+    if (_isEditing) {
+      t.attachmentPaths = _attachmentPaths
+          .where((p) => !_removedAttachments.contains(p))
+          .toList();
+    }
+    await _persist(t, keepOpen: keepOpen, upsertSuggestion: !locked);
+  }
+
+  /// The fields a linked transaction locks (everything but note, tags and
+  /// attachments).
+  void _fillFields(Transaction t, String name, double amount) {
     t.name = name;
     if (_isEmi) {
       // The two parts always add up to the EMI amount.
@@ -1038,23 +1220,16 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     t.type = _type;
     t.categoryId = _selectedCategoryId.toString();
     t.accountId = _selectedAccountId.toString();
-    t.notes = _notesController.text.trim().isEmpty
-        ? null
-        : _notesController.text.trim();
     t.nameLower = name.toLowerCase();
     t.createdAt = _selectedDate;
-    t.updatedAt = DateTime.now();
-    if (!_isEditing && widget.sourceNoteId != null) {
-      t.sourceNoteId = widget.sourceNoteId;
-    }
+  }
 
-    // Set attachment paths for existing attachments (edit mode)
-    if (_isEditing) {
-      t.attachmentPaths = _attachmentPaths
-          .where((p) => !_removedAttachments.contains(p))
-          .toList();
-    }
-
+  Future<void> _persist(
+    Transaction t, {
+    required bool keepOpen,
+    required bool upsertSuggestion,
+  }) async {
+    final l10n = context.l10n;
     try {
       final int resultId;
       if (_isEditing) {
@@ -1064,7 +1239,9 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       } else {
         resultId = await ref.read(transactionListProvider.notifier).add(t);
       }
-      ref.read(suggestionServiceProvider).upsertSuggestion(t).ignore();
+      if (upsertSuggestion) {
+        ref.read(suggestionServiceProvider).upsertSuggestion(t).ignore();
+      }
 
       // Save attachments
       if (_pendingAttachments.isNotEmpty || _removedAttachments.isNotEmpty) {
@@ -1170,6 +1347,11 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               amount: amount,
               createdAt: _selectedDate,
               notes: notes,
+              tagIds: _initialTagIds != null &&
+                      _initialTagIds!.length == _selectedTags.length &&
+                      _initialTagIds!.containsAll(_selectedTags.map((t) => t.id))
+                  ? null
+                  : _selectedTags.map((tag) => tag.id).toList(),
             );
       } else {
         await ref
@@ -1180,6 +1362,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               amount: amount,
               createdAt: _selectedDate,
               notes: notes,
+              tagIds: _selectedTags.map((tag) => tag.id).toList(),
             );
       }
     } catch (e) {

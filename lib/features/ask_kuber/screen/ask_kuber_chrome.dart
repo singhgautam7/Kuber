@@ -147,12 +147,14 @@ class ChatInputBar extends StatelessWidget {
   final TextEditingController controller;
   final bool isProcessing;
   final VoidCallback onSend;
+  final bool autofocus;
 
   const ChatInputBar({
     super.key,
     required this.controller,
     required this.isProcessing,
     required this.onSend,
+    this.autofocus = false,
   });
 
   @override
@@ -182,6 +184,7 @@ class ChatInputBar extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: TextField(
                   controller: controller,
+                  autofocus: autofocus,
                   enabled: !isProcessing,
                   maxLines: 4,
                   minLines: 1,

@@ -1,5 +1,61 @@
 # Changelog
 
+## 7.1.0+72
+
+### New
+
+- **Add transaction:** the name is now optional. Leave it empty and Kuber
+  shows the category, or "From → To" for a transfer, wherever the name would
+  appear.
+- **Configure add transaction** (Settings, or the menu on Add transaction):
+  choose what a suggestion fills in (amount, category, account, note, tags)
+  and edit, reset or hide the quick amount chips. Chips can add or subtract.
+- New icons on the Expense, Income and Transfer selector.
+- **New CSV import:** see a preview before anything is saved (rows, date
+  range, possible duplicates, and every account with its type, which you can
+  change or match to an account you already have), live progress, and a
+  result that says why each row failed. Download the failed rows, fix them
+  and import only those.
+- CSV export, import and the template have a new `account_type` column, so
+  credit cards, wallets and cash come back as the right kind of account.
+- **Linked transactions:** a transaction that belongs to a loan, a lent or
+  borrowed entry, or an investment shows "Part of ..." with a button to open
+  it there. Amount, date, account and type are changed from that item, so
+  the two always match. Note, tags and attachments stay editable.
+- **Voice add** is always in the + long-press menu. If the microphone is off,
+  Kuber asks for it or lets you type instead.
+- **Data** (backup, import, export) can be added to the bottom bar shortcuts.
+  New installs and anyone who never changed their shortcuts get it by default.
+- **Home screen widgets, redesigned:** every widget is resizable, uses your
+  theme, your wallpaper colours (Android 12 and later), light or dark, and
+  has its own settings for background, hidden amounts and what it shows.
+- **Six new widgets:** Ask Kuber bar, Voice add, Quick add, Today's spending,
+  Lent and borrowed, and a Spending calendar.
+- Widgets update as soon as your data changes, and once at midnight for the
+  ones that show today.
+- About has a Changelog link.
+
+### Improved
+
+- The same tap ripple on every card, row, menu item and chip.
+- Importing a large CSV is much faster and the app stays responsive.
+- Possible duplicates are matched one for one, so two real teas on the same
+  day are never both skipped.
+
+### Fixed
+
+- Tags on transfers were lost when saving, editing or deleting a transfer.
+  They now survive save, edit, duplicate, CSV and backup.
+- CSV import could merge separate transfers into one, so they disappeared
+  from History. Every transfer now keeps its own pair.
+- CSV import saved unreadable dates as today and dropped rows without a
+  reason. Every row is now imported, skipped as a duplicate, or listed with
+  the reason it failed.
+- An account named like "cred IndusInd" was imported as a bank account
+  instead of a credit card.
+- Editing a lent or borrowed transaction from History no longer leaves the
+  ledger entry out of date.
+
 ## 7.0.0+71
 
 ### New

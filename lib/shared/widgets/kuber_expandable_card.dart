@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 
 /// A bordered question and answer: collapsed by default, expands on tap
 /// (height spring, 180 degree chevron).
@@ -34,7 +35,8 @@ class _KuberExpandableCardState extends State<KuberExpandableCard> {
           Semantics(
             button: true,
             expanded: _open,
-            child: InkWell(
+            child: KuberInkWell(
+              material: true,
               onTap: () => setState(() => _open = !_open),
               child: Padding(
                 padding: const EdgeInsets.symmetric(

@@ -708,6 +708,20 @@ class _FeedbackCard extends StatelessWidget {
             indent: 16,
             endIndent: 16,
           ),
+          _FeedbackTile(
+            icon: Icons.history_rounded,
+            label: context.l10n.aboutChangelogTitle,
+            subtitle: context.l10n.aboutChangelogSubtitle,
+            onTap: () => launchUrl(Uri.parse(kKuberChangelogUrl),
+                mode: LaunchMode.externalApplication),
+          ),
+          Divider(
+            height: 1,
+            thickness: 1,
+            color: cs.outlineVariant,
+            indent: 16,
+            endIndent: 16,
+          ),
           // Same entry as Mull's About: the developer's Play Store page.
           _FeedbackTile(
             icon: Icons.apps_rounded,

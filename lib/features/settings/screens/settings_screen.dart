@@ -121,6 +121,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             group(Icons.tune_rounded, l.setGroupPrefs,
                 l.setPrefsSub(language, '${currency.symbol} ${currency.code}', numberSystemName(l, number)),
                 SettingsArea.prefs),
+            SettingsAnchor('addTransaction', child: KuberGroupRow(
+              icon: Icons.post_add_rounded,
+              title: l.addSetRow,
+              subtitle: l.addSetRowSub,
+              onTap: () => context.push('/more/settings/preferences/add-transaction'),
+            )),
             if (AppDrawerEntries.supported)
               Consumer(
                 builder: (_, ref, _) {

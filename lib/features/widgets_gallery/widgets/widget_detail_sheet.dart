@@ -3,145 +3,104 @@ import 'package:kuber/core/motion/route_styles.dart';
 
 import '../../../core/services/home_widget_bridge.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/l10n_ext.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
+import '../../../shared/widgets/kuber_segmented_control.dart';
+import '../../../shared/widgets/sheet_button_section.dart';
+import '../../widget_editor/widgets/widget_settings_preview.dart';
 import '../data/widget_catalog.dart';
 
-/// Opens the widget detail sheet for [entry].
-Future<void> showWidgetDetailSheet(
-  BuildContext context,
-  WidgetCatalogEntry entry,
-) {
+/// Asks the launcher to pin [spec]'s widget (Android's pin request); when the
+/// launcher cannot, explains how to add it by hand. True when a request went out.
+Future<bool> pinWidget(BuildContext context, WidgetSpec spec) async {
+  final supported = await HomeWidgetBridge.isPinSupported();
+  final ok = supported && await HomeWidgetBridge.requestPin(spec.provider);
+  if (!ok && context.mounted) _showFallback(context);
+  return ok;
+}
+
+void _showFallback(BuildContext context) {
+  final l = context.l10n;
+  showDialog<void>(
+    animationStyle: kuberDialogStyle(context),
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.wdgGalFallbackTitle),
+      content: Text(l.wdgGalFallbackBody),
+      actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l.gotIt))],
+    ),
+  );
+}
+
+/// Opens the widget detail sheet for [spec]: the design at every size and
+/// "Add to home screen".
+Future<void> showWidgetDetailSheet(BuildContext context, WidgetSpec spec) {
   return showModalBottomSheet(
-      sheetAnimationStyle: kuberSheetStyle(context),
+    sheetAnimationStyle: kuberSheetStyle(context),
     context: context,
     useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _WidgetDetailSheet(entry: entry),
+    builder: (_) => _WidgetDetailSheet(spec: spec),
   );
 }
 
-class _WidgetDetailSheet extends StatelessWidget {
-  final WidgetCatalogEntry entry;
-  const _WidgetDetailSheet({required this.entry});
+class _WidgetDetailSheet extends StatefulWidget {
+  const _WidgetDetailSheet({required this.spec});
+
+  final WidgetSpec spec;
+
+  @override
+  State<_WidgetDetailSheet> createState() => _WidgetDetailSheetState();
+}
+
+class _WidgetDetailSheetState extends State<_WidgetDetailSheet> {
+  late int _size = widget.spec.main;
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
+    final spec = widget.spec;
     final cs = Theme.of(context).colorScheme;
-    final isSmall = entry.sizeLabel.startsWith('2');
-
     return KuberBottomSheet(
-      title: entry.name,
-      subtitle: entry.description,
+      title: widgetName(l, spec.kind),
+      description: widgetDesc(l, spec.kind),
       // ignore: sort_child_properties_last
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Preview
-          Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: isSmall ? 200 : double.infinity,
-              ),
-              child: entry.preview(context),
+          WidgetWallpaper(
+            padding: KuberSpace.md,
+            child: WidgetPreview(kind: spec.kind, size: spec.sizes[_size]),
+          ),
+          if (spec.sizes.length > 1) ...[
+            const SizedBox(height: KuberSpace.lg),
+            Text(l.wdgGalSizes.toUpperCase(),
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(letterSpacing: 0.8, color: cs.onSurfaceVariant)),
+            const SizedBox(height: KuberSpace.sm),
+            KuberSegmentedControl<int>(
+              values: [for (var i = 0; i < spec.sizes.length; i++) i],
+              labels: [for (final s in spec.sizes) sizeLabel(s)],
+              selected: _size,
+              onSelected: (i) => setState(() => _size = i),
             ),
-          ),
-          const SizedBox(height: KuberSpace.xl),
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(KuberShape.small),
-                  border: Border.all(color: cs.outline),
-                ),
-                child: Text(
-                  entry.sizeLabel,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              if (entry.needsConfig) ...[
-                const SizedBox(width: 8),
-                Text(
-                  'Setup on placement',
-                  style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: KuberSpace.md),
-          Text(
-            entry.info,
-            style: TextStyle(
-              fontSize: 14,
-              height: 1.5,
-              color: cs.onSurfaceVariant,
-            ),
-          ),
+          ],
+          const SizedBox(height: KuberSpace.lg),
+          Text(l.wdgGalNote, style: Theme.of(context).textTheme.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
         ],
       ),
-      actions: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: () => _addToHome(context),
-              icon: const Icon(Icons.add_to_home_screen_outlined, size: 20),
-              label: const Text('Add to Home'),
-            ),
-          ),
-          const SizedBox(height: KuberSpace.sm),
-          SizedBox(
-            width: double.infinity,
-            child: TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Close'),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _addToHome(BuildContext context) async {
-    final navigator = Navigator.of(context);
-    final supported = await HomeWidgetBridge.isPinSupported();
-    if (!supported) {
-      if (context.mounted) _showFallback(context);
-      return;
-    }
-    final ok = await HomeWidgetBridge.requestPin(entry.providerClass);
-    if (!ok) {
-      if (context.mounted) _showFallback(context);
-      return;
-    }
-    // The launcher now shows its own confirmation dialog; close the sheet.
-    navigator.pop();
-  }
-
-  void _showFallback(BuildContext context) {
-    showDialog<void>(
-      animationStyle: kuberDialogStyle(context),
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Add from your home screen'),
-        content: const Text(
-          "Your launcher doesn't support adding widgets directly. Long-press an "
-          "empty spot on your home screen, tap Widgets, and find Kuber in the list.",
+      actions: SheetButtonSection(
+        padding: EdgeInsets.zero,
+        primary: SheetAction(
+          label: l.wdgGalAddHome,
+          icon: Icons.add_to_home_screen_outlined,
+          onPressed: () async {
+            final navigator = Navigator.of(context);
+            // The launcher shows its own confirmation; close the sheet once it was asked.
+            if (await pinWidget(context, spec)) navigator.pop();
+          },
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it'),
-          ),
-        ],
       ),
     );
   }

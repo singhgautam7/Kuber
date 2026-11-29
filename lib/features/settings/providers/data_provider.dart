@@ -364,6 +364,13 @@ class DataController extends StateNotifier<DataState> {
     _refreshData();
   }
 
+  /// After the CSV import screen wrote rows (the same follow-up as
+  /// [runImport]): reseed Home rows, then refresh every derived provider.
+  Future<void> afterCsvImport() async {
+    await onHomeV2DataRestored(_ref, _service.isar, jsonRestore: false);
+    await _refreshData();
+  }
+
   void reset() {
     state = DataState();
   }

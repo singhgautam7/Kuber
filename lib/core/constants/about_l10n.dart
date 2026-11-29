@@ -1,5 +1,6 @@
 /// Official Kuber community channel (About and Feedback).
 const kKuberTelegramUrl = 'https://t.me/KuberHQ';
+const kKuberChangelogUrl = 'https://kuber.pages.dev/changelog/';
 
 final Map<String, Map<String, String>> aboutL10n = {
   // Eyebrows / Headings

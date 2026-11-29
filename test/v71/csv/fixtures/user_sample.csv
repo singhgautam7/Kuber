@@ -1,0 +1,12 @@
+﻿id,date,name,amount,type,category,account,notes,from_account,to_account,tags,group,frequency
+1,2013-12-17T10:30:00.000,,1000.0,transfer,,Wallet,Initial deposit,Wallet,Bank 1234,,,
+3,2013-12-19T10:30:00.000,Salary,25000.0,income,Salary,Bank NRI,Salary Transfer,,,employer,INCOME,
+4,2013-12-30T10:30:00.000,,20000.0,transfer,,Bank NRI,Self Withdrawal,Bank NRI,Wallet,,,
+6,2014-01-13T10:30:00.000,Salary,16557.0,income,Salary,Bank NRI,Salary Transfer,,,employer,INCOME,
+9,2014-01-16T11:30:00.000,,5000.0,transfer,,Wallet,,Wallet,Bank 1234,,,
+11,2014-01-21T10:30:00.000,,1000.0,transfer,,Bank 1234,Trip,Bank 1234,Wallet,,,
+13,2014-01-16T11:00:00.000,,10000.0,transfer,,Bank NRI,Family visit,Bank NRI,Wallet,,,
+15,2014-01-24T10:30:00.000,,4000.0,transfer,,Bank NRI,Trip,Bank NRI,Wallet,,,
+17,2014-01-25T10:30:00.000,,500.0,transfer,,Bank NRI,ATM,Bank NRI,Wallet,,,
+19,2014-01-31T22:30:00.000,Monthly adjustment,29500.0,expense,Adjustment,Wallet,Monthly balance adjustment,,,monthly_adjustment,OTHER,
+20,2026-11-02T11:53:00.000,Electricity Bill,2437.0,expense,Electricity,CRED IndusInd Credit Card,Home electricity bill,,,utility_bills|cc_expense,BILLS,

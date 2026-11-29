@@ -13,7 +13,9 @@ import '../../settings/providers/settings_provider.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../recurring/providers/recurring_provider.dart';
 import '../../recurring/widgets/rule_sheet.dart';
+import '../../../core/motion/pressable.dart';
 import '../../../shared/widgets/kuber_home_widget_title.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class HomeRecurringCard extends ConsumerWidget {
   const HomeRecurringCard({super.key});
@@ -84,11 +86,10 @@ class HomeRecurringCard extends ConsumerWidget {
                         ? harmonizeCategory(context, Color(cat.colorValue))
                         : cs.onSurfaceVariant;
 
-                    return GestureDetector(
-                      onTap: () => showRuleSheet(context, ref, rule),
+                    return Pressable(
+                      kind: PressKind.card,
                       child: Container(
                         margin: const EdgeInsets.only(bottom: KuberSpace.sm),
-                        padding: const EdgeInsets.all(KuberSpace.md),
                         decoration: BoxDecoration(
                           color: cs.surfaceContainer,
                           borderRadius: BorderRadius.circular(
@@ -98,7 +99,15 @@ class HomeRecurringCard extends ConsumerWidget {
                             color: cs.outlineVariant.withValues(alpha: 0.5),
                           ),
                         ),
-                        child: Row(
+                        child: KuberInkWell(
+                          material: true,
+                          borderRadius: BorderRadius.circular(
+                            KuberShape.largeIncreased,
+                          ),
+                          onTap: () => showRuleSheet(context, ref, rule),
+                          child: Padding(
+                            padding: const EdgeInsets.all(KuberSpace.md),
+                            child: Row(
                           children: [
                             Container(
                               width: 40,
@@ -184,6 +193,8 @@ class HomeRecurringCard extends ConsumerWidget {
                               ],
                             ),
                           ],
+                        ),
+                          ),
                         ),
                       ),
                     );

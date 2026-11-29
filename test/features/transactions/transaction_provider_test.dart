@@ -115,6 +115,7 @@ void main() {
     test('delete calls delete for non-transfer', () async {
       final normal = makeTransaction(id: 5, isTransfer: false);
       when(() => mockRepo.getById(5)).thenAnswer((_) async => normal);
+      when(() => mockRepo.isLockedLinked(normal)).thenAnswer((_) async => false);
       when(() => mockRepo.delete(5)).thenAnswer((_) async {});
       when(() => mockBudgetRepo.getByCategory(any()))
           .thenAnswer((_) async => null);
@@ -130,7 +131,7 @@ void main() {
       final b = makeTransaction(id: 2, isTransfer: false);
       when(() => mockRepo.getById(1)).thenAnswer((_) async => a);
       when(() => mockRepo.getById(2)).thenAnswer((_) async => b);
-      when(() => mockRepo.deleteByIds(any())).thenAnswer((_) async {});
+      when(() => mockRepo.deleteByIds(any())).thenAnswer((_) async => <int>[]);
       when(() => mockBudgetRepo.getByCategory(any()))
           .thenAnswer((_) async => null);
 
@@ -151,7 +152,7 @@ void main() {
       when(() => mockRepo.getById(5)).thenAnswer((_) async => leg);
       when(() => mockRepo.findTransferPair('tf123', 5))
           .thenAnswer((_) async => pair);
-      when(() => mockRepo.deleteByIds(any())).thenAnswer((_) async {});
+      when(() => mockRepo.deleteByIds(any())).thenAnswer((_) async => <int>[]);
 
       await container.read(transactionListProvider.future);
       await container.read(transactionListProvider.notifier).deleteMany([5]);

@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- UpcomingEventsWidgetProvider. Sizes from the v7.1.0 handoff table: min 2x2, default 4x2, max 4x3 cells.
+     No updatePeriodMillis: widgets redraw when their data changes and at midnight (WidgetScheduler). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="302dp"
-    android:minHeight="146dp"
-    android:minResizeWidth="220dp"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
     android:minResizeHeight="110dp"
+    android:maxResizeWidth="250dp"
+    android:maxResizeHeight="180dp"
     android:targetCellWidth="4"
     android:targetCellHeight="2"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/widget_upcoming_events"
-    android:previewLayout="@layout/widget_upcoming_events"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/w_loading"
+    android:previewLayout="@layout/w_pv_upcoming_events"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
+    android:configure="com.grs.kuber.widgets.WidgetSettingsActivity"
     android:description="@string/w_desc_upcoming_events" />

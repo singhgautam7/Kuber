@@ -21,6 +21,8 @@
 import 'package:kuber/core/utils/locale_font.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
+import '../../../core/motion/pressable.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../../shared/widgets/kuber_progress.dart';
@@ -253,7 +255,8 @@ class LedgerEntryCard extends ConsumerWidget {
             '${isLent ? '+' : '−'}${fmt.formatCurrency(remaining)}',
             masked,
           );
-    final row = InkWell(
+    final row = KuberInkWell(
+      press: PressKind.row,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),

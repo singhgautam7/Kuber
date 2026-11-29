@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- RecentTransactionsWidgetProvider. Sizes from the v7.1.0 handoff table: min 4x2, default 4x3, max 4x4 cells.
+     No updatePeriodMillis: widgets redraw when their data changes and at midnight (WidgetScheduler). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="302dp"
-    android:minHeight="146dp"
-    android:minResizeWidth="220dp"
+    android:minWidth="250dp"
+    android:minHeight="180dp"
+    android:minResizeWidth="250dp"
     android:minResizeHeight="110dp"
+    android:maxResizeWidth="250dp"
+    android:maxResizeHeight="250dp"
     android:targetCellWidth="4"
-    android:targetCellHeight="2"
-    android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/widget_recent_transactions"
-    android:previewLayout="@layout/widget_recent_transactions"
-    android:resizeMode="horizontal|vertical"
+    android:targetCellHeight="3"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/w_loading"
+    android:previewLayout="@layout/w_pv_recent_transactions"
+    android:resizeMode="vertical"
     android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
+    android:configure="com.grs.kuber.widgets.WidgetSettingsActivity"
     android:description="@string/w_desc_recent_transactions" />

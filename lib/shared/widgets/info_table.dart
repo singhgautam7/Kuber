@@ -79,6 +79,10 @@ class InfoTableDataRow extends InfoTableRow {
   /// Color for [valueLeadingIcon]. Defaults to the muted label color.
   final Color? valueIconColor;
 
+  /// A small 16 dp icon after the value in onSurfaceVariant (the lock on a
+  /// linked transaction's locked fields).
+  final IconData? valueTrailingIcon;
+
   /// Renders a trailing chevron and a press state.
   final bool tappable;
   final VoidCallback? onTap;
@@ -93,6 +97,7 @@ class InfoTableDataRow extends InfoTableRow {
     this.valueColor,
     this.valueLeadingIcon,
     this.valueIconColor,
+    this.valueTrailingIcon,
     this.tappable = false,
     this.onTap,
     this.onLongPress,
@@ -191,7 +196,8 @@ class _RowWidget extends StatelessWidget {
     if (maxWidth > half) {
       final longestWord =
           r.label.split(' ').map((w) => width(w, labelStyle)).fold(0.0, max);
-      final value = width(r.value, _valueStyle(cs)) + (r.valueLeadingIcon != null ? 26 : 0);
+      final value = width(r.value, _valueStyle(cs)) + (r.valueLeadingIcon != null ? 26 : 0) +
+          (r.valueTrailingIcon != null ? 22 : 0);
       maxWidth = max(longestWord, rowWidth - 16 - trailing - min(value, half));
     }
     return ConstrainedBox(
@@ -323,6 +329,10 @@ class _RowWidget extends StatelessWidget {
             maxLines: 2,
           ),
         ),
+        if (r.valueTrailingIcon != null) ...[
+          const SizedBox(width: 6),
+          Icon(r.valueTrailingIcon, size: 16, color: cs.onSurfaceVariant),
+        ],
       ],
     );
   }

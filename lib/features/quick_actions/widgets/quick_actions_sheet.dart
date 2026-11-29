@@ -245,7 +245,9 @@ class _ShortcutsGrid extends ConsumerWidget {
       physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: KuberSpace.lg,
       crossAxisSpacing: KuberSpace.sm,
-      childAspectRatio: 0.72,
+      // Taller cells as the font grows, so two-line labels never overflow.
+          childAspectRatio:
+              0.72 / MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 2.0),
       children: [
         for (final s in shortcuts)
           _ShortcutCell(

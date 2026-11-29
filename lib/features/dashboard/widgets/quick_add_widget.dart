@@ -1,4 +1,5 @@
 import 'package:kuber/core/utils/locale_font.dart';
+import 'package:kuber/core/motion/pressable.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
@@ -21,6 +22,7 @@ import '../../quick_add/services/quick_add_parser.dart';
 import '../../../core/utils/fuzzy_category_matcher.dart';
 import '../../../shared/widgets/kuber_home_widget_title.dart';
 import '../../../shared/widgets/app_icon_button.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
 
@@ -309,8 +311,8 @@ class _QuickAddWidgetState extends ConsumerState<QuickAddWidget> {
                 final isEmpty = value.text.trim().isEmpty;
                 final isActive = !isEmpty || _isLoading;
 
-                return GestureDetector(
-                  onTap: (_isLoading || isEmpty) ? null : _submit,
+                return Pressable(
+                  kind: PressKind.fab,
                   child: AnimatedContainer(
                     duration: const Duration(milliseconds: 200),
                     width: 56,
@@ -319,7 +321,11 @@ class _QuickAddWidgetState extends ConsumerState<QuickAddWidget> {
                       color: isActive ? cs.primary : cs.surfaceContainerHigh,
                       shape: BoxShape.circle,
                     ),
-                    child: Center(
+                    child: KuberInkWell(
+                      material: true,
+                      borderRadius: BorderRadius.circular(KuberShape.full),
+                      onTap: (_isLoading || isEmpty) ? null : _submit,
+                      child: Center(
                       child: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 200),
                         child: _isLoading
@@ -338,6 +344,7 @@ class _QuickAddWidgetState extends ConsumerState<QuickAddWidget> {
                                     : cs.onSurfaceVariant,
                               ),
                       ),
+                    ),
                     ),
                   ),
                 );

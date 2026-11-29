@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day of the spending calendar: tinted square, optional ring for today, day number. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_cc"
+    android:layout_width="0dp"
+    android:layout_height="match_parent"
+    android:layout_margin="2dp"
+    android:layout_weight="1">
+    <ImageView android:id="@+id/w_cc_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_inner" />
+    <ImageView android:id="@+id/w_cc_ring" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_cal_ring"
+        android:visibility="gone" />
+    <TextView android:id="@+id/w_cc_t" style="@style/W.Label" android:layout_width="match_parent"
+        android:layout_height="match_parent" android:gravity="center" android:maxLines="1" android:textSize="11sp" />
+</FrameLayout>

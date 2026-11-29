@@ -1,347 +1,520 @@
+import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 import 'package:isar_community/isar.dart';
-import 'package:path_provider/path_provider.dart';
 
 import '../../features/accounts/data/account.dart';
 import '../../features/accounts/providers/account_provider.dart';
 import '../../features/budgets/data/budget.dart';
 import '../../features/categories/data/category.dart';
+import '../../features/ledger/data/ledger.dart';
+import '../../features/loans/data/loan.dart';
+import '../../features/investments/data/investment.dart';
 import '../../features/notes/data/kuber_note.dart';
-import '../../features/notes/utils/note_format.dart';
-import '../../features/pro/paywall/pro_state.dart';
+import '../../features/recurring/data/recurring_rule.dart';
+import '../../features/reminders/data/reminder.dart';
 import '../../features/sms_import/data/sms_import_repository.dart';
-import '../../features/sms_import/data/sms_import_usage.dart';
+import '../../features/sms_import/data/sms_transaction.dart';
 import '../../features/transactions/data/transaction.dart';
 import '../../features/transactions/providers/transaction_provider.dart';
 import '../../features/upcoming_events/engine/event_aggregator.dart';
 import '../../features/settings/providers/settings_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../database/isar_service.dart';
 import '../theme/kuber_tokens.dart';
 import '../utils/formatters.dart';
+import '../utils/locale_font.dart';
 import 'home_widget_bridge.dart';
+import 'widget_payloads.dart';
+import 'widget_sync_plan.dart';
 
-/// Owns all Flutter -> native home-screen widget data sync. Computes each
-/// widget's JSON payload from Isar, renders the chart bitmaps, and pushes
-/// everything through the widgets channel (HomeWidgetBridge). Runs post-first-frame and on app
-/// resume; must never block startup or throw into the caller.
+/// Owns all Flutter -> native home-screen widget data sync (v7.1.0).
+///
+/// Data-driven, not timer-driven: Isar `watchLazy` on the collections a widget
+/// reads marks the affected [WidgetKind]s, a 1 s debounce batches the changes,
+/// and only those kinds are recomputed and pushed. The on-open batch and the
+/// pause sync stay (`syncAll`), but once a full sync ran this process they only
+/// flush what is pending, plus a full pass when the calendar day changed.
+/// Date-driven redraws (month change, "Today") happen natively at midnight from
+/// the stored series, without Flutter.
+///
+/// Saving a transaction never awaits any of this: the watcher fires after the
+/// commit and the work runs on its own timer.
 class WidgetSyncService {
-  WidgetSyncService(this.ref);
+  WidgetSyncService(this.ref) {
+    _debouncer = WidgetSyncDebouncer(onFire: (kinds) => _runKinds(kinds));
+  }
   final Ref ref;
+
+  late final WidgetSyncDebouncer _debouncer;
 
   Isar get _isar => ref.read(isarProvider);
   AppFormatter get _fmt => ref.read(formatterProvider);
 
-  /// Active theme family, falling back to the boot-read value while the async
-  /// settings provider hydrates (syncAll can run post-first-frame before
-  /// hydration completes).
   ThemeVariant get _activeVariant {
     final settings = ref.read(settingsProvider).valueOrNull;
     return settings?.themeVariant ?? ref.read(bootThemeProvider).$2;
   }
 
-  /// Token set used for chart bitmaps and payload fallback colors. Native
-  /// home-screen widgets always follow the OS light/dark setting (their
-  /// resources resolve via values-night), so the bitmaps are painted with the
-  /// OS brightness regardless of the in-app mode override.
-  KuberTokens get _tokens => KuberTokens.of(
+  /// Fallback colour for rows without a category colour.
+  int get _fallbackColor => KuberTokens.of(
         _activeVariant,
         ui.PlatformDispatcher.instance.platformBrightness,
-      );
+      ).primary.toARGB32();
 
-  int _argb(ui.Color c) => c.toARGB32();
+  AppLocalizations get _l10n => lookupAppLocalizations(AppLocale.current);
 
-  // Reentrancy guard: syncAll can be triggered from several places (first
-  // frame, app pause, app resume, theme change). Running two full syncs
-  // concurrently doubles the all-transactions scans and bitmap renders for no
-  // benefit; instead, a call that arrives mid-run marks a rerun and the
-  // in-flight run does one more pass at the end with the latest data.
-  bool _syncing = false;
-  bool _rerunRequested = false;
+  // ---- entry points -------------------------------------------------------------
 
+  bool _didFullSync = false;
+  int _lastSyncDay = -1;
+  String? _lastTheme;
+  Future<void>? _running;
+  final Set<WidgetKind> _queued = {};
+
+  /// On-open batch, pause and resume. The first call of a process (or the first
+  /// after midnight) syncs everything; later calls only flush pending changes.
   Future<void> syncAll() async {
-    if (_syncing) {
-      _rerunRequested = true;
+    _ensureWatching();
+    final today = WidgetPayloads.epochDay(DateTime.now());
+    final theme = _activeVariant.name;
+    final themeChanged = _lastTheme != null && _lastTheme != theme;
+    if (!_didFullSync || today != _lastSyncDay) {
+      _didFullSync = true;
+      _lastSyncDay = today;
+      _lastTheme = theme;
+      _debouncer.dispose();
+      await _runKinds(WidgetKind.values.toSet(), theme: true);
       return;
     }
-    _syncing = true;
-    try {
-      do {
-        _rerunRequested = false;
-        await _syncAllOnce();
-      } while (_rerunRequested);
-    } finally {
-      _syncing = false;
+    if (themeChanged) {
+      _lastTheme = theme;
+      await _syncTheme(broadcast: true);
     }
+    _debouncer.flush();
+    await _running;
   }
 
-  Future<void> _syncAllOnce() async {
-    // Publish the active family + mode first so the native side re-tints even
-    // if a later data sub-sync fails.
-    try {
-      await _syncTheme();
-    } catch (_) {}
-    // Load the two collections shared across sub-syncs ONCE per sync run.
-    // Previously each of the 4 txn-consuming sub-syncs re-scanned the full
-    // transactions collection (4x on every sync); categories were re-scanned 3x.
-    List<Transaction> txns = const [];
-    Map<String, Category> cats = const {};
-    List<Account> accounts = const [];
-    try {
-      // Reuse the app's in-memory list instead of a second full-table query:
-      // deserialising 6k rows costs ~15-25 ms on the UI isolate per call, and
-      // this sync runs on every open / resume / pause. `.future` awaits a
-      // fresh load if the list was just invalidated, so it is never stale.
-      txns = await ref.read(transactionListProvider.future);
-    } catch (_) {
+  /// Full pass that ignores the unchanged-payload cache; the perf harness and
+  /// the widget settings screen use it. Returns how long it took.
+  Future<Duration> debugSyncAllTimed() async {
+    final sw = Stopwatch()..start();
+    _lastPayload.clear();
+    _didFullSync = true;
+    _lastSyncDay = WidgetPayloads.epochDay(DateTime.now());
+    await _runKinds(WidgetKind.values.toSet(), theme: true);
+    sw.stop();
+    return sw.elapsed;
+  }
+
+  /// Marks [sources] as changed; the work happens after the debounce.
+  void markChanged(Iterable<WidgetSource> sources) {
+    _debouncer.mark(affectedKinds(sources));
+  }
+
+  // ---- watching -----------------------------------------------------------------
+
+  final List<StreamSubscription<void>> _subs = [];
+  ProviderSubscription<AppFormatter>? _fmtSub;
+  ProviderSubscription<ui.Locale>? _localeSub;
+
+  void _ensureWatching() {
+    if (_subs.isNotEmpty) return;
+    void watch(Stream<void> s, WidgetSource src) =>
+        _subs.add(s.listen((_) => markChanged([src])));
+    final isar = _isar;
+    watch(isar.transactions.watchLazy(), WidgetSource.transactions);
+    watch(isar.accounts.watchLazy(), WidgetSource.accounts);
+    watch(isar.budgets.watchLazy(), WidgetSource.budgets);
+    watch(isar.categorys.watchLazy(), WidgetSource.categories);
+    watch(isar.kuberNotes.watchLazy(), WidgetSource.notes);
+    watch(isar.smsTransactions.watchLazy(), WidgetSource.sms);
+    watch(isar.reminders.watchLazy(), WidgetSource.schedule);
+    watch(isar.loans.watchLazy(), WidgetSource.schedule);
+    watch(isar.investments.watchLazy(), WidgetSource.schedule);
+    watch(isar.recurringRules.watchLazy(), WidgetSource.schedule);
+    // Ledger entries feed both Upcoming events (due dates) and Lent and borrowed.
+    _subs.add(isar.ledgers
+        .watchLazy()
+        .listen((_) => markChanged([WidgetSource.schedule, WidgetSource.ledger])));
+    // Currency or number format changed: every amount string is stale.
+    _fmtSub = ref.listen<AppFormatter>(formatterProvider, (prev, next) {
+      if (prev == null) return;
+      if (prev.currency.code == next.currency.code &&
+          prev.system == next.system &&
+          prev.showCode == next.showCode) {
+        return;
+      }
+      markChanged([WidgetSource.format]);
+    });
+    // Labels follow the app language.
+    _localeSub = ref.listen(localeProvider, (prev, next) {
+      if (prev != null && prev != next) markChanged([WidgetSource.format]);
+    });
+  }
+
+  void dispose() {
+    _debouncer.dispose();
+    for (final s in _subs) {
+      s.cancel();
+    }
+    _subs.clear();
+    _fmtSub?.close();
+    _localeSub?.close();
+  }
+
+  // ---- run ----------------------------------------------------------------------
+
+  /// Runs one pass at a time; kinds that arrive meanwhile are queued for the
+  /// next pass instead of overlapping (overlapping runs double the work).
+  Future<void> _runKinds(Set<WidgetKind> kinds, {bool theme = false}) {
+    _queued.addAll(kinds);
+    final running = _running;
+    if (running != null) return running;
+    final done = () async {
       try {
-        txns = await _allTxns();
+        var first = theme;
+        while (_queued.isNotEmpty) {
+          final batch = Set<WidgetKind>.of(_queued);
+          _queued.clear();
+          await _syncKinds(batch, theme: first);
+          first = false;
+        }
+      } finally {
+        _running = null;
+      }
+    }();
+    _running = done;
+    return done;
+  }
+
+  Future<void> _syncKinds(Set<WidgetKind> kinds, {bool theme = false}) async {
+    if (theme) {
+      try {
+        await _syncTheme(broadcast: false);
       } catch (_) {}
     }
     try {
-      cats = {
-        for (final c in await _isar.categorys.where().findAll()) c.id.toString(): c,
-      };
-    } catch (_) {}
-    try {
-      accounts = await _isar.accounts.where().findAll();
+      await _syncShared();
     } catch (_) {}
 
-    // Each sub-sync is isolated so a single failure cannot break the rest.
-    for (final task in <Future<void> Function()>[
-      () => _syncMonthlyNet(txns),
-      _syncAccountBalances,
-      _syncSmsBadge,
-      () => _syncUpcomingEvents(accounts),
-      () => _syncRecentTransactions(txns, cats, accounts),
-      () => _syncBudgetStatus(txns, cats),
-      _syncNotes,
-      () => _syncCharts(txns, cats),
-    ]) {
+    // Shared inputs, loaded once for this pass and only when a kind needs them.
+    final needTxns = kinds.any((k) => const {
+          WidgetKind.net, WidgetKind.trends, WidgetKind.recent,
+          WidgetKind.donut, WidgetKind.budget, WidgetKind.today,
+          WidgetKind.calendar, WidgetKind.ledger,
+        }.contains(k));
+    final needCats = kinds.any((k) =>
+        const {WidgetKind.recent, WidgetKind.donut, WidgetKind.budget}.contains(k));
+    final needAccounts = kinds.any(
+        (k) => const {WidgetKind.events, WidgetKind.recent, WidgetKind.account}.contains(k));
+
+    List<Transaction> txns = const [];
+    Map<String, Category> cats = const {};
+    List<Account> accounts = const [];
+    if (needTxns) {
       try {
-        await task();
+        // The app's in-memory list: a second full-table query would cost
+        // ~10 ms of deserialisation. `.future` awaits a fresh load if the list
+        // was just invalidated, so it is never stale.
+        txns = await ref.read(transactionListProvider.future);
       } catch (_) {
-        // Swallow: widget sync must never crash the app.
+        try {
+          txns = await _isar.transactions.where().findAll();
+        } catch (_) {}
       }
     }
-  }
+    if (needCats) {
+      try {
+        cats = {for (final c in await _isar.categorys.where().findAll()) c.id.toString(): c};
+      } catch (_) {}
+    }
+    if (needAccounts) {
+      try {
+        accounts = await _isar.accounts.where().findAll();
+      } catch (_) {}
+    }
 
-  // ---- helpers ------------------------------------------------------------
-
-  int get _nowMs => DateTime.now().millisecondsSinceEpoch;
-
-  String _money(num v) => _fmt.formatCurrency(v.abs());
-  String _signed(num v) => '${v >= 0 ? '+' : '−'}${_money(v)}';
-
-  bool _isSpendable(Transaction t) => !t.isTransfer && !t.isBalanceAdjustment;
-
-  Future<List<Transaction>> _allTxns() => _isar.transactions.where().findAll();
-
-  Future<void> _save(String key, Map<String, dynamic> data, String androidName) async {
-    await HomeWidgetBridge.save(key, jsonEncode(data));
-    await HomeWidgetBridge.update(androidName);
-  }
-
-  String _hex(int argb) => '#${(argb & 0xFFFFFFFF).toRadixString(16).padLeft(8, '0')}';
-
-  // ---- 0. Theme ------------------------------------------------------------
-
-  /// Publishes the active theme family for the native providers. The Kotlin
-  /// side (WidgetTheme.kt) maps the family name onto its per-family color
-  /// resources; light/dark stays with the OS resource system (values-night).
-  Future<void> _syncTheme() async {
-    await HomeWidgetBridge.save('theme_family', _activeVariant.name);
-  }
-
-  // ---- 1. Monthly Net -----------------------------------------------------
-
-  Future<void> _syncMonthlyNet(List<Transaction> txns) async {
     final now = DateTime.now();
-    final monthStart = DateTime(now.year, now.month);
-    var income = 0.0, expense = 0.0;
-    for (final t in txns) {
-      if (!_isSpendable(t) || t.createdAt.isBefore(monthStart)) continue;
-      if (t.type == 'income') {
-        income += t.spendAmount;
-      } else {
-        expense += t.spendAmount;
+    Map<String, double>? byCat;
+    Map<String, dynamic>? seriesCache;
+    Map<String, dynamic> series() => seriesCache ??= WidgetPayloads.series(txns, now);
+    Map<String, double> monthByCat() => byCat ??= WidgetPayloads.monthSpendByCategory(txns, now);
+
+    // Each kind is isolated: a failure shows "Can't load" on that widget only.
+    final tasks = <WidgetKind, Future<void> Function()>{
+      // Net, Trends, Today and the calendar all read the per-day series natively.
+      WidgetKind.net: () async => _put(_seriesKinds, 'wseries', series()),
+      WidgetKind.trends: () async => _put(_seriesKinds, 'wseries', series()),
+      WidgetKind.calendar: () async => _put(_seriesKinds, 'wseries', series()),
+      WidgetKind.today: () async {
+        _put(_seriesKinds, 'wseries', series());
+        final budgets = await _isar.budgets.where().findAll();
+        _put(WidgetKind.today, 'today_budget',
+            WidgetPayloads.todayBudget(txns, budgets, _fmt, now));
+      },
+      WidgetKind.ledger: () async {
+        final ledgers = await _isar.ledgers.where().findAll();
+        _put(WidgetKind.ledger, 'lent_borrowed',
+            WidgetPayloads.ledger(ledgers, txns, _fmt, now));
+      },
+      WidgetKind.account: () => _syncAccounts(accounts, now),
+      WidgetKind.sms: () => _syncSms(now),
+      WidgetKind.events: () => _syncEvents(accounts, now),
+      WidgetKind.recent: () async => _put(
+          WidgetKind.recent,
+          'recent_transactions',
+          WidgetPayloads.recent(
+            txns, cats,
+            {for (final a in accounts) a.id.toString(): a.name},
+            _fmt, now,
+            expenseLabel: _l10n.wdgExpense,
+            incomeLabel: _l10n.wdgIncome,
+            fallbackColor: _fallbackColor,
+          )),
+      WidgetKind.donut: () async => _put(
+          WidgetKind.donut,
+          'category_donut',
+          WidgetPayloads.donut(monthByCat(), cats, _fmt, now,
+              monthName: _monthName(now),
+              otherLabel: _l10n.wdgOther,
+              fallbackName: _l10n.wdgOther,
+              fallbackColor: _fallbackColor)),
+      WidgetKind.budget: () async {
+        final budgets = await _isar.budgets.where().findAll();
+        _put(
+            WidgetKind.budget,
+            'budget_status',
+            WidgetPayloads.budgets(budgets, monthByCat(), cats, _fmt, now,
+                monthName: _monthName(now), fallbackName: _l10n.wdgNameBudget));
+      },
+      WidgetKind.notes: () async {
+        final notes = await _isar.kuberNotes.where().findAll();
+        _put(
+            WidgetKind.notes,
+            'notes',
+            WidgetPayloads.notes(notes, now,
+                untitled: _l10n.wdgUntitled, preview: notePreview));
+      },
+    };
+
+    final changed = <WidgetKind>{};
+    for (final kind in kinds) {
+      final run = tasks[kind];
+      if (run == null) continue;
+      try {
+        await run();
+      } catch (e, s) {
+        debugPrint('Kuber: widget sync of ${kind.id} failed: $e\n$s');
+        _putError(kind);
       }
     }
-    final net = income - expense;
-    final empty = income == 0 && expense == 0;
-    await _save('monthly_net', {
-      'state': empty ? 'empty' : 'populated',
-      'net': _signed(net),
-      'netSign': net >= 0 ? 'income' : 'expense',
-      'subline': 'Income ${_money(income)} · Expense ${_money(expense)}',
-      'updatedMillis': _nowMs,
-    }, 'MonthlyNetWidgetProvider');
-  }
-
-  // ---- 2. Account Balances ------------------------------------------------
-
-  Future<void> _syncAccountBalances() async {
-    final accounts = await ref.read(allAccountsProvider.future);
-    final balances = await ref.read(accountBalancesProvider.future);
-    for (final Account a in accounts) {
-      if (a.isDisabled) continue;
-      final bal = (balances[a.id] ?? 0).toDouble();
-      await HomeWidgetBridge.save('acct_${a.id}', jsonEncode({
-        'name': a.name,
-        'balance': '${bal < 0 ? '−' : ''}${_money(bal)}',
-        'sign': bal < 0 ? 'expense' : 'income',
-        'updatedMillis': _nowMs,
-      }));
+    changed.addAll(_changedKinds);
+    _changedKinds.clear();
+    for (final kind in changed) {
+      for (final p in kind.providers) {
+        await HomeWidgetBridge.update(p);
+      }
     }
-    await HomeWidgetBridge.update('AccountBalanceWidgetProvider');
   }
 
-  // ---- 3. SMS Import Badge -------------------------------------------------
+  // ---- saving -------------------------------------------------------------------
 
-  Future<void> _syncSmsBadge() async {
+  static const _seriesKinds = [
+    WidgetKind.net,
+    WidgetKind.trends,
+    WidgetKind.today,
+    WidgetKind.calendar,
+  ];
+
+  final Map<String, String> _lastPayload = {};
+  final Set<WidgetKind> _changedKinds = {};
+
+  /// Writes [data] under [key] unless it equals what was last written (ignoring
+  /// the timestamp), and remembers that [kind] (a kind or a list) must be redrawn.
+  void _put(Object kind, String key, Map<String, dynamic> data) {
+    final cmp = jsonEncode({...data}..remove('updatedMillis'));
+    if (_lastPayload[key] == cmp) return;
+    _lastPayload[key] = cmp;
+    if (kind is WidgetKind) {
+      _changedKinds.add(kind);
+    } else {
+      _changedKinds.addAll(kind as List<WidgetKind>);
+    }
+    unawaited(HomeWidgetBridge.save(key, jsonEncode(data)));
+  }
+
+  void _putError(WidgetKind kind) {
+    final key = _dataKey(kind);
+    _lastPayload.remove(key);
+    _changedKinds.add(kind);
+    unawaited(HomeWidgetBridge.save(
+        key,
+        jsonEncode({
+          'state': 'error',
+          'updatedMillis': DateTime.now().millisecondsSinceEpoch,
+        })));
+  }
+
+  String _dataKey(WidgetKind kind) => switch (kind) {
+        WidgetKind.net || WidgetKind.trends || WidgetKind.today || WidgetKind.calendar => 'wseries',
+        WidgetKind.account => 'acct_index',
+        _ => kind.id,
+      };
+
+  // ---- shared blobs: theme, labels, money format ---------------------------------
+
+  Future<void> _syncTheme({required bool broadcast}) async {
+    await HomeWidgetBridge.save('theme_family', _activeVariant.name);
+    await HomeWidgetBridge.save('theme_scheme', jsonEncode(WidgetPayloads.themeScheme(_activeVariant)));
+    if (!broadcast) return;
+    for (final kind in WidgetKind.values) {
+      for (final p in kind.providers) {
+        await HomeWidgetBridge.update(p);
+      }
+    }
+  }
+
+  Future<void> _syncShared() async {
+    final locale = AppLocale.current.toLanguageTag();
+    final meta = WidgetPayloads.meta(_fmt, locale: locale);
+    final strings = widgetStrings(_l10n);
+    final cmp = jsonEncode([meta, strings]);
+    if (_lastPayload['wmeta'] == cmp) return;
+    _lastPayload['wmeta'] = cmp;
+    await HomeWidgetBridge.save('wmeta', jsonEncode(meta));
+    await HomeWidgetBridge.save('wstr', jsonEncode(strings));
+    // Labels, mask or number format changed: every kind redraws.
+    _changedKinds.addAll(WidgetKind.values);
+  }
+
+  /// The labels native widgets draw. Keys are the ARB keys; native falls back
+  /// to English `res/values/strings.xml` until the first sync.
+  @visibleForTesting
+  static Map<String, String> widgetStrings(AppLocalizations l) => {
+        'add': l.wdgAdd,
+        'viewAll': l.wdgViewAll,
+        'tryAgain': l.wdgTryAgain,
+        'cantLoadLong': l.wdgCantLoadLong,
+        'cantLoad': l.wdgCantLoad,
+        'income': l.wdgIncome,
+        'expense': l.wdgExpense,
+        'today': l.wdgToday,
+        'yesterday': l.wdgYesterday,
+        'netTitle': l.wdgNetTitle('{month}'),
+        'netWeek': l.wdgNetWeek,
+        'netEmpty': l.wdgNetEmpty,
+        'acctTitle': l.wdgAcctTitle,
+        'acctRemoved': l.wdgAcctRemoved,
+        'pickOne': l.wdgPickOne,
+        'accountKind': l.wdgAccountKind,
+        'creditCard': l.wdgCreditCard,
+        'owedLimit': l.wdgOwedLimit('{amount}'),
+        'smsToReview': l.wdgSmsToReview('{n}'),
+        'smsBank': l.wdgSmsBank,
+        'smsCaughtUp': l.wdgSmsCaughtUp,
+        'smsNone': l.wdgSmsNone,
+        'eventsTitle': l.wdgEventsTitle,
+        'eventsShort': l.wdgEventsShort,
+        'more': l.wdgMore('{n}'),
+        'eventsEmpty': l.wdgEventsEmpty,
+        'addReminder': l.wdgAddReminder,
+        'recentTitle': l.wdgRecentTitle,
+        'recentEmpty': l.wdgRecentEmpty,
+        'addTxn': l.wdgAddTxn,
+        'trendTitle': l.wdgTrendTitle,
+        'trendShort': l.wdgTrendShort,
+        'last7': l.wdgLast7,
+        'last4w': l.wdgLast4w,
+        'last6m': l.wdgLast6m,
+        'trendEmpty': l.wdgTrendEmpty,
+        'donutTitle': l.wdgDonutTitle('{month}'),
+        'donutEmpty': l.wdgDonutEmpty,
+        'budgetTitle': l.wdgBudgetTitle('{month}'),
+        'budgetEmpty': l.wdgBudgetEmpty,
+        'addBudget': l.wdgAddBudget,
+        'notesTitle': l.wdgNotesTitle,
+        'addNote': l.wdgAddNote,
+        'viewAllNotes': l.wdgViewAllNotes,
+        'notesEmpty': l.wdgNotesEmpty,
+        'qaAdd': l.wdgQaAdd,
+        'qaVoice': l.wdgQaVoice,
+        'qaRecurring': l.wdgQaRecurring,
+        'qaLoan': l.wdgQaLoan,
+        'qaInvest': l.wdgQaInvest,
+        'qaLend': l.wdgQaLend,
+        'qaAsk': l.wdgQaAsk,
+        'qaCalc': l.wdgQaCalc,
+        'qaNotes': l.wdgQaNotes,
+        'qaSms': l.wdgQaSms,
+        'askHint': l.wdgAskHint,
+        'todayTitle': l.wdgTodayTitle,
+        'todayNothing': l.wdgTodayNothing,
+        'todayWeek': l.wdgTodayWeek('{amount}'),
+        'todayLeft': l.wdgTodayLeft('{amount}'),
+        'ledgerTitle': l.wdgNameLedger,
+        'ledgerGet': l.wdgLedgerGet,
+        'ledgerOwe': l.wdgLedgerOwe,
+        'ledgerNext': l.wdgLedgerNext('{name}'),
+        'ledgerEmpty': l.wdgLedgerEmpty,
+        'calLess': l.wdgCalLess,
+        'calMore': l.wdgCalMore,
+        'calEmpty': l.wdgCalEmpty,
+        'nameVoice': l.wdgNameVoice,
+        'nameQadd': l.wdgNameQadd,
+      };
+
+  String _monthName(DateTime now) {
+    try {
+      return DateFormat('MMMM', AppLocale.current.toLanguageTag()).format(now);
+    } catch (_) {
+      return DateFormat('MMMM').format(now);
+    }
+  }
+
+  // ---- per-kind work that needs Isar ---------------------------------------------
+
+  Future<void> _syncAccounts(List<Account> accounts, DateTime now) async {
+    final balances = await ref.read(accountBalancesProvider.future);
+    final l = _l10n;
+    final ids = <String>[];
+    for (final a in accounts) {
+      if (a.isDisabled) continue;
+      ids.add(a.id.toString());
+      final bal = (balances[a.id] ?? 0).toDouble();
+      final typeLabel = a.isCreditCard
+          ? l.wdgCreditCard
+          : (a.isOverdraft ? l.accountTypeOverdraft : l.wdgAccountKind);
+      _put(WidgetKind.account, 'acct_${a.id}',
+          WidgetPayloads.account(a, bal, _fmt, typeLabel: typeLabel, now: now));
+    }
+    // The index tells native which ids still exist ("This account was removed").
+    _put(WidgetKind.account, 'acct_index', {
+      'ids': ids,
+      'updatedMillis': now.millisecondsSinceEpoch,
+    });
+  }
+
+  Future<void> _syncSms(DateTime now) async {
     final count = await SmsImportRepository(_isar).countUnreviewed();
-    // How many of the detected messages a free user can still import this week;
-    // -1 for Pro/trial (unlimited). Written for forward-compat — the native
-    // caption still renders `count`; a later native pass surfaces `importable`.
-    final unlimited = ref.read(kuberProStateProvider).hasProAccess;
-    final importable = unlimited ? -1 : await SmsImportUsage.remainingThisWeek();
-    await _save('sms_badge', {
-      'count': count,
-      'importable': importable,
-      'updatedMillis': _nowMs,
-    }, 'SmsImportBadgeWidgetProvider');
+    _put(WidgetKind.sms, 'sms_badge', WidgetPayloads.sms(count, now));
   }
 
-  // ---- 4. Upcoming Events --------------------------------------------------
-
-  Future<void> _syncUpcomingEvents(List<Account> accounts) async {
+  Future<void> _syncEvents(List<Account> accounts, DateTime now) async {
     final events = await UpcomingEventsAggregator(_isar).getUpcomingEvents(
       window: const Duration(days: 30),
       accounts: accounts,
     );
-    events.sort((a, b) => a.date.compareTo(b.date));
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    final list = events.take(4).map((e) {
-      final d = DateTime(e.date.year, e.date.month, e.date.day);
-      final dateLabel = d == today ? 'Today' : '${e.date.day} ${months[e.date.month - 1]}';
-      final amt = e.amount ?? 0;
-      return {
-        'date': dateLabel,
-        'title': e.title,
-        'amount': e.amount == null ? '' : _signed(amt),
-        'amountSign': amt >= 0 ? 'income' : 'expense',
-        'sourceType': e.sourceType,
-        'path': _eventPath(e),
-      };
-    }).toList();
-    await _save('upcoming_events', {
-      'state': list.isEmpty ? 'empty' : 'populated',
-      'events': list,
-      'updatedMillis': _nowMs,
-    }, 'UpcomingEventsWidgetProvider');
+    _put(WidgetKind.events, 'upcoming_events', WidgetPayloads.events(events, _fmt, now));
   }
 
-  String _eventPath(UpcomingEvent e) => switch (e.sourceType) {
-        'reminder' => 'more/reminders?open=${e.sourceId}',
-        'emi' => 'more/loans',
-        'sip' => 'more/investments',
-        'recurring' => 'more/recurring',
-        'ledger' => 'more/ledger',
-        'creditCard' => 'more/accounts',
-        _ => 'more/upcoming-events',
-      };
-
-  // ---- 5. Recent Transactions ---------------------------------------------
-
-  Future<void> _syncRecentTransactions(
-      List<Transaction> txns, Map<String, Category> cats,
-      List<Account> accountList) async {
-    final recent = txns.where((t) => !t.isTransfer).toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    final accounts = {for (final a in accountList) a.id.toString(): a.name};
-    final list = recent.take(5).map((t) {
-      final cat = cats[t.categoryId];
-      return {
-        'name': t.name,
-        'account': accounts[t.accountId] ?? '',
-        'amount': '${t.type == 'income' ? '+' : '−'}${_money(t.amount)}',
-        'amountSign': t.type == 'income' ? 'income' : 'expense',
-        'color': _hex(cat?.colorValue ?? _argb(_tokens.primary)),
-        'path': 'history',
-      };
-    }).toList();
-    await _save('recent_transactions', {
-      'state': list.isEmpty ? 'empty' : 'populated',
-      'txns': list,
-      'updatedMillis': _nowMs,
-    }, 'RecentTransactionsWidgetProvider');
-  }
-
-  // ---- 6. Budget Status ----------------------------------------------------
-
-  Future<void> _syncBudgetStatus(
-      List<Transaction> txns, Map<String, Category> cats) async {
-    final budgets = await _isar.budgets.where().findAll();
-    final now = DateTime.now();
-    final monthStart = DateTime(now.year, now.month);
-
-    double spentFor(String categoryId) {
-      var s = 0.0;
-      for (final t in txns) {
-        if (t.type == 'expense' && _isSpendable(t) && t.categoryId == categoryId && !t.createdAt.isBefore(monthStart)) {
-          s += t.spendAmount;
-        }
-      }
-      return s;
-    }
-
-    final rows = budgets.take(3).map((Budget b) {
-      final spent = spentFor(b.categoryId);
-      final pct = b.amount <= 0 ? 0 : (spent / b.amount * 100).round();
-      final status = pct >= 100 ? 'expense' : (pct >= 90 ? 'amber' : 'primary');
-      return {
-        'name': cats[b.categoryId]?.name ?? 'Budget',
-        'value': '${_money(spent)} / ${_money(b.amount)} · $pct%',
-        'percent': pct,
-        'status': status,
-        'path': 'more/budgets',
-      };
-    }).toList();
-
-    final more = budgets.length - rows.length;
-    await _save('budget_status', {
-      'state': rows.isEmpty ? 'empty' : 'populated',
-      'budgets': rows,
-      'moreText': more > 0 ? '+ $more more' : '',
-      'updatedMillis': _nowMs,
-    }, 'BudgetStatusWidgetProvider');
-  }
-
-  // ---- 7. Notes ------------------------------------------------------------
-
-  Future<void> _syncNotes() async {
-    final notes = await _isar.kuberNotes.where().findAll();
-    notes.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
-    final list = notes.take(3).map((KuberNote n) => {
-          'title': n.title.trim().isEmpty ? 'Untitled note' : n.title,
-          'preview': _notePreview(n.content),
-          'time': noteRelativeTime(n.updatedAt),
-          'path': 'notes/editor?id=${n.id}',
-        }).toList();
-    await _save('notes', {
-      'state': list.isEmpty ? 'empty' : 'populated',
-      'notes': list,
-      'updatedMillis': _nowMs,
-    }, 'NotesWidgetProvider');
-  }
-
-  String _notePreview(String content) {
+  /// Plain text of a note's Quill ops, first 60 chars.
+  @visibleForTesting
+  static String notePreview(String content) {
     try {
       final ops = jsonDecode(content);
       if (ops is List) {
@@ -355,225 +528,11 @@ class WidgetSyncService {
     } catch (_) {}
     return '';
   }
-
-  // ---- 8. Charts (compact / trends / donut) --------------------------------
-
-  Future<void> _syncCharts(
-      List<Transaction> allTxns, Map<String, Category> cats) async {
-    // Every chart below covers at most the last 6 calendar months, so drop
-    // older rows in this one cheap pass before the bucket passes (which build
-    // a DateTime per row). On a 6k-row ledger this took the sync compute from
-    // ~30 ms of UI-isolate blocking to a few ms.
-    final now = DateTime.now();
-    final oldest = DateTime(now.year, now.month - 5);
-    final txns = allTxns
-        .where((t) => _isSpendable(t) && !t.createdAt.isBefore(oldest))
-        .toList();
-    // Isolate each so a failure in one chart can't prevent the others syncing.
-    for (final task in <Future<void> Function()>[
-      () => _syncChartCompact(txns),
-      () => _syncTrends(txns),
-      () => _syncDonut(txns, cats),
-    ]) {
-      try {
-        await task();
-      } catch (e, s) {
-        debugPrint('Kuber: widget chart sync failed: $e\n$s');
-      }
-    }
-  }
-
-  /// Sums (income, expense) into [buckets] time ranges via [bucketOf].
-  List<(double, double)> _bucket(List<Transaction> txns, int count, int Function(Transaction) bucketOf) {
-    final inc = List<double>.filled(count, 0);
-    final exp = List<double>.filled(count, 0);
-    for (final t in txns) {
-      final b = bucketOf(t);
-      if (b < 0 || b >= count) continue;
-      if (t.type == 'income') {
-        inc[b] += t.spendAmount;
-      } else {
-        exp[b] += t.spendAmount;
-      }
-    }
-    return [for (var i = 0; i < count; i++) (inc[i], exp[i])];
-  }
-
-  Future<void> _syncChartCompact(List<Transaction> txns) async {
-    final now = DateTime.now();
-    final start = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
-    final data = _bucket(txns, 7, (t) => DateTime(t.createdAt.year, t.createdAt.month, t.createdAt.day).difference(start).inDays);
-    final income = data.fold(0.0, (s, d) => s + d.$1);
-    final expense = data.fold(0.0, (s, d) => s + d.$2);
-    final path = await _renderBars(data, 480, 150, 'widget_chart_compact.png');
-    await _save('chart_compact', {
-      'state': (income == 0 && expense == 0 || path == null) ? 'empty' : 'populated',
-      'image': path ?? '',
-      'net': _signed(income - expense),
-      'netSign': income - expense >= 0 ? 'income' : 'expense',
-      'income': 'Income ${_money(income)}',
-      'expense': 'Expense ${_money(expense)}',
-      'updatedMillis': _nowMs,
-    }, 'ChartCompactWidgetProvider');
-  }
-
-  Future<void> _syncTrends(List<Transaction> txns) async {
-    final now = DateTime.now();
-    // 7D
-    final d7Start = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 6));
-    final d7 = _bucket(txns, 7, (t) => DateTime(t.createdAt.year, t.createdAt.month, t.createdAt.day).difference(d7Start).inDays);
-    // 4W
-    final w4Start = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 27));
-    final w4 = _bucket(txns, 4, (t) {
-      final days = DateTime(t.createdAt.year, t.createdAt.month, t.createdAt.day).difference(w4Start).inDays;
-      return days ~/ 7;
-    });
-    // 6M
-    final m6 = _bucket(txns, 6, (t) {
-      final monthsAgo = (now.year - t.createdAt.year) * 12 + (now.month - t.createdAt.month);
-      return 5 - monthsAgo;
-    });
-
-    Future<Map<String, dynamic>> range(String key, List<(double, double)> data) async {
-      final income = data.fold(0.0, (s, d) => s + d.$1);
-      final expense = data.fold(0.0, (s, d) => s + d.$2);
-      // Unique filename per range so the three bitmaps don't overwrite each other.
-      final path = await _renderBars(data, 480, 170, 'widget_trends_$key.png');
-      return {
-        'image': path ?? '',
-        'net': _signed(income - expense),
-        'netSign': income - expense >= 0 ? 'income' : 'expense',
-        'income': 'Income ${_money(income)}',
-        'expense': 'Expense ${_money(expense)}',
-      };
-    }
-
-    final anyData = [...d7, ...w4, ...m6].any((d) => d.$1 != 0 || d.$2 != 0);
-    await _save('chart_with_range', {
-      'state': anyData ? 'populated' : 'empty',
-      'ranges': {
-        '7D': await range('7D', d7),
-        '4W': await range('4W', w4),
-        '6M': await range('6M', m6),
-      },
-      'updatedMillis': _nowMs,
-    }, 'ChartWithRangeWidgetProvider');
-  }
-
-  Future<void> _syncDonut(
-      List<Transaction> txns, Map<String, Category> cats) async {
-    final now = DateTime.now();
-    final monthStart = DateTime(now.year, now.month);
-    final byCat = <String, double>{};
-    for (final t in txns) {
-      if (t.type == 'expense' && !t.createdAt.isBefore(monthStart)) {
-        byCat[t.categoryId] = (byCat[t.categoryId] ?? 0) + t.spendAmount;
-      }
-    }
-    final total = byCat.values.fold(0.0, (s, v) => s + v);
-    final sorted = byCat.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-    final top = sorted.take(3).toList();
-    final segments = <(double, int)>[
-      for (final e in top) (total == 0 ? 0 : e.value / total, cats[e.key]?.colorValue ?? _argb(_tokens.primary)),
-    ];
-    final rows = top.map((e) {
-      final pct = total == 0 ? 0 : (e.value / total * 100).round();
-      return {
-        'name': cats[e.key]?.name ?? 'Category',
-        'value': '${_money(e.value)} · $pct%',
-        'color': _hex(cats[e.key]?.colorValue ?? _argb(_tokens.primary)),
-      };
-    }).toList();
-    final path = await _renderDonut(segments);
-    await _save('category_donut', {
-      'state': (total == 0 || path == null) ? 'empty' : 'populated',
-      'image': path ?? '',
-      'cats': rows,
-      'updatedMillis': _nowMs,
-    }, 'CategoryDonutWidgetProvider');
-  }
-
-  // ---- chart rasterisation (offscreen Canvas -> PNG) ----------------------
-
-  Future<String> _file(String name) async {
-    final dir = await getApplicationDocumentsDirectory();
-    return '${dir.path}/$name';
-  }
-
-  /// Returns the PNG path, or null on any failure (never throws) so a render
-  /// error can't cascade or leave a widget stuck on its loading skeleton.
-  Future<String?> _renderBars(List<(double, double)> data, double w, double h, String name) async {
-    try {
-      final recorder = ui.PictureRecorder();
-      final canvas = ui.Canvas(recorder, ui.Rect.fromLTWH(0, 0, w, h));
-      final maxTotal = data.fold(0.0, (m, d) => (d.$1 + d.$2) > m ? d.$1 + d.$2 : m);
-      final n = data.length;
-      const gap = 12.0;
-      final barW = (w - gap * (n - 1)) / n;
-      final tokens = _tokens;
-      final incPaint = ui.Paint()..color = tokens.income;
-      final expPaint = ui.Paint()..color = tokens.expense;
-      for (var i = 0; i < n; i++) {
-        final x = i * (barW + gap);
-        final incH = maxTotal == 0 ? 0.0 : data[i].$1 / maxTotal * h;
-        final expH = maxTotal == 0 ? 0.0 : data[i].$2 / maxTotal * h;
-        // expense on top, income at the bottom
-        final expTop = h - incH - expH;
-        canvas.drawRRect(
-          ui.RRect.fromLTRBR(x, expTop, x + barW, h - incH, const ui.Radius.circular(4)),
-          expPaint,
-        );
-        canvas.drawRRect(
-          ui.RRect.fromLTRBR(x, h - incH, x + barW, h, const ui.Radius.circular(4)),
-          incPaint,
-        );
-      }
-      return await _encode(recorder.endRecording(), w.toInt(), h.toInt(), name);
-    } catch (e, s) {
-      debugPrint('Kuber: bar chart render failed: $e\n$s');
-      return null;
-    }
-  }
-
-  Future<String?> _renderDonut(List<(double, int)> segments) async {
-    try {
-      const size = 184.0;
-      final recorder = ui.PictureRecorder();
-      final canvas = ui.Canvas(recorder, ui.Rect.fromLTWH(0, 0, size, size));
-      final rect = ui.Rect.fromLTWH(0, 0, size, size);
-      var start = -1.5708;
-      final drawn = segments.fold(0.0, (s, seg) => s + seg.$1);
-      final paint = ui.Paint()..style = ui.PaintingStyle.fill;
-      for (final (frac, color) in segments) {
-        paint.color = ui.Color(color);
-        final sweep = frac * 6.28319;
-        canvas.drawArc(rect, start, sweep, true, paint);
-        start += sweep;
-      }
-      // remainder
-      if (drawn < 1) {
-        paint.color = _tokens.borderMuted.withAlpha(0x3F);
-        canvas.drawArc(rect, start, (1 - drawn) * 6.28319, true, paint);
-      }
-      // transparent hole so the card shows through
-      canvas.drawCircle(ui.Offset(size / 2, size / 2), size * 0.28, ui.Paint()..blendMode = ui.BlendMode.clear);
-      return await _encode(recorder.endRecording(), size.toInt(), size.toInt(), 'widget_donut.png');
-    } catch (e, s) {
-      debugPrint('Kuber: donut render failed: $e\n$s');
-      return null;
-    }
-  }
-
-  Future<String> _encode(ui.Picture picture, int w, int h, String name) async {
-    final img = await picture.toImage(w, h);
-    final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-    final path = await _file(name);
-    await File(path).writeAsBytes(bytes!.buffer.asUint8List(), flush: true);
-    img.dispose();
-    picture.dispose();
-    return path;
-  }
 }
 
 /// Access point for the widget sync service.
-final widgetSyncServiceProvider = Provider<WidgetSyncService>(WidgetSyncService.new);
+final widgetSyncServiceProvider = Provider<WidgetSyncService>((ref) {
+  final s = WidgetSyncService(ref);
+  ref.onDispose(s.dispose);
+  return s;
+});
