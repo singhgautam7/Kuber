@@ -11984,16 +11984,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addSetReset => 'Reset to defaults';
 
   @override
-  String addSetUsing(String list) {
-    return 'Using $list';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'Back to $list';
-  }
-
-  @override
   String get addSetQaSub => '+ adds to the amount, − takes away';
 
   @override
@@ -13175,4 +13165,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shakeOff => 'OFF';
+
+  @override
+  String get addSetFieldsLabel => 'Fields Kuber fills in';
 }

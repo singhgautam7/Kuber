@@ -12027,16 +12027,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get addSetReset => 'డిఫాల్ట్‌లకు రీసెట్';
 
   @override
-  String addSetUsing(String list) {
-    return '$list వాడుకలో ఉంది';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'తిరిగి $list';
-  }
-
-  @override
   String get addSetQaSub => '+ మొత్తానికి కలుపుతుంది, − తీసివేస్తుంది';
 
   @override
@@ -13217,4 +13207,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get shakeOff => 'ఆఫ్';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber నింపే ఫీల్డ్‌లు';
 }

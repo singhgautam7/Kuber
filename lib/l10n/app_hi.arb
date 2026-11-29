@@ -3459,8 +3459,6 @@
   "addSetAmounts": "राशियाँ",
   "addSetTapChange": "बदलने के लिए टैप करें",
   "addSetReset": "डिफ़ॉल्ट पर लौटें",
-  "addSetUsing": "{list} उपयोग में",
-  "addSetBackTo": "वापस {list}",
   "addSetQaSub": "+ राशि में जोड़ता है, − घटाता है",
   "addSetChip": "चिप {n}",
   "addSetQaNote": "पूरे रुपये, 0 से ज़्यादा, हर चिप अलग। ये इसी क्रम में दिखते हैं।",
@@ -3773,5 +3771,6 @@
   "shakePermTitle": "मोशन सेंसर",
   "shakePermDesc": "किसी अनुमति की ज़रूरत नहीं। केवल तब उपयोग होता है जब कुबेर खुला हो और हिलाकर जोड़ें चालू हो। कुछ भी रिकॉर्ड या सेव नहीं होता।",
   "shakeOn": "चालू",
-  "shakeOff": "बंद"
+  "shakeOff": "बंद",
+  "addSetFieldsLabel": "Kuber ये फ़ील्ड भरता है"
 }

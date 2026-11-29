@@ -11973,16 +11973,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get addSetReset => 'मूळ स्थितीवर परत';
 
   @override
-  String addSetUsing(String list) {
-    return '$list वापरात';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'परत $list';
-  }
-
-  @override
   String get addSetQaSub => '+ रकमेत जोडते, − कमी करते';
 
   @override
@@ -13163,4 +13153,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get shakeOff => 'बंद';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber ही फील्ड भरते';
 }

@@ -3459,8 +3459,6 @@
   "addSetAmounts": "रकमा",
   "addSetTapChange": "बदलण्यासाठी टॅप करा",
   "addSetReset": "मूळ स्थितीवर परत",
-  "addSetUsing": "{list} वापरात",
-  "addSetBackTo": "परत {list}",
   "addSetQaSub": "+ रकमेत जोडते, − कमी करते",
   "addSetChip": "चिप {n}",
   "addSetQaNote": "पूर्ण रुपये, 0 पेक्षा जास्त, प्रत्येक चिप वेगळी. ती याच क्रमाने दिसतात.",
@@ -3773,5 +3771,6 @@
   "shakePermTitle": "मोशन सेन्सर",
   "shakePermDesc": "कोणत्याही परवानगीची गरज नाही. फक्त कुबेर उघडे असताना आणि हलवून जोडा चालू असताना वापरले जाते. काहीही रेकॉर्ड किंवा साठवले जात नाही.",
   "shakeOn": "चालू",
-  "shakeOff": "बंद"
+  "shakeOff": "बंद",
+  "addSetFieldsLabel": "Kuber ही फील्ड भरते"
 }

@@ -7,7 +7,10 @@ import '../../../core/utils/l10n_ext.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
+import '../../../shared/widgets/category_icon.dart';
 import '../../../shared/widgets/kuber_list.dart';
+import '../../../core/utils/icon_mapper.dart';
+import '../../categories/providers/category_provider.dart';
 import '../../transactions/providers/add_txn_prefs.dart';
 import '../providers/settings_provider.dart';
 
@@ -61,6 +64,12 @@ class AutofillSheet extends ConsumerWidget {
     final prefs = ref.watch(addTxnPrefsProvider);
     final fmt = ref.watch(formatterProvider);
     final amount = fmt.formatCurrency(627);
+    final groceries = ref.watch(categoryListProvider.select((a) => a.valueOrNull
+        ?.where((c) {
+          final n = c.name.toLowerCase();
+          return n == 'groceries' || n == l.addSetVCategory.toLowerCase();
+        })
+        .firstOrNull));
     final values = {
       AutofillField.amount: amount,
       AutofillField.category: l.addSetVCategory,
@@ -112,7 +121,14 @@ class AutofillSheet extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                const KuberIconTile(icon: Icons.local_grocery_store_outlined),
+                // The user's own Groceries category colour and icon, so the
+                // example reads as a transaction, not one of the switches below.
+                if (groceries != null)
+                  CategoryIcon.square(
+                      icon: IconMapper.fromString(groceries.icon),
+                      rawColor: Color(groceries.colorValue))
+                else
+                  const KuberIconTile(icon: Icons.local_grocery_store_outlined),
                 const SizedBox(width: KuberSpace.md),
                 Expanded(
                   child: Column(
@@ -130,6 +146,11 @@ class AutofillSheet extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: KuberSpace.lg),
+          Padding(
+            padding: const EdgeInsets.only(bottom: KuberSpace.sm),
+            child: Text(l.addSetFieldsLabel.toUpperCase(),
+                style: sectionHeaderStyle(context)),
+          ),
           KuberGroup(children: [
             for (final f in AutofillField.values)
               _row(context, f, values[f]!, icons[f]!, autofillOn(prefs, f), fade, set),

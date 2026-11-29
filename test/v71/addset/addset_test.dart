@@ -151,14 +151,12 @@ void main() {
     expect(state().quickAmounts, AddTxnPrefs.defaultQuickAmounts);
   });
 
-  testWidgets('page Reset row: inactive on defaults, restores when edited', (t) async {
+  testWidgets('no Reset row on the page: reset lives in the Quick amounts sheet', (t) async {
     await pump(t, prefs: const AddTxnPrefs(quickAmounts: [20, 200, 2000, -500]));
-    expect(find.text('Back to +50, +100, +500, +1000'), findsOneWidget);
     expect(find.text('−500'), findsOneWidget);
-    await t.tap(find.text('Reset to defaults'));
-    await t.pumpAndSettle();
-    expect(state().quickAmounts, AddTxnPrefs.defaultQuickAmounts);
-    expect(find.text('Using +50, +100, +500, +1000'), findsOneWidget);
+    expect(find.text('Reset to defaults'), findsNothing);
+    await openAmounts(t);
+    expect(find.text('Reset to defaults'), findsOneWidget);
   });
 
   testWidgets('hiding quick amounts hides the chip rows', (t) async {

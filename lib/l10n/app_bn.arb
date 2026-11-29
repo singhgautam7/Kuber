@@ -3459,8 +3459,6 @@
   "addSetAmounts": "অঙ্কসমূহ",
   "addSetTapChange": "বদলাতে ট্যাপ করুন",
   "addSetReset": "ডিফল্টে ফিরুন",
-  "addSetUsing": "{list} ব্যবহার হচ্ছে",
-  "addSetBackTo": "আবার {list}",
   "addSetQaSub": "+ অঙ্কে যোগ করে, − বিয়োগ করে",
   "addSetChip": "চিপ {n}",
   "addSetQaNote": "পূর্ণ টাকা, 0-র বেশি, প্রতিটি চিপ আলাদা। এই ক্রমেই দেখায়।",
@@ -3773,5 +3771,6 @@
   "shakePermTitle": "মোশন সেন্সর",
   "shakePermDesc": "কোনো অনুমতি লাগে না। শুধু কুবের খোলা থাকলে এবং ঝাঁকিয়ে যোগ করুন চালু থাকলে ব্যবহৃত হয়। কিছুই রেকর্ড বা সংরক্ষণ করা হয় না।",
   "shakeOn": "চালু",
-  "shakeOff": "বন্ধ"
+  "shakeOff": "বন্ধ",
+  "addSetFieldsLabel": "Kuber যে ঘরগুলো ভরে দেয়"
 }

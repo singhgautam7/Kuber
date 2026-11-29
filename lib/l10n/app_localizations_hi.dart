@@ -11971,16 +11971,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get addSetReset => 'डिफ़ॉल्ट पर लौटें';
 
   @override
-  String addSetUsing(String list) {
-    return '$list उपयोग में';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'वापस $list';
-  }
-
-  @override
   String get addSetQaSub => '+ राशि में जोड़ता है, − घटाता है';
 
   @override
@@ -13160,4 +13150,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get shakeOff => 'बंद';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber ये फ़ील्ड भरता है';
 }

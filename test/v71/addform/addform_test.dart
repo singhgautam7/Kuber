@@ -169,6 +169,10 @@ void main() {
         await t.tap(find.text(type == 'income' ? 'Save Income' : 'Save Expense'));
         await settle(t);
         await drain(t);
+        // A loaded machine can take longer than settle's real-time window.
+        for (var i = 0; i < 30 && (await t.runAsync(() => isar.transactions.count()))! < 1; i++) {
+          await settle(t, rounds: 1);
+        }
         final all = await t.runAsync(() => isar.transactions.where().findAll());
         expect(all, hasLength(1));
         expect(all!.single.name, '');

@@ -12073,16 +12073,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get addSetReset => 'ഡിഫോൾട്ടിലേക്ക് മാറ്റുക';
 
   @override
-  String addSetUsing(String list) {
-    return '$list ഉപയോഗത്തിലുണ്ട്';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'തിരികെ $list';
-  }
-
-  @override
   String get addSetQaSub => '+ തുകയിൽ കൂട്ടും, − കുറയ്ക്കും';
 
   @override
@@ -13265,4 +13255,7 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get shakeOff => 'ഓഫ്';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber പൂരിപ്പിക്കുന്ന ഫീൽഡുകൾ';
 }

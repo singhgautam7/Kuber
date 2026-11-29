@@ -11958,16 +11958,6 @@ class AppLocalizationsPa extends AppLocalizations {
   String get addSetReset => 'ਡਿਫੌਲਟ ਤੇ ਵਾਪਸ';
 
   @override
-  String addSetUsing(String list) {
-    return '$list ਵਰਤੋਂ ਵਿੱਚ';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'ਵਾਪਸ $list';
-  }
-
-  @override
   String get addSetQaSub => '+ ਰਕਮ ਵਿੱਚ ਜੋੜਦਾ ਹੈ, − ਘਟਾਉਂਦਾ ਹੈ';
 
   @override
@@ -13147,4 +13137,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get shakeOff => 'ਬੰਦ';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber ਇਹ ਖੇਤਰ ਭਰਦਾ ਹੈ';
 }

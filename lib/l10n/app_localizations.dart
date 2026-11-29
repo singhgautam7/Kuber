@@ -20898,18 +20898,6 @@ abstract class AppLocalizations {
   /// **'Reset to defaults'**
   String get addSetReset;
 
-  /// No description provided for @addSetUsing.
-  ///
-  /// In en, this message translates to:
-  /// **'Using {list}'**
-  String addSetUsing(String list);
-
-  /// No description provided for @addSetBackTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to {list}'**
-  String addSetBackTo(String list);
-
   /// No description provided for @addSetQaSub.
   ///
   /// In en, this message translates to:
@@ -22787,6 +22775,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OFF'**
   String get shakeOff;
+
+  /// No description provided for @addSetFieldsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields Kuber fills in'**
+  String get addSetFieldsLabel;
 }
 
 class _AppLocalizationsDelegate

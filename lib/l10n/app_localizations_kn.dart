@@ -12037,16 +12037,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get addSetReset => 'ಡೀಫಾಲ್ಟ್‌ಗೆ ಮರುಹೊಂದಿಸಿ';
 
   @override
-  String addSetUsing(String list) {
-    return '$list ಬಳಕೆಯಲ್ಲಿದೆ';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'ಮತ್ತೆ $list';
-  }
-
-  @override
   String get addSetQaSub => '+ ಮೊತ್ತಕ್ಕೆ ಕೂಡಿಸುತ್ತದೆ, − ಕಳೆಯುತ್ತದೆ';
 
   @override
@@ -13227,4 +13217,7 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get shakeOff => 'ಆಫ್';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber ತುಂಬುವ ಫೀಲ್ಡ್‌ಗಳು';
 }

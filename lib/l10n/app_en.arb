@@ -8191,22 +8191,6 @@
   "addSetAmounts": "Amounts",
   "addSetTapChange": "Tap to change",
   "addSetReset": "Reset to defaults",
-  "addSetUsing": "Using {list}",
-  "@addSetUsing": {
-    "placeholders": {
-      "list": {
-        "type": "String"
-      }
-    }
-  },
-  "addSetBackTo": "Back to {list}",
-  "@addSetBackTo": {
-    "placeholders": {
-      "list": {
-        "type": "String"
-      }
-    }
-  },
   "addSetQaSub": "+ adds to the amount, − takes away",
   "addSetChip": "Chip {n}",
   "@addSetChip": {
@@ -9087,5 +9071,6 @@
   "shakePermTitle": "Motion sensor",
   "shakePermDesc": "No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.",
   "shakeOn": "ON",
-  "shakeOff": "OFF"
+  "shakeOff": "OFF",
+  "addSetFieldsLabel": "Fields Kuber fills in"
 }

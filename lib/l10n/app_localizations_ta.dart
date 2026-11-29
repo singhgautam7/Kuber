@@ -12108,16 +12108,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get addSetReset => 'இயல்புநிலைக்கு மீட்டமை';
 
   @override
-  String addSetUsing(String list) {
-    return '$list பயன்பாட்டில்';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'மீண்டும் $list';
-  }
-
-  @override
   String get addSetQaSub => '+ தொகையில் கூட்டும், − கழிக்கும்';
 
   @override
@@ -13305,4 +13295,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get shakeOff => 'நிறுத்தம்';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber நிரப்பும் புலங்கள்';
 }

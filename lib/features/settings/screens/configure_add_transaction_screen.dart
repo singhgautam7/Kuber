@@ -27,8 +27,6 @@ class ConfigureAddTransactionScreen extends ConsumerWidget {
       for (final f in AutofillField.values)
         if (autofillOn(prefs, f)) autofillFieldName(l, f).toLowerCase(),
     ];
-    final defaults = AddTxnPrefs.defaultQuickAmounts.map(quickAmountLabel).join(', ');
-    final isDefault = prefs.quickAmountsAreDefault;
     final visible = prefs.quickAmountsVisible;
     Widget divider() => Divider(height: 1, thickness: 1, color: cs.outlineVariant);
 
@@ -100,23 +98,6 @@ class ConfigureAddTransactionScreen extends ConsumerWidget {
                                 ),
                             ],
                           ),
-                        ),
-                      ),
-                      divider(),
-                      Opacity(
-                        opacity: isDefault ? 0.38 : 1,
-                        child: KuberListRow(
-                          title: l.addSetReset,
-                          subtitle: isDefault ? l.addSetUsing(defaults) : l.addSetBackTo(defaults),
-                          onTap: isDefault
-                              ? null
-                              : () {
-                                  KuberHaptics.tick();
-                                  notifier.update(prefs.copyWith(
-                                      quickAmounts: AddTxnPrefs.defaultQuickAmounts));
-                                },
-                          trailing: Icon(Icons.restart_alt_rounded,
-                              size: 20, color: isDefault ? cs.onSurfaceVariant : cs.primary),
                         ),
                       ),
                     ],

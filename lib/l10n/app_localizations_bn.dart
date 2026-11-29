@@ -11968,16 +11968,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get addSetReset => 'ডিফল্টে ফিরুন';
 
   @override
-  String addSetUsing(String list) {
-    return '$list ব্যবহার হচ্ছে';
-  }
-
-  @override
-  String addSetBackTo(String list) {
-    return 'আবার $list';
-  }
-
-  @override
   String get addSetQaSub => '+ অঙ্কে যোগ করে, − বিয়োগ করে';
 
   @override
@@ -13157,4 +13147,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get shakeOff => 'বন্ধ';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber যে ঘরগুলো ভরে দেয়';
 }

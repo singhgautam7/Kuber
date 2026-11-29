@@ -3459,8 +3459,6 @@
   "addSetAmounts": "ਰਕਮਾਂ",
   "addSetTapChange": "ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ",
   "addSetReset": "ਡਿਫੌਲਟ ਤੇ ਵਾਪਸ",
-  "addSetUsing": "{list} ਵਰਤੋਂ ਵਿੱਚ",
-  "addSetBackTo": "ਵਾਪਸ {list}",
   "addSetQaSub": "+ ਰਕਮ ਵਿੱਚ ਜੋੜਦਾ ਹੈ, − ਘਟਾਉਂਦਾ ਹੈ",
   "addSetChip": "ਚਿਪ {n}",
   "addSetQaNote": "ਪੂਰੇ ਰੁਪਏ, 0 ਤੋਂ ਵੱਧ, ਹਰ ਚਿਪ ਵੱਖਰੀ। ਇਹ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਸਦੀਆਂ ਹਨ।",
@@ -3773,5 +3771,6 @@
   "shakePermTitle": "ਮੋਸ਼ਨ ਸੈਂਸਰ",
   "shakePermDesc": "ਕਿਸੇ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ। ਸਿਰਫ਼ ਕੁਬੇਰ ਖੁੱਲ੍ਹਾ ਹੋਣ ਅਤੇ ਹਿਲਾ ਕੇ ਜੋੜੋ ਚਾਲੂ ਹੋਣ ਵੇਲੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਵੀ ਰਿਕਾਰਡ ਜਾਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
   "shakeOn": "ਚਾਲੂ",
-  "shakeOff": "ਬੰਦ"
+  "shakeOff": "ਬੰਦ",
+  "addSetFieldsLabel": "Kuber ਇਹ ਖੇਤਰ ਭਰਦਾ ਹੈ"
 }
