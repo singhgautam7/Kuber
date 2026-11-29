@@ -32,8 +32,19 @@ class HomeWidgetBridge {
 
   /// Asks the launcher to pin [provider]. False if unsupported or the
   /// request could not be issued.
-  static Future<bool> requestPin(String provider) =>
-      _call('requestPin', {'provider': provider});
+  static Future<bool> requestPin(String provider) async {
+    final ok = await _call('requestPin', {'provider': provider});
+    // A widget with a settings activity gets no first update from Android when
+    // the launcher pins it without opening that activity (Pixel Launcher does
+    // not for pin requests), so it would stay on "loading". Draw it once the
+    // user has confirmed the launcher's dialog.
+    if (ok) {
+      for (final s in const [2, 5, 12]) {
+        Future<void>.delayed(Duration(seconds: s), () => update(provider));
+      }
+    }
+    return ok;
+  }
 }
 
 /// The channel a widget settings screen uses while it runs inside the native

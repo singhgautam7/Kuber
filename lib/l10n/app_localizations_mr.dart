@@ -12235,9 +12235,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get wdgPickOne => 'एक निवडा';
 
   @override
-  String get wdgAccountKind => 'खाते';
-
-  @override
   String get wdgCreditCard => 'क्रेडिट कार्ड';
 
   @override

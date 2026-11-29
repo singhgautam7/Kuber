@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "ਖਾਤਾ ਬੈਲੰਸ",
   "wdgAcctRemoved": "ਇਹ ਖਾਤਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ",
   "wdgPickOne": "ਇੱਕ ਚੁਣੋ",
-  "wdgAccountKind": "ਖਾਤਾ",
   "wdgCreditCard": "ਕ੍ਰੈਡਿਟ ਕਾਰਡ",
   "wdgOwedLimit": "ਬਕਾਇਆ · ਸੀਮਾ {amount}",
   "wdgSmsToReview": "{n} ਦੇਖਣ ਲਈ",

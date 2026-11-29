@@ -173,9 +173,10 @@ class _QuickAmounts extends ConsumerWidget {
         builder: (context, o, child) => Opacity(opacity: o, child: child),
         child: Padding(
           padding: const EdgeInsets.only(top: KuberSpace.sm),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Wrap(
+            alignment: WrapAlignment.center,
             spacing: KuberSpace.sm,
+            runSpacing: KuberSpace.sm,
             children: [
               for (final delta in amounts)
                 KuberChip(

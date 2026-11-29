@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "ఖాతా నిల్వ",
   "wdgAcctRemoved": "ఈ ఖాతా తొలగించబడింది",
   "wdgPickOne": "ఒకటి ఎంచుకోండి",
-  "wdgAccountKind": "ఖాతా",
   "wdgCreditCard": "క్రెడిట్ కార్డ్",
   "wdgOwedLimit": "చెల్లించాల్సినది · పరిమితి {amount}",
   "wdgSmsToReview": "{n} సమీక్షించాలి",

@@ -12336,9 +12336,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get wdgPickOne => 'ഒന്ന് തിരഞ്ഞെടുക്കുക';
 
   @override
-  String get wdgAccountKind => 'അക്കൗണ്ട്';
-
-  @override
   String get wdgCreditCard => 'ക്രെഡിറ്റ് കാർഡ്';
 
   @override

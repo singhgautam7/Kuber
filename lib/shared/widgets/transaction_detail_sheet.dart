@@ -147,11 +147,18 @@ class _TransactionDetailSheetState
     super.dispose();
   }
 
-  static bool _sameLocked(Transaction a, Transaction b) =>
-      a.amount == b.amount &&
-      a.createdAt == b.createdAt &&
-      a.accountId == b.accountId &&
-      a.type == b.type;
+  /// The locked values as last shown. A snapshot, not the Transaction: the
+  /// ledger edit changes the cached object this sheet was opened with in
+  /// place, so comparing objects would never see the change.
+  static (double, DateTime, String, String) _lockedOf(Transaction t) =>
+      (t.amount, t.createdAt, t.accountId, t.type);
+  late (double, DateTime, String, String) _shown;
+
+  @override
+  void initState() {
+    super.initState();
+    _shown = _lockedOf(widget.transaction);
+  }
 
   void _onWatched(AsyncValue<Transaction?> next, LinkedSourceInfo? info) {
     if (next is! AsyncData<Transaction?> || !mounted) return;
@@ -160,10 +167,11 @@ class _TransactionDetailSheetState
       _onRemoved(info);
       return;
     }
-    final changed = !_sameLocked(transaction, fresh);
+    final changed = _lockedOf(fresh) != _shown;
     setState(() {
       _live = fresh;
       if (changed) {
+        _shown = _lockedOf(fresh);
         _updated = true;
         _tint = true;
         _version++;

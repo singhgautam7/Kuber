@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "അക്കൗണ്ട് ബാലൻസ്",
   "wdgAcctRemoved": "ഈ അക്കൗണ്ട് നീക്കം ചെയ്തു",
   "wdgPickOne": "ഒന്ന് തിരഞ്ഞെടുക്കുക",
-  "wdgAccountKind": "അക്കൗണ്ട്",
   "wdgCreditCard": "ക്രെഡിറ്റ് കാർഡ്",
   "wdgOwedLimit": "നൽകാനുള്ളത് · പരിധി {amount}",
   "wdgSmsToReview": "{n} അവലോകനത്തിന്",

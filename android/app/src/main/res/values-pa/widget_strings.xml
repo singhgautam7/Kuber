@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">ਖਾਤਾ ਬੈਲੰਸ</string>
     <string name="wdg_acct_removed">ਇਹ ਖਾਤਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ</string>
     <string name="wdg_pick_one">ਇੱਕ ਚੁਣੋ</string>
-    <string name="wdg_account_kind">ਖਾਤਾ</string>
     <string name="wdg_credit_card">ਕ੍ਰੈਡਿਟ ਕਾਰਡ</string>
     <string name="wdg_owed_limit">ਬਕਾਇਆ · ਸੀਮਾ {amount}</string>
     <string name="wdg_sms_to_review">{n} ਦੇਖਣ ਲਈ</string>

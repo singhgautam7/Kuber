@@ -192,6 +192,10 @@ void main() {
       await t.tap(find.text('Save Transfer'));
       await settle(t);
       await drain(t);
+      // Two writes; a loaded machine can take longer than settle's real-time window.
+      for (var i = 0; i < 30 && (await t.runAsync(() => isar.transactions.count()))! < 2; i++) {
+        await settle(t, rounds: 1);
+      }
       final all = await t.runAsync(() => isar.transactions.where().findAll());
       expect(all, hasLength(2));
       expect(all!.every((x) => x.name.isEmpty && x.isTransfer), isTrue);

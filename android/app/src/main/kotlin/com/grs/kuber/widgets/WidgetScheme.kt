@@ -27,6 +27,9 @@ class WidgetScheme(
     val income: Int,
     val expense: Int,
     val warning: Int,
+    /** Tonal buttons and tiles (quick actions, Quick add, small action pills). */
+    val secondaryContainer: Int = primaryContainer,
+    val onSecondaryContainer: Int = onPrimaryContainer,
 ) {
     companion object {
         /** Wallpaper colours need Android 12 (the system palette). */
@@ -48,6 +51,7 @@ class WidgetScheme(
                 c(ctx, R.color.wl_primary_container), c(ctx, R.color.wl_on_primary_container),
                 c(ctx, R.color.wl_outline_variant), c(ctx, R.color.wl_income), c(ctx, R.color.wl_expense),
                 c(ctx, R.color.wl_warning),
+                c(ctx, R.color.wl_secondary_container), c(ctx, R.color.wl_on_secondary_container),
             )
             "wd" -> WidgetScheme(
                 c(ctx, R.color.wd_surface), c(ctx, R.color.wd_container), c(ctx, R.color.wd_on_surface),
@@ -55,6 +59,7 @@ class WidgetScheme(
                 c(ctx, R.color.wd_primary_container), c(ctx, R.color.wd_on_primary_container),
                 c(ctx, R.color.wd_outline_variant), c(ctx, R.color.wd_income), c(ctx, R.color.wd_expense),
                 c(ctx, R.color.wd_warning),
+                c(ctx, R.color.wd_secondary_container), c(ctx, R.color.wd_on_secondary_container),
             )
             else -> WidgetScheme( // wdyn: light/dark follows the system through values / values-night
                 c(ctx, R.color.wdyn_surface), c(ctx, R.color.wdyn_container), c(ctx, R.color.wdyn_on_surface),
@@ -62,6 +67,7 @@ class WidgetScheme(
                 c(ctx, R.color.wdyn_primary_container), c(ctx, R.color.wdyn_on_primary_container),
                 c(ctx, R.color.wdyn_outline_variant), c(ctx, R.color.wdyn_income), c(ctx, R.color.wdyn_expense),
                 c(ctx, R.color.wdyn_warning),
+                c(ctx, R.color.wdyn_secondary_container), c(ctx, R.color.wdyn_on_secondary_container),
             )
         }
 
@@ -96,6 +102,8 @@ class WidgetScheme(
             col(j, "primary"), col(j, "onPrimary"), col(j, "primaryContainer"),
             col(j, "onPrimaryContainer"), col(j, "outline"), col(j, "income"), col(j, "expense"),
             col(j, "warning"),
+            if (j.has("secondaryContainer")) col(j, "secondaryContainer") else col(j, "primaryContainer"),
+            if (j.has("onSecondaryContainer")) col(j, "onSecondaryContainer") else col(j, "onPrimaryContainer"),
         )
     }
 }

@@ -12246,9 +12246,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wdgPickOne => 'Pick one';
 
   @override
-  String get wdgAccountKind => 'Account';
-
-  @override
   String get wdgCreditCard => 'Credit card';
 
   @override

@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">അക്കൗണ്ട് ബാലൻസ്</string>
     <string name="wdg_acct_removed">ഈ അക്കൗണ്ട് നീക്കം ചെയ്തു</string>
     <string name="wdg_pick_one">ഒന്ന് തിരഞ്ഞെടുക്കുക</string>
-    <string name="wdg_account_kind">അക്കൗണ്ട്</string>
     <string name="wdg_credit_card">ക്രെഡിറ്റ് കാർഡ്</string>
     <string name="wdg_owed_limit">നൽകാനുള്ളത് · പരിധി {amount}</string>
     <string name="wdg_sms_to_review">{n} അവലോകനത്തിന്</string>

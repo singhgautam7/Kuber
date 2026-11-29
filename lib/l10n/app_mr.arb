@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "खात्यातील शिल्लक",
   "wdgAcctRemoved": "हे खाते काढले गेले",
   "wdgPickOne": "एक निवडा",
-  "wdgAccountKind": "खाते",
   "wdgCreditCard": "क्रेडिट कार्ड",
   "wdgOwedLimit": "देय · मर्यादा {amount}",
   "wdgSmsToReview": "{n} तपासायचे",

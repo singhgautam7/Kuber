@@ -12373,9 +12373,6 @@ class AppLocalizationsTa extends AppLocalizations {
   String get wdgPickOne => 'ஒன்றைத் தேர்வுசெய்';
 
   @override
-  String get wdgAccountKind => 'கணக்கு';
-
-  @override
   String get wdgCreditCard => 'கிரெடிட் கார்டு';
 
   @override

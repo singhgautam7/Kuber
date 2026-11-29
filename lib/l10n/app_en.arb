@@ -8467,7 +8467,6 @@
   "wdgAcctTitle": "Account balance",
   "wdgAcctRemoved": "This account was removed",
   "wdgPickOne": "Pick one",
-  "wdgAccountKind": "Account",
   "wdgCreditCard": "Credit card",
   "wdgOwedLimit": "Owed · limit {amount}",
   "@wdgOwedLimit": {

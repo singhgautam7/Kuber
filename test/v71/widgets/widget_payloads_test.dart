@@ -181,7 +181,8 @@ void main() {
         for (final mode in ['light', 'dark']) {
           final roles = (j[mode] as Map).cast<String, String>();
           expect(roles.keys, containsAll(['surface', 'container', 'onSurface', 'onVariant', 'primary',
-            'onPrimary', 'primaryContainer', 'onPrimaryContainer', 'outline', 'income', 'expense', 'warning']));
+            'onPrimary', 'primaryContainer', 'onPrimaryContainer', 'outline', 'income', 'expense', 'warning',
+            'secondaryContainer', 'onSecondaryContainer']));
           for (final c in roles.values) {
             expect(c, matches(RegExp(r'^#[0-9a-f]{8}$')));
           }

@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">खात्यातील शिल्लक</string>
     <string name="wdg_acct_removed">हे खाते काढले गेले</string>
     <string name="wdg_pick_one">एक निवडा</string>
-    <string name="wdg_account_kind">खाते</string>
     <string name="wdg_credit_card">क्रेडिट कार्ड</string>
     <string name="wdg_owed_limit">देय · मर्यादा {amount}</string>
     <string name="wdg_sms_to_review">{n} तपासायचे</string>

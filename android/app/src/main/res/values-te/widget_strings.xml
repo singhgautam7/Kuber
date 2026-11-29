@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">ఖాతా నిల్వ</string>
     <string name="wdg_acct_removed">ఈ ఖాతా తొలగించబడింది</string>
     <string name="wdg_pick_one">ఒకటి ఎంచుకోండి</string>
-    <string name="wdg_account_kind">ఖాతా</string>
     <string name="wdg_credit_card">క్రెడిట్ కార్డ్</string>
     <string name="wdg_owed_limit">చెల్లించాల్సినది · పరిమితి {amount}</string>
     <string name="wdg_sms_to_review">{n} సమీక్షించాలి</string>

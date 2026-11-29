@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">ಖಾತೆ ಬ್ಯಾಲೆನ್ಸ್</string>
     <string name="wdg_acct_removed">ಈ ಖಾತೆಯನ್ನು ತೆಗೆಯಲಾಗಿದೆ</string>
     <string name="wdg_pick_one">ಒಂದನ್ನು ಆರಿಸಿ</string>
-    <string name="wdg_account_kind">ಖಾತೆ</string>
     <string name="wdg_credit_card">ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್</string>
     <string name="wdg_owed_limit">ಬಾಕಿ · ಮಿತಿ {amount}</string>
     <string name="wdg_sms_to_review">{n} ಪರಿಶೀಲಿಸಲು</string>

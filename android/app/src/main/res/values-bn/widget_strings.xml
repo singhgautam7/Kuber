@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">অ্যাকাউন্ট ব্যালেন্স</string>
     <string name="wdg_acct_removed">এই অ্যাকাউন্টটি সরানো হয়েছে</string>
     <string name="wdg_pick_one">একটি বেছে নিন</string>
-    <string name="wdg_account_kind">অ্যাকাউন্ট</string>
     <string name="wdg_credit_card">ক্রেডিট কার্ড</string>
     <string name="wdg_owed_limit">বাকি · সীমা {amount}</string>
     <string name="wdg_sms_to_review">{n}টি দেখা বাকি</string>

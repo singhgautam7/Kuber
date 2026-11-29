@@ -12299,9 +12299,6 @@ class AppLocalizationsKn extends AppLocalizations {
   String get wdgPickOne => 'ಒಂದನ್ನು ಆರಿಸಿ';
 
   @override
-  String get wdgAccountKind => 'ಖಾತೆ';
-
-  @override
   String get wdgCreditCard => 'ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್';
 
   @override

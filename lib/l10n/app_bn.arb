@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "অ্যাকাউন্ট ব্যালেন্স",
   "wdgAcctRemoved": "এই অ্যাকাউন্টটি সরানো হয়েছে",
   "wdgPickOne": "একটি বেছে নিন",
-  "wdgAccountKind": "অ্যাকাউন্ট",
   "wdgCreditCard": "ক্রেডিট কার্ড",
   "wdgOwedLimit": "বাকি · সীমা {amount}",
   "wdgSmsToReview": "{n}টি দেখা বাকি",

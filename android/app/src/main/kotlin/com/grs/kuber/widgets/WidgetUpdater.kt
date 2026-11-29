@@ -28,10 +28,13 @@ object WidgetUpdater {
         try {
             val prefs = WidgetData.prefs(ctx)
             val cfg = WidgetConfig.load(ctx, id, providerName)
+            // Drawn without its settings step (a pin request): store the defaults so
+            // long press > settings says "Save", not "Add widget".
+            if (!WidgetConfig.exists(ctx, id)) WidgetConfig.save(ctx, id, cfg)
             val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val map = LinkedHashMap<SizeF, RemoteViews>()
-                for ((w, h) in Grid.keys(kind)) {
-                    map[SizeF(w.toFloat(), h.toFloat())] = render(ctx, kind, id, cfg, prefs, w.toFloat(), h.toFloat())
+                for ((w, h) in sizesFromOptions(mgr, id) ?: Grid.keys(kind).map { it.first.toFloat() to it.second.toFloat() }) {
+                    map[SizeF(w, h)] = render(ctx, kind, id, cfg, prefs, w, h)
                 }
                 RemoteViews(map)
             } else {
@@ -52,6 +55,22 @@ object WidgetUpdater {
         ctx: Context, kind: WidgetKind, id: Int, cfg: WidgetConfig,
         prefs: android.content.SharedPreferences, w: Float, h: Float,
     ): RemoteViews = WidgetRenderers.render(Ui(ctx, kind, id, cfg, prefs, w, h))
+
+    /**
+     * The sizes the launcher really gives this instance (portrait, landscape), so
+     * each layout is built for the space it fills: lists count rows from the real
+     * height and nothing is left blank. Floored so the launcher's rounding never
+     * makes a key "not fit". Null before the launcher has reported them.
+     */
+    private fun sizesFromOptions(mgr: AppWidgetManager, id: Int): List<Pair<Float, Float>>? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return null
+        val list = mgr.getAppWidgetOptions(id)
+            .getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+            ?.filter { it.width > 0f && it.height > 0f }
+            ?.map { kotlin.math.floor(it.width) to kotlin.math.floor(it.height) }
+            ?.distinct()
+        return list?.takeIf { it.isNotEmpty() }?.take(4)
+    }
 
     private fun sizeFromOptions(mgr: AppWidgetManager, id: Int, kind: WidgetKind): Pair<Float, Float> {
         val o = mgr.getAppWidgetOptions(id)

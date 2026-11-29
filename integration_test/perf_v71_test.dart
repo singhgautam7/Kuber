@@ -346,9 +346,9 @@ void main() {
       await settle(t, const Duration(milliseconds: 300));
     }
     for (var i = 0; i < 5; i++) {
-      final sw = Stopwatch()..start();
-      await c.read(widgetSyncServiceProvider).syncAll();
-      syncMs.add(sw.elapsedMilliseconds);
+      // v7.1.0: syncAll skips when nothing changed today; time a forced full sync.
+      final d = await c.read(widgetSyncServiceProvider).debugSyncAllTimed();
+      syncMs.add(d.inMilliseconds);
       await settle(t, const Duration(milliseconds: 300));
     }
     report['widget_update_after_add'] = {

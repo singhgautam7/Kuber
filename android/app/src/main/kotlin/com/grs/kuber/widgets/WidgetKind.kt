@@ -79,7 +79,15 @@ enum class WidgetKind(
 object Grid {
     fun minDp(cells: Int): Int = 70 * cells - 30
 
-    private fun fits(c: Cells, wDp: Float, hDp: Float) = minDp(c.cols) <= wDp + 0.5f && minDp(c.rows) <= hDp + 0.5f
+    /**
+     * Height a row step needs: the design's cell (94 dp, so 180 / 274 / 368 dp for
+     * 2 / 3 / 4 rows). Launcher rows today are 100 to 120 dp, so `70n - 30` would
+     * pick the next step up on every phone and squeeze it (a 2-row widget drawn
+     * with the 3-row layout).
+     */
+    fun minRowDp(rows: Int): Int = if (rows <= 1) 40 else 94 * rows - 8
+
+    private fun fits(c: Cells, wDp: Float, hDp: Float) = minDp(c.cols) <= wDp + 0.5f && minRowDp(c.rows) <= hDp + 0.5f
 
     /**
      * The layout step for a widget of [wDp] x [hDp]: the largest that fits (between
@@ -88,20 +96,21 @@ object Grid {
     fun step(kind: WidgetKind, wDp: Float, hDp: Float): Cells =
         kind.sizes.lastOrNull { fits(it, wDp, hDp) }
             ?: kind.sizes.minByOrNull {
-                maxOf(0f, minDp(it.cols) - wDp) + maxOf(0f, minDp(it.rows) - hDp)
+                maxOf(0f, minDp(it.cols) - wDp) + maxOf(0f, minRowDp(it.rows) - hDp)
             }!!
 
     /**
      * The (width, height) dp keys of the RemoteViews size map on Android 12+: one
      * per layout step, plus extra heights so lists, charts and labels use the
-     * space between steps (40, 72, 86, 110, 150, 180, 220, 250 dp; 86 is a one-row cell of the 82 x 94 dp design grid). Only sizes some
-     * step fits are emitted.
+     * space between steps (one-row cells, the design steps and Pixel rows of 104 + 120n dp). Only sizes some
+     * step fits are emitted. Only used until the launcher reports the real sizes
+     * (OPTION_APPWIDGET_SIZES), see WidgetUpdater.
      */
     fun keys(kind: WidgetKind): List<Pair<Int, Int>> {
         val widths = kind.sizes.map { minDp(it.cols) }.distinct()
-        val minH = minDp(kind.sizes.minOf { it.rows })
-        val maxH = minDp(kind.sizes.maxOf { it.rows })
-        val heights = (listOf(40, 72, 86, 110, 150, 180, 220, 250).filter { it in minH..maxH } + minDp(kind.sizes.first().rows)).distinct()
+        val minH = minRowDp(kind.sizes.minOf { it.rows })
+        val maxH = minRowDp(kind.sizes.maxOf { it.rows }) + 60
+        val heights = (listOf(40, 72, 86, 104, 150, 180, 224, 274, 344, 368, 428).filter { it in minH..maxH } + minRowDp(kind.sizes.first().rows)).distinct()
         val out = ArrayList<Pair<Int, Int>>()
         for (w in widths) for (h in heights) {
             if (kind.sizes.any { fits(it, w.toFloat(), h.toFloat()) }) out.add(w to h)

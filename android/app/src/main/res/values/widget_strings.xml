@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">Account balance</string>
     <string name="wdg_acct_removed">This account was removed</string>
     <string name="wdg_pick_one">Pick one</string>
-    <string name="wdg_account_kind">Account</string>
     <string name="wdg_credit_card">Credit card</string>
     <string name="wdg_owed_limit">Owed · limit {amount}</string>
     <string name="wdg_sms_to_review">{n} to review</string>

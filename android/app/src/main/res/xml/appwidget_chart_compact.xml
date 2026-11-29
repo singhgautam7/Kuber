@@ -2,12 +2,11 @@
 <!-- ChartCompactWidgetProvider. Sizes from the v7.1.0 handoff table: min 2x2, default 4x2, max 4x3 cells.
      No updatePeriodMillis: widgets redraw when their data changes and at midnight (WidgetScheduler). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="250dp"
+    android:minWidth="280dp"
     android:minHeight="110dp"
     android:minResizeWidth="110dp"
     android:minResizeHeight="110dp"
-    android:maxResizeWidth="250dp"
-    android:maxResizeHeight="180dp"
+    android:maxResizeHeight="240dp"
     android:targetCellWidth="4"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"

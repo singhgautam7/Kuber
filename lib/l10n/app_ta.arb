@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "கணக்கு இருப்பு",
   "wdgAcctRemoved": "இந்தக் கணக்கு நீக்கப்பட்டது",
   "wdgPickOne": "ஒன்றைத் தேர்வுசெய்",
-  "wdgAccountKind": "கணக்கு",
   "wdgCreditCard": "கிரெடிட் கார்டு",
   "wdgOwedLimit": "செலுத்த வேண்டியது · வரம்பு {amount}",
   "wdgSmsToReview": "{n} பார்க்க வேண்டியவை",

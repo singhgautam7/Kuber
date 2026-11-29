@@ -12233,9 +12233,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get wdgPickOne => 'एक चुनें';
 
   @override
-  String get wdgAccountKind => 'खाता';
-
-  @override
   String get wdgCreditCard => 'क्रेडिट कार्ड';
 
   @override

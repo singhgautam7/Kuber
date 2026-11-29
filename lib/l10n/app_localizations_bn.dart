@@ -12229,9 +12229,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get wdgPickOne => 'একটি বেছে নিন';
 
   @override
-  String get wdgAccountKind => 'অ্যাকাউন্ট';
-
-  @override
   String get wdgCreditCard => 'ক্রেডিট কার্ড';
 
   @override

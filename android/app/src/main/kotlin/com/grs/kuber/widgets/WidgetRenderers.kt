@@ -108,7 +108,8 @@ object WidgetRenderers {
         val net = inc - exp
         val vSp = when {
             ui.rows == 1 -> if (ui.big) 16f else 22f
-            ui.cols == 2 -> if (ui.big) 16f else 24f
+            // A 2x2 taller than the design's 180 dp uses the 4x2 size (headlineMedium).
+            ui.cols == 2 -> if (ui.big) 16f else if (ui.contentH >= 170f) 28f else 24f
             else -> if (ui.big) 22f else 28f
         }
         val color = if (ui.hide) ui.s.onSurface else if (net >= 0) ui.s.income else ui.s.expense
@@ -142,12 +143,14 @@ object WidgetRenderers {
 
     private fun account(ui: Ui): RemoteViews {
         val tapHome = ui.link("more/accounts", "root")
-        val accId = ui.cfg.accountId
         val title = ui.str["acctTitle"]
         val removed = { ui.emptyAccount(title) }
-        if (accId == null) return removed()
         val index = WidgetData.json(ui.prefs, "acct_index")
         val ids = index?.optJSONArray("ids")
+        // Pinned without the settings step: show the first account instead of "removed".
+        // No index yet (the app has not synced since install): can't load, not "removed".
+        if (ids == null && ui.cfg.accountId == null) return errorFrame(ui, R.drawable.ic_w_wallet, title)
+        val accId = ui.cfg.accountId ?: ids?.optString(0)?.takeIf { it.isNotEmpty() } ?: return removed()
         if (index != null && ids != null) {
             val present = (0 until ids.length()).any { ids.optString(it) == accId }
             if (!present) return removed()
@@ -178,11 +181,12 @@ object WidgetRenderers {
         ui.content(r, top)
         ui.flex(r)
         ui.content(r, ui.body(name))
-        ui.content(r, value(if (ui.big) 22f else 24f))
+        ui.content(r, value(if (ui.big) 22f else if (ui.contentH >= 170f) 28f else 24f))
         if (!ui.big) {
             val sub = if (credit && !ui.hide && d.optString("limitS").isNotEmpty())
                 ui.str.fmt("owedLimit", "amount" to d.optString("limitS")) else d.optString("typeS")
-            ui.content(r, ui.body(sub, if (neg && !ui.hide) ui.s.expense else ui.s.onVariant))
+            // Red only for what is owed on a credit card / overdraft (design), not a cash account below zero.
+            ui.content(r, ui.body(sub, if (neg && !ui.hide && d.optString("kind") != "account") ui.s.expense else ui.s.onVariant))
         }
         return r
     }
@@ -220,6 +224,7 @@ object WidgetRenderers {
         val tileFg = if (n > 0) ui.s.onPrimaryContainer else ui.s.onVariant
         line.addView(R.id.w_box, ui.tile(if (n > 0) R.drawable.ic_widget_sms else R.drawable.ic_w_done_all, tileFg, tileBg, true))
         val col = ui.rv(R.layout.w_vbox_col)
+        col.setViewPadding(R.id.w_box, ui.px(12f), 0, 0, 0)
         val head = if (n > 0) (if (ui.big) n.toString() else ui.str.fmt("smsToReview", "n" to n.toString()))
         else (if (ui.big) "✓" else ui.str["smsCaughtUp"])
         col.addView(R.id.w_box, ui.title(head, ui.s.onSurface, if (ui.big) 22f else 14f))
@@ -281,8 +286,8 @@ object WidgetRenderers {
         }
         val slot = if (ui.cols == 4 && !ui.big) ui.linkInline(ui.str["viewAll"], tap) else null
         val r = frame(ui, tap, icon, titleText, slot)
-        ui.spacer(r, 8)
-        val n = ui.fit(list.size, 0f, if (ui.big) 56f else 44f)
+        ui.spacer(r, 4)
+        val n = ui.fit(list.size, 0f, if (ui.big) 30f else 40f)
         val box = ui.rv(R.layout.w_vbox)
         for (e in list.take(n)) {
             val (ic, col) = eventStyle(ui, e.optString("type"))
@@ -314,8 +319,8 @@ object WidgetRenderers {
         }
         val slot = if (!ui.big) ui.linkInline(ui.str["viewAll"], tap) else null
         val r = frame(ui, tap, icon, ui.str["recentTitle"], slot)
-        ui.spacer(r, 8)
-        val n = ui.fit(list.size, 0f, if (ui.big) 56f else 44f)
+        ui.spacer(r, 4)
+        val n = ui.fit(list.size, 0f, if (ui.big) 30f else 40f)
         val box = ui.rv(R.layout.w_vbox)
         for ((i, t) in list.take(n).withIndex()) {
             val col = parseColor(t.optString("color"), ui.s.primary)
@@ -354,12 +359,15 @@ object WidgetRenderers {
     private fun quick(ui: Ui): RemoteViews {
         val ids = ui.cfg.buttons.filter { it in buttons }.take(WidgetConfig.MAX_BUTTONS)
         // 4x1 and 2x2 show four, 4x2 up to eight.
-        val shown = if (ui.cols == 4 && ui.rows >= 2) ids else ids.take(4)
         val perRow = if (ui.cols == 2) 2 else 4
-        val rowsN = (shown.size + perRow - 1) / perRow
         val avail = ui.contentH
-        // A label needs 40 + 4 + 14 dp per row; otherwise circles only.
-        val labels = !ui.big && avail >= rowsN * 60f + (rowsN - 1) * 8f
+        // One row: 40 dp circles, else 44 (qBtn). A label needs 4 + 15 dp more per row.
+        val circle = if (ui.rows == 1) 40f else 44f
+        // Rows that fit at all (a 2x1 cell gets one row of two, never a clipped grid).
+        val fitRows = ((avail + 8f) / (circle + 8f)).toInt().coerceAtLeast(1)
+        val shown = (if (ui.cols == 4 && ui.rows >= 2) ids else ids.take(4)).take(fitRows * perRow)
+        val rowsN = (shown.size + perRow - 1) / perRow
+        val labels = !ui.big && avail >= rowsN * (circle + 4f + 15f * ui.fs) + (rowsN - 1) * 8f
         val r = ui.shell(null)
         ui.flex(r)
         for (rowIdx in 0 until rowsN) {
@@ -367,11 +375,13 @@ object WidgetRenderers {
             val line = ui.rv(R.layout.w_hbox_wrap)
             for (id in shown.drop(rowIdx * perRow).take(perRow)) {
                 val b = buttons.getValue(id)
-                val v = ui.rv(R.layout.w_qbtn)
+                val v = ui.rv(if (ui.rows == 1) R.layout.w_qbtn_s else R.layout.w_qbtn)
                 val voice = id == "voice"
-                ui.tint(v, R.id.w_q_bg, if (voice) ui.s.primaryContainer else ui.s.container)
+                // Voice is primary, as on the Voice add widget: in Kuber's palette primaryContainer is
+                // paler than secondaryContainer, so the design's pc mic read as disabled (decision 38).
+                ui.tint(v, R.id.w_q_bg, if (voice) ui.s.primary else ui.s.secondaryContainer)
                 v.setImageViewResource(R.id.w_q_icon, b.icon)
-                ui.tint(v, R.id.w_q_icon, if (voice) ui.s.onPrimaryContainer else ui.s.onVariant)
+                ui.tint(v, R.id.w_q_icon, if (voice) ui.s.onPrimary else ui.s.onSecondaryContainer)
                 val label = ui.str[b.labelKey]
                 if (labels) {
                     v.setTextViewText(R.id.w_q_label, label)
@@ -528,21 +538,35 @@ object WidgetRenderers {
             val pct = b.optInt("pct")
             val col = statusColor(ui, b.optString("status"))
             val dia = if (ui.big) 56f else 72f
-            ui.spacer(r, 4)
+            // Ring, name and "+n more" centred as one block (design), the ring at its own size.
+            ui.flex(r)
             val center = ui.rv(R.layout.w_donut)
             center.setImageViewBitmap(R.id.w_img, Charts.ring(pct / 100.0, ui.px(dia), ui.px(6f).toFloat(), col, ui.s.container))
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                center.setViewLayoutHeight(R.id.w_d, dia, android.util.TypedValue.COMPLEX_UNIT_DIP)
+            }
             center.setTextViewText(R.id.w_d_center, "$pct%")
             center.setTextColor(R.id.w_d_center, if (b.optString("status") == "over") ui.s.expense else ui.s.onSurface)
             center.setTextViewTextSize(R.id.w_d_center, android.util.TypedValue.COMPLEX_UNIT_SP, 12f)
-            val line = ui.rv(R.layout.w_hbox)
+            val line = ui.rv(R.layout.w_hbox_wrap)
             line.addView(R.id.w_box, center)
             ui.content(r, line)
-            ui.content(r, ui.title(b.optString("name")))
-            if (!ui.big && total > 1) ui.content(r, ui.linkInline(ui.str.fmt("more", "n" to (total - 1).toString()), tap))
+            ui.spacer(r, 4)
+            val name = ui.title(b.optString("name"))
+            name.setInt(R.id.w_t, "setGravity", android.view.Gravity.CENTER_HORIZONTAL)
+            ui.content(r, name)
+            if (!ui.big && total > 1) {
+                val more = ui.styled(R.layout.w_link_end, ui.str.fmt("more", "n" to (total - 1).toString()), ui.s.primary, 12f)
+                more.setInt(R.id.w_t, "setGravity", android.view.Gravity.CENTER_HORIZONTAL)
+                more.setOnClickPendingIntent(R.id.w_t, tap)
+                ui.content(r, more)
+            }
+            ui.flex(r)
             return r
         }
         ui.spacer(r, 8)
-        val n = (if (ui.rows == 2) 2 else 3) - (if (ui.big) 1 else 0)
+        // As many rows as fit above the "+n more" line (design: 2 at 4x2, 3 at 4x3; taller cells get more).
+        val n = ui.fit(list.size, 18f, if (ui.big) 36f else if (ui.rows == 2) 38f else 42f)
         val box = ui.rv(R.layout.w_vbox)
         for ((i, b) in list.take(n.coerceAtLeast(1)).withIndex()) {
             val row = ui.rv(R.layout.w_budget_row)
@@ -554,6 +578,8 @@ object WidgetRenderers {
             row.setTextColor(R.id.w_b_value, if (over) ui.s.expense else ui.s.onVariant)
             row.setImageViewBitmap(R.id.w_b_bar, Charts.bar(
                 b.optInt("pct") / 100.0, ui.px(ui.contentW), ui.px(6f), statusColor(ui, b.optString("status")), ui.s.container))
+            val gap = ui.px(if (ui.rows == 2) 4f else 6f)
+            row.setViewPadding(R.id.w_b, 0, gap, 0, gap)
             row.setOnClickPendingIntent(R.id.w_b, ui.link(b.optString("path", "more/budgets"), "b$i"))
             box.addView(R.id.w_box, row)
         }
@@ -578,13 +604,14 @@ object WidgetRenderers {
         }
         val r = frame(ui, tap, icon, ui.str["notesTitle"], slot)
         ui.spacer(r, 8)
+        val sideBySide = ui.cols == 4 && ui.rows == 2
         val n = when {
             ui.big -> 1
             ui.cols == 2 -> 1
-            ui.rows == 2 -> 2
-            else -> 3
+            sideBySide -> 2
+            // Stacked cards (60 dp each with the gap) as many as fit above "View all notes".
+            else -> ui.fit(list.size, 20f, 60f)
         }
-        val sideBySide = ui.cols == 4 && ui.rows == 2
         val box = ui.rv(if (sideBySide || ui.cols == 2) R.layout.w_hbox else R.layout.w_vbox)
         for ((i, note) in list.take(n).withIndex()) {
             val c = ui.rv(if (sideBySide || ui.cols == 2) R.layout.w_note_h else R.layout.w_note_v)
@@ -610,15 +637,12 @@ object WidgetRenderers {
         val r = ui.shell(ui.link("more/ask-kuber?focus=1", "root"), ui.s.container, pill = true)
         val hint = ui.str["askHint"]
         r.setContentDescription(R.id.w_root, hint)
-        ui.flex(r)
-        val line = ui.rv(R.layout.w_hbox_wrap)
-        line.addView(R.id.w_box, ui.tile(R.drawable.ic_w_auto_awesome, ui.s.onPrimaryContainer, ui.s.primaryContainer, true))
+        // The bar's content row is horizontal: 40 dp circle, 12 dp, bodyLarge hint on one line.
+        ui.content(r, ui.tile(R.drawable.ic_w_auto_awesome, ui.s.onPrimaryContainer, ui.s.primaryContainer, true))
         val col = ui.rv(R.layout.w_vbox_col)
         col.setViewPadding(R.id.w_box, ui.px(12f), 0, 0, 0)
         col.addView(R.id.w_box, ui.body(hint, ui.s.onVariant, 16f))
-        line.addView(R.id.w_box, col)
-        ui.content(r, line)
-        ui.flex(r)
+        ui.content(r, col)
         return r
     }
 
@@ -637,7 +661,7 @@ object WidgetRenderers {
         val r = ui.shell(ui.link("add-transaction", "root"))
         r.setContentDescription(R.id.w_root, ui.str["nameQadd"])
         val box = ui.rv(R.layout.w_center)
-        box.addView(R.id.w_box, ui.tile48(R.drawable.ic_w_add, ui.s.onPrimaryContainer, ui.s.primaryContainer, squircle = true))
+        box.addView(R.id.w_box, ui.tile48(R.drawable.ic_w_add, ui.s.onSecondaryContainer, ui.s.secondaryContainer, squircle = true))
         ui.content(r, box)
         return r
     }
@@ -758,11 +782,13 @@ object WidgetRenderers {
         val peak = spend.maxOrNull() ?: 0.0
         val total = spend.sum()
         val any = ser.sum(first, today) { ser.count(it).toDouble() } > 0.0
-        val legend = ui.rows >= 4 && !ui.big && any
         // Rows share what is left under the header and the weekday letters.
         val weekdayDp = 15f * ui.fs.coerceAtMost(2f) + 10f
-        val rowDp = ((ui.contentH - ui.headerDp - weekdayDp - (if (legend) 20f else 0f) - (if (any) 0f else 18f)) / weeks)
-            .coerceIn(14f, 36f)
+        val gridDp = ui.contentH - ui.headerDp - weekdayDp - (if (any) 0f else 18f)
+        // The Less / More legend at 4x4, and on any cell tall enough that the rows would be capped anyway.
+        val legend = !ui.big && any && (ui.rows >= 4 || gridDp / weeks > 40f)
+        // Cells grow up to square (a day is contentW / 7 wide), never into tall pills.
+        val rowDp = ((gridDp - (if (legend) 20f else 0f)) / weeks).coerceIn(14f, minOf(48f, ui.contentW / 7f))
         val numbers = !(ui.big && ui.rows == 3) && rowDp >= 18f
 
         val slot = ui.styled(R.layout.w_link, ui.amt(ui.money.format(total)), ui.s.onVariant, 12f)

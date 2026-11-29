@@ -21300,12 +21300,6 @@ abstract class AppLocalizations {
   /// **'Pick one'**
   String get wdgPickOne;
 
-  /// No description provided for @wdgAccountKind.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get wdgAccountKind;
-
   /// No description provided for @wdgCreditCard.
   ///
   /// In en, this message translates to:

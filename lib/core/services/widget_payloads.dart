@@ -8,7 +8,7 @@ import '../../features/settings/providers/settings_provider.dart' show NumberSys
 import '../../features/transactions/data/transaction.dart';
 import '../../features/transactions/helpers/transaction_display.dart';
 import '../../features/upcoming_events/engine/event_aggregator.dart';
-import '../theme/kuber_tokens.dart';
+import '../theme/app_theme.dart';
 import 'dart:ui' show Brightness, Color;
 import '../utils/formatters.dart';
 
@@ -41,6 +41,7 @@ class WidgetPayloads {
   static Map<String, dynamic> themeScheme(ThemeVariant v) {
     Map<String, String> one(Brightness b) {
       final t = KuberTokens.of(v, b);
+      final cs = AppTheme.schemeOf(v, b);
       final base = t.surfaceCard;
       Color over(Color c) => Color.alphaBlend(c, base);
       return {
@@ -56,6 +57,8 @@ class WidgetPayloads {
         'income': hex(t.income.toARGB32()),
         'expense': hex(t.expense.toARGB32()),
         'warning': hex(t.warning.toARGB32()),
+        'secondaryContainer': hex(over(cs.secondaryContainer).toARGB32()),
+        'onSecondaryContainer': hex(cs.onSecondaryContainer.toARGB32()),
       };
     }
 
@@ -345,7 +348,7 @@ class WidgetPayloads {
     DateTime now, {
     required String untitled,
     required String Function(String content) preview,
-    int limit = 3,
+    int limit = 5,
   }) {
     final sorted = [...notes]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     final list = [

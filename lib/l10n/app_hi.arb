@@ -3526,7 +3526,6 @@
   "wdgAcctTitle": "खाता शेष",
   "wdgAcctRemoved": "यह खाता हटा दिया गया",
   "wdgPickOne": "एक चुनें",
-  "wdgAccountKind": "खाता",
   "wdgCreditCard": "क्रेडिट कार्ड",
   "wdgOwedLimit": "बकाया · सीमा {amount}",
   "wdgSmsToReview": "{n} देखने बाकी",

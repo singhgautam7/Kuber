@@ -12289,9 +12289,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get wdgPickOne => 'ఒకటి ఎంచుకోండి';
 
   @override
-  String get wdgAccountKind => 'ఖాతా';
-
-  @override
   String get wdgCreditCard => 'క్రెడిట్ కార్డ్';
 
   @override

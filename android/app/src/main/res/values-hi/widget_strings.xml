@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">खाता शेष</string>
     <string name="wdg_acct_removed">यह खाता हटा दिया गया</string>
     <string name="wdg_pick_one">एक चुनें</string>
-    <string name="wdg_account_kind">खाता</string>
     <string name="wdg_credit_card">क्रेडिट कार्ड</string>
     <string name="wdg_owed_limit">बकाया · सीमा {amount}</string>
     <string name="wdg_sms_to_review">{n} देखने बाकी</string>

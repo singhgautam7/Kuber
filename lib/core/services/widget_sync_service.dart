@@ -81,7 +81,11 @@ class WidgetSyncService {
   Future<void> syncAll() async {
     _ensureWatching();
     final today = WidgetPayloads.epochDay(DateTime.now());
-    final theme = _activeVariant.name;
+    // System light / dark mode and font size are part of it: native bakes colours
+    // and the large-font layout into each render, so widgets follow a switch when
+    // the app next opens (RemoteViews can't follow it by themselves).
+    final pd = ui.PlatformDispatcher.instance;
+    final theme = '${_activeVariant.name}/${pd.platformBrightness.name}/${pd.textScaleFactor}';
     final themeChanged = _lastTheme != null && _lastTheme != theme;
     if (!_didFullSync || today != _lastSyncDay) {
       _didFullSync = true;
@@ -121,6 +125,8 @@ class WidgetSyncService {
   final List<StreamSubscription<void>> _subs = [];
   ProviderSubscription<AppFormatter>? _fmtSub;
   ProviderSubscription<ui.Locale>? _localeSub;
+  ProviderSubscription<Object?>? _themeSub;
+  Timer? _themeDebounce;
 
   void _ensureWatching() {
     if (_subs.isNotEmpty) return;
@@ -155,6 +161,22 @@ class WidgetSyncService {
     _localeSub = ref.listen(localeProvider, (prev, next) {
       if (prev != null && prev != next) markChanged([WidgetSource.format]);
     });
+    // Theme family or mode changed: re-tint. Listened here, not pushed from
+    // SettingsNotifier, because this service already depends on settings
+    // (formatter) and settings reading it back is a provider cycle. Debounced:
+    // the Theme sheet is built for tapping through families back to back.
+    _themeSub = ref.listen<Object?>(
+      settingsProvider.select((s) => (s.valueOrNull?.themeMode, s.valueOrNull?.themeVariant)),
+      (prev, next) {
+        if (prev == null || prev == next) return;
+        _themeDebounce?.cancel();
+        _themeDebounce = Timer(const Duration(milliseconds: 800), () {
+          syncAll().catchError((Object e) {
+            debugPrint('Kuber: widget sync after theme change failed: $e');
+          });
+        });
+      },
+    );
   }
 
   void dispose() {
@@ -165,6 +187,8 @@ class WidgetSyncService {
     _subs.clear();
     _fmtSub?.close();
     _localeSub?.close();
+    _themeSub?.close();
+    _themeDebounce?.cancel();
   }
 
   // ---- run ----------------------------------------------------------------------
@@ -411,7 +435,6 @@ class WidgetSyncService {
         'acctTitle': l.wdgAcctTitle,
         'acctRemoved': l.wdgAcctRemoved,
         'pickOne': l.wdgPickOne,
-        'accountKind': l.wdgAccountKind,
         'creditCard': l.wdgCreditCard,
         'owedLimit': l.wdgOwedLimit('{amount}'),
         'smsToReview': l.wdgSmsToReview('{n}'),
@@ -488,7 +511,9 @@ class WidgetSyncService {
       final bal = (balances[a.id] ?? 0).toDouble();
       final typeLabel = a.isCreditCard
           ? l.wdgCreditCard
-          : (a.isOverdraft ? l.accountTypeOverdraft : l.wdgAccountKind);
+          : (a.isOverdraft
+              ? l.accountTypeOverdraft
+              : (a.type == 'cash' ? l.accountTypeCash : l.accountTypeBank));
       _put(WidgetKind.account, 'acct_${a.id}',
           WidgetPayloads.account(a, bal, _fmt, typeLabel: typeLabel, now: now));
     }

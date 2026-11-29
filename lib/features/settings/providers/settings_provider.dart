@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/services/notification_service.dart';
 
-import '../../../core/services/widget_sync_service.dart';
 import '../../../core/theme/kuber_tokens.dart';
 import '../../../core/theme/theme_families.dart' show resolveVariant;
 import '../../../core/utils/currency_data.dart';
@@ -410,14 +409,12 @@ class SettingsNotifier extends AsyncNotifier<SettingsState> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(PrefsKeys.themeMode, mode.index);
     state = AsyncData(state.requireValue.copyWith(themeMode: mode));
-    _syncWidgetsForTheme();
   }
 
   Future<void> setThemeVariant(ThemeVariant variant) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(PrefsKeys.themeVariant, variant.index);
     state = AsyncData(state.requireValue.copyWith(themeVariant: variant));
-    _syncWidgetsForTheme();
   }
 
   /// PRO-GATE: reverts a free user off a Pro accent family back to Kuber
@@ -430,23 +427,6 @@ class SettingsNotifier extends AsyncNotifier<SettingsState> {
     if (cur == null) return;
     if (hasProAccess || cur.themeVariant == ThemeVariant.signature) return;
     await setThemeVariant(ThemeVariant.signature);
-  }
-
-  Timer? _widgetSyncDebounce;
-
-  /// Pushes the new palette to the native home-screen widgets shortly after a
-  /// theme change so they re-tint within ~2s. Debounced: the Theme sheet is
-  /// built for tapping through families back to back, and a full syncAll
-  /// (all-transactions scan + chart bitmap renders) per tap would stack up on
-  /// the UI isolate right while the whole app is re-theming. Only the last
-  /// selection within the window triggers a sync.
-  void _syncWidgetsForTheme() {
-    _widgetSyncDebounce?.cancel();
-    _widgetSyncDebounce = Timer(const Duration(milliseconds: 800), () {
-      ref.read(widgetSyncServiceProvider).syncAll().catchError((Object e) {
-        debugPrint('Kuber: widget sync after theme change failed: $e');
-      });
-    });
   }
 
   /// Also switches the number format to match (lakh for rupees, standard

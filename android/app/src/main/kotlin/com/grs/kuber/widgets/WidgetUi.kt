@@ -105,10 +105,19 @@ class Ui(
      * cannot set a shadow; text stays opaque on any wallpaper through the scheme).
      */
     fun shell(tap: PendingIntent?, bg: Int = s.surface, pill: Boolean = false): RemoteViews {
-        val v = rv(R.layout.w_shell)
-        if (pill) v.setImageViewResource(android.R.id.background, R.drawable.w_pill) // Ask Kuber bar
+        val v = rv(if (pill) R.layout.w_shell_pill else R.layout.w_shell)
+        v.removeAllViews(R.id.w_content) // launchers reapply onto the old tree: without this every update appends again
         v.setInt(android.R.id.background, "setColorFilter", bg)
         v.setInt(android.R.id.background, "setImageAlpha", (cfg.opacity.coerceIn(0, 100) * 255) / 100)
+        if (pill) {
+            // Ask Kuber bar: min(cell, 64 dp) tall, centred; 14 dp before the circle, 12 after the text.
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                v.setViewLayoutHeight(R.id.w_bar, minOf(hDp, 64f), TypedValue.COMPLEX_UNIT_DIP)
+            }
+            v.setViewPadding(R.id.w_content, px(14f), 0, px(12f), 0)
+            if (tap != null) v.setOnClickPendingIntent(R.id.w_root, tap)
+            return v
+        }
         val p = px(pad.toFloat())
         v.setViewPadding(R.id.w_content, p, p, p, p)
         if (tap != null) v.setOnClickPendingIntent(R.id.w_root, tap)
@@ -171,8 +180,8 @@ class Ui(
     /** 32 dp pill: filled (primary) or tonal, icon and optional text. */
     fun pill(icon: Int?, text: String?, filled: Boolean, tap: PendingIntent?): RemoteViews {
         val v = rv(R.layout.w_pill)
-        val bg = if (filled) s.primary else s.primaryContainer
-        val fg = if (filled) s.onPrimary else s.onPrimaryContainer
+        val bg = if (filled) s.primary else s.secondaryContainer
+        val fg = if (filled) s.onPrimary else s.onSecondaryContainer
         tint(v, R.id.w_p_bg, bg)
         if (icon != null) {
             v.setImageViewResource(R.id.w_p_icon, icon)

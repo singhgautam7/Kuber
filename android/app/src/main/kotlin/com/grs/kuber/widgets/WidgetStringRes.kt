@@ -19,7 +19,6 @@ internal val WIDGET_STRING_RES: Map<String, Int> = mapOf(
     "acctTitle" to R.string.wdg_acct_title,
     "acctRemoved" to R.string.wdg_acct_removed,
     "pickOne" to R.string.wdg_pick_one,
-    "accountKind" to R.string.wdg_account_kind,
     "creditCard" to R.string.wdg_credit_card,
     "owedLimit" to R.string.wdg_owed_limit,
     "smsToReview" to R.string.wdg_sms_to_review,

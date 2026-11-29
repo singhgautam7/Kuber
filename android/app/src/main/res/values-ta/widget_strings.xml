@@ -42,7 +42,6 @@
     <string name="wdg_acct_title">கணக்கு இருப்பு</string>
     <string name="wdg_acct_removed">இந்தக் கணக்கு நீக்கப்பட்டது</string>
     <string name="wdg_pick_one">ஒன்றைத் தேர்வுசெய்</string>
-    <string name="wdg_account_kind">கணக்கு</string>
     <string name="wdg_credit_card">கிரெடிட் கார்டு</string>
     <string name="wdg_owed_limit">செலுத்த வேண்டியது · வரம்பு {amount}</string>
     <string name="wdg_sms_to_review">{n} பார்க்க வேண்டியவை</string>

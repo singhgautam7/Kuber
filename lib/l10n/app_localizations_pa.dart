@@ -12220,9 +12220,6 @@ class AppLocalizationsPa extends AppLocalizations {
   String get wdgPickOne => 'ਇੱਕ ਚੁਣੋ';
 
   @override
-  String get wdgAccountKind => 'ਖਾਤਾ';
-
-  @override
   String get wdgCreditCard => 'ਕ੍ਰੈਡਿਟ ਕਾਰਡ';
 
   @override

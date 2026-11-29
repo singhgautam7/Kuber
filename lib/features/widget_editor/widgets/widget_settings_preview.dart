@@ -31,13 +31,19 @@ class WidgetPreviewScheme {
     required this.income,
     required this.expense,
     required this.warning,
+    required this.secondaryContainer,
+    required this.onSecondaryContainer,
   });
 
   final Color surface, container, onSurface, onVariant, primary, onPrimary;
   final Color primaryContainer, onPrimaryContainer, outline, income, expense, warning;
 
+  /// Tonal buttons and tiles (quick actions, Quick add, small action pills).
+  final Color secondaryContainer, onSecondaryContainer;
+
   factory WidgetPreviewScheme.tokens(ThemeVariant variant, Brightness b) {
     final t = KuberTokens.of(variant, b);
+    final cs = AppTheme.schemeOf(variant, b);
     final base = t.surfaceCard;
     Color over(Color c) => Color.alphaBlend(c, base);
     return WidgetPreviewScheme(
@@ -53,6 +59,8 @@ class WidgetPreviewScheme {
       income: t.income,
       expense: t.expense,
       warning: t.warning,
+      secondaryContainer: over(cs.secondaryContainer),
+      onSecondaryContainer: cs.onSecondaryContainer,
     );
   }
 
@@ -74,6 +82,8 @@ class WidgetPreviewScheme {
         income: money.income,
         expense: money.expense,
         warning: money.warning,
+        secondaryContainer: cs.secondaryContainer,
+        onSecondaryContainer: cs.onSecondaryContainer,
       );
     }
     final variant = ProviderScope.containerOf(context).read(themeVariantProvider);
@@ -255,8 +265,8 @@ class _Ctx {
       );
 
   Widget pill(IconData? i, String? label, {bool filled = false}) {
-    final bg = filled ? p.primary : p.primaryContainer;
-    final fg = filled ? p.onPrimary : p.onPrimaryContainer;
+    final bg = filled ? p.primary : p.secondaryContainer;
+    final fg = filled ? p.onPrimary : p.onSecondaryContainer;
     return Container(
       height: 32,
       padding: EdgeInsets.symmetric(horizontal: label == null ? 8 : 12),
@@ -325,7 +335,7 @@ class _Ctx {
         WidgetKind.notes => _notes(),
         WidgetKind.ask => _ask(),
         WidgetKind.voice => Center(child: tile(Icons.mic, p.onPrimary, s: 48, bg: p.primary, circle: true)),
-        WidgetKind.quickAdd => Center(child: tile(Icons.add, p.onPrimaryContainer, s: 48, bg: p.primaryContainer, radius: 16)),
+        WidgetKind.quickAdd => Center(child: tile(Icons.add, p.onSecondaryContainer, s: 48, bg: p.secondaryContainer, radius: 16)),
         WidgetKind.today => _today(),
         WidgetKind.ledger => _ledger(),
         WidgetKind.calendar => _calendar(contentH),
@@ -380,7 +390,7 @@ class _Ctx {
       const Spacer(),
       small('HDFC Savings', p.onVariant),
       v,
-      if (!big) small(l.wdgAccountKind),
+      if (!big) small(l.accountTypeBank),
     ]);
   }
 
@@ -471,7 +481,8 @@ class _Ctx {
     final shown = cols == 4 && rows >= 2 ? ids : ids.take(4).toList();
     final perRow = cols == 2 ? 2 : 4;
     final rowsN = (shown.length / perRow).ceil();
-    final labels = !big && contentH >= rowsN * 60 + (rowsN - 1) * 8;
+    final circle = rows == 1 ? 40.0 : 44.0;
+    final labels = !big && contentH >= rowsN * (circle + 19) + (rowsN - 1) * 8;
     final names = {
       'add': l.wdgQaAdd, 'voice': l.wdgQaVoice, 'recurring': l.wdgQaRecurring, 'loan': l.wdgQaLoan,
       'invest': l.wdgQaInvest, 'lend': l.wdgQaLend, 'ask': l.wdgQaAsk, 'calc': l.wdgQaCalc,
@@ -479,8 +490,8 @@ class _Ctx {
     };
     Widget button(String id) => Expanded(
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            tile(_quickIcons[id]!, id == 'voice' ? p.onPrimaryContainer : p.onVariant, s: 40,
-                bg: id == 'voice' ? p.primaryContainer : p.container, circle: true),
+            tile(_quickIcons[id]!, id == 'voice' ? p.onPrimary : p.onSecondaryContainer, s: circle,
+                bg: id == 'voice' ? p.primary : p.secondaryContainer, circle: true),
             if (labels) ...[const SizedBox(height: 4), txt(names[id] ?? id, st(tt.labelSmall, p.onSurface))],
           ]),
         );
