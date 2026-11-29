@@ -20,6 +20,7 @@ import '../../loans/data/loan.dart';
 import '../../notes/data/kuber_note.dart';
 import '../../pro/paywall/pro_state.dart';
 import '../../pro/promo/home_promo_banner.dart';
+import '../../pro/trial/trial_checklist.dart';
 import '../../pro/trial/trial_state.dart';
 import '../../pro/trial/trial_suggestions.dart';
 import '../../recurring/providers/recurring_provider.dart';
@@ -162,6 +163,8 @@ class HomeSuggestionNotifier extends Notifier<SuggestionView> {
         !ref.read(kuberProStateProvider).isPro) {
       return kProTrialClaimCard;
     }
+    final trialCard = await _trialCard();
+    if (trialCard != null) return trialCard;
     final count = await ref.read(isarProvider).transactions.count();
     if (count < 2) return null;
     final quickOnHome = (ref.read(homeWidgetsProvider).valueOrNull ?? const [])
@@ -182,14 +185,60 @@ class HomeSuggestionNotifier extends Notifier<SuggestionView> {
     return null;
   }
 
+  /// The trial's Home card (feature suggestion or day 12 to 14 reminder) by
+  /// the rules in `resolveSlot`, or null. Fixes the day's feature on first show.
+  Future<SgCandidate?> _trialCard() async {
+    final trial = ref.read(proTrialProvider);
+    if (!trial.isActive) return null; // free users: no reads
+    await ProTrialChecklist.load();
+    final s = ref.read(trialSuggestionsProvider);
+    final slot = resolveSlot(
+      place: ProSuggestionPlace.home,
+      isPro: ref.read(kuberProStateProvider).isPro,
+      trial: trial,
+      tried: ProTrialChecklist.tried.value,
+      state: s,
+      sheetShownThisSession: TrialSession.sheetShown,
+    );
+    switch (slot) {
+      case SlotReminder(:final last):
+        if (_introHiddenNow(SgType.proTrialReminder)) return null;
+        return SgCandidate(
+          type: SgType.proTrialReminder,
+          key: 'pro_trial_rem_${last ? 'last' : 'r3'}',
+          data: {'last': last},
+        );
+      case SlotSuggestion(:final feature):
+        if (_introHiddenNow(SgType.proTrialSuggestion)) return null;
+        final key = trialDayKey(trial.now);
+        if (s.dayKey != key) {
+          ref.read(trialSuggestionsProvider.notifier).commitDay(key, feature);
+        }
+        return SgCandidate(
+          type: SgType.proTrialSuggestion,
+          key: 'pro_trial_s_${feature.name}',
+          data: {'feature': feature.name},
+        );
+      case null:
+        return null;
+    }
+  }
+
   /// Close / Undo on an intro card: its own flag.
-  Future<void> _setIntroClosed(SgType t, bool closed) async {
+  Future<void> _setIntroClosed(SgCandidate c, bool closed) async {
     final p = await SharedPreferences.getInstance();
-    switch (t) {
+    final trial = ref.read(trialSuggestionsProvider.notifier);
+    switch (c.type) {
       case SgType.whyKuber:
         await WhyKuberStore.setCardDismissed(closed);
       case SgType.proTrialClaim:
-        ref.read(trialSuggestionsProvider.notifier).setClaimDismissed(closed);
+        trial.setClaimDismissed(closed);
+      case SgType.proTrialSuggestion:
+        final f = ProTrialFeature.values.byName(c.data['feature'] as String);
+        closed ? trial.dismiss(f) : trial.restore(f);
+      case SgType.proTrialReminder:
+        final last = c.data['last'] == true;
+        closed ? trial.dismissReminder(last) : trial.restoreReminder(last);
       case SgType.smsImportIntro:
         await p.setBool(PrefsKeys.introSmsDone, closed);
       default:
@@ -399,7 +448,13 @@ class HomeSuggestionNotifier extends Notifier<SuggestionView> {
       // Why Kuber: done once the tour was seen (page 5). Quick Add and SMS
       // intros: done on tap. Then the next card or the normal pass.
       if (c.type == SgType.whyKuber && !await WhyKuberStore.seen()) return;
-      if (c.type != SgType.whyKuber) await _setIntroClosed(c.type, true);
+      if (c.type == SgType.proTrialSuggestion ||
+          c.type == SgType.proTrialReminder) {
+        // The feature may now be tried: keep the card unless the rules moved on.
+        if (await _trialCard() != null) return;
+      } else if (c.type != SgType.whyKuber) {
+        await _setIntroClosed(c, true);
+      }
       _show(null);
       await Future<void>.delayed(const Duration(milliseconds: 830));
       return resolve(force: true);
@@ -452,7 +507,7 @@ class HomeSuggestionNotifier extends Notifier<SuggestionView> {
 
   Future<void> dismiss(SgCandidate c) async {
     if (c.type.isIntro) {
-      await _setIntroClosed(c.type, true);
+      await _setIntroClosed(c, true);
       return _show(null);
     }
     final before = await _loadStore();
@@ -465,7 +520,7 @@ class HomeSuggestionNotifier extends Notifier<SuggestionView> {
   /// Undo on the dismiss snackbar: back to active, lock and cooldown cleared.
   Future<void> undoDismiss(SgCandidate c) async {
     if (c.type.isIntro) {
-      await _setIntroClosed(c.type, false);
+      await _setIntroClosed(c, false);
       return _show(c);
     }
     final before = _beforeDismiss;

@@ -1,4 +1,5 @@
 import '../../transactions/data/transaction.dart';
+import '../../transactions/helpers/transaction_display.dart';
 import '../models/history_filter.dart';
 
 /// Shared filter logic used by both the History screen and the export provider.
@@ -6,6 +7,8 @@ List<Transaction> applyHistoryFilters(
   List<Transaction> transactions,
   HistoryFilter filter, {
   Map<int, Set<int>>? txnTagsMap,
+  // categoryId -> name; lets a nameless row be found by its category.
+  Map<String, String>? categoryNames,
 }) {
   var filtered = transactions;
 
@@ -16,7 +19,14 @@ List<Transaction> applyHistoryFilters(
   // Search filter
   if (filter.searchQuery != null && filter.searchQuery!.isNotEmpty) {
     final query = filter.searchQuery!.toLowerCase();
-    filtered = filtered.where((t) => t.name.toLowerCase().contains(query)).toList();
+    filtered = filtered.where((t) {
+      if (t.name.trim().isNotEmpty) return t.name.toLowerCase().contains(query);
+      final label = txnDisplayName(t,
+          categoryName: categoryNames?[t.categoryId],
+          expenseLabel: 'Expense',
+          incomeLabel: 'Income');
+      return label.toLowerCase().contains(query);
+    }).toList();
   }
 
   // Type filter

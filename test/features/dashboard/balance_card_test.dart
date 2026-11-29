@@ -29,7 +29,7 @@ void main() {
     await _tap(t, 'balBarExpense');
     expect(find.text('EXPENSE'), findsOneWidget);
     expect(_amount('−₹44,014'), findsOneWidget);
-    expect(find.text('Spending ₹6,200 more than last month'), findsOneWidget);
+    expect(find.text('Spent ₹6,200 more than last month'), findsOneWidget);
     await _tap(t, 'balBarExpense');
     expect(find.text('NET'), findsOneWidget);
     expect(_amount('−₹33,014'), findsOneWidget);
@@ -40,7 +40,7 @@ void main() {
     await _tap(t, 'balNumIncome');
     expect(find.text('INCOME'), findsOneWidget);
     expect(_amount('+₹11,000'), findsOneWidget);
-    expect(find.text('Earnings ₹4,000 less than last month'), findsOneWidget);
+    expect(find.text('Earned ₹4,000 less than last month'), findsOneWidget);
     await _tap(t, 'balBarExpense'); // no stop at net
     expect(find.text('EXPENSE'), findsOneWidget);
     expect(find.text('NET'), findsNothing);
@@ -84,11 +84,11 @@ void main() {
 
     await pumpBalance(t, balanceApp(summary: balSummary(prevExpense: 50000)));
     await _tap(t, 'balBarExpense');
-    expect(find.text('Spending ₹5,986 less than last month'), findsOneWidget);
+    expect(find.text('Spent ₹5,986 less than last month'), findsOneWidget);
 
     await pumpBalance(t, balanceApp(summary: balSummary(prevIncome: 9000)));
     await _tap(t, 'balBarIncome');
-    expect(find.text('Earnings ₹2,000 more than last month'), findsOneWidget);
+    expect(find.text('Earned ₹2,000 more than last month'), findsOneWidget);
   });
 
   testWidgets('privacy mode masks every amount and focus still works', (t) async {
@@ -97,7 +97,7 @@ void main() {
     await _tap(t, 'balBarExpense');
     expect(find.text('EXPENSE'), findsOneWidget);
     expect(find.textContaining('₹'), findsNothing);
-    expect(find.text('Spending **** more than last month'), findsOneWidget);
+    expect(find.text('Spent **** more than last month'), findsOneWidget);
     expect(find.bySemanticsLabel('Show income, ****'), findsOneWidget);
   });
 
@@ -135,7 +135,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('EXPENSE'), findsOneWidget);
     expect(_amount('−₹46,014'), findsOneWidget);
-    expect(find.text('Spending ₹8,200 more than last month'), findsOneWidget);
+    expect(find.text('Spent ₹8,200 more than last month'), findsOneWidget);
   });
 
   testWidgets('focus causes no provider rebuild', (t) async {

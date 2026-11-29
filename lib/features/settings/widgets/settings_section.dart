@@ -2,6 +2,8 @@ import 'package:kuber/core/utils/locale_font.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../core/motion/pressable.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 
 /// Shared settings-list primitives, lifted verbatim from `settings_screen.dart`
@@ -108,9 +110,9 @@ class SettingsTile extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final dim = disabled ? 0.38 : 1.0;
 
-    return InkWell(
+    return KuberInkWell(
       onTap: onTap,
-      overlayColor: kuberPressedLayer(cs),
+      press: PressKind.row,
       child: Container(
         constraints: BoxConstraints(
           minHeight: subtitle == null ? KuberSpace.listItem1 : KuberSpace.listItem2,

@@ -76,11 +76,10 @@ void main() {
     expect(shown(c), SgType.proTrialClaim);
   });
 
-  test('not shown to Pro users, when not eligible, or after a claim', () async {
+  test('not shown to Pro users, when not eligible, (a running trial shows the trial card instead, see procard_test)', () async {
     for (final c in [
       await make(pro: paidPro()),
       await make(trial: TrialInfo.none(kNow)),
-      await make(trial: activeTrial()),
     ]) {
       await c.read(homeSuggestionProvider.notifier).dismiss(kWhyKuberCard);
       await c.read(homeSuggestionProvider.notifier).runNow();

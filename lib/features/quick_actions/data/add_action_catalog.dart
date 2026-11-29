@@ -71,5 +71,20 @@ const List<AddActionMeta> kAddActionCatalog = [
   ),
 ];
 
+/// The non-removable core: always in the + menu, in this order, whatever the
+/// saved list says.
+const List<String> kCoreAddActions = ['add_expense', 'add_income', 'transfer'];
+
+/// The menu to render / save for [saved]: the core three first (even when
+/// storage lost them), then the saved extras in order, unknown and duplicate
+/// ids dropped. Voice add is not an id; the sheet always adds it itself.
+List<String> addMenuWithCore(Iterable<String> saved) => [
+      ...kCoreAddActions,
+      ...{
+        for (final id in saved)
+          if (!kCoreAddActions.contains(id) && addActionById(id) != null) id,
+      },
+    ];
+
 AddActionMeta? addActionById(String id) =>
     kAddActionCatalog.where((a) => a.id == id).firstOrNull;

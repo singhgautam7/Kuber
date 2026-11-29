@@ -30,6 +30,7 @@ import 'core/utils/ui_idle.dart';
 import 'core/utils/locale_font.dart' show AppLocale;
 import 'core/router/app_router.dart';
 import 'core/services/notification_service.dart';
+import 'core/services/shake_service.dart';
 import 'features/accounts/data/credit_card_reminder_service.dart';
 import 'core/services/widget_sync_service.dart';
 import 'core/theme/app_theme.dart';
@@ -586,6 +587,8 @@ class _KuberAppState extends ConsumerState<KuberApp>
     final themeMode = ref.watch(themeModeProvider);
     final themeVariant = ref.watch(themeVariantProvider);
     final router = ref.watch(routerProvider);
+    // Shake to add (Android, off by default): idle until the on-open batch.
+    ref.watch(shakeServiceProvider);
     final locale = ref.watch(localeProvider);
 
     final themeOptions = ref.watch(themeOptionsProvider);

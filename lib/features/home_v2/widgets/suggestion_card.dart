@@ -12,6 +12,9 @@ import '../../../shared/widgets/timed_snackbar.dart';
 import '../../accounts/providers/account_provider.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../ledger/data/ledger_prefill.dart';
+import '../../pro/trial/trial_checklist.dart';
+import '../../pro/trial/trial_state.dart';
+import '../../pro/trial/widgets/trial_checklist_sheet.dart';
 import '../../pro/trial/widgets/trial_common.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../engine/suggestion_engine.dart';
@@ -24,7 +27,21 @@ class _SgCopy {
   final String body;
   final String action;
   final String? done;
-  const _SgCopy(this.icon, this.title, this.body, this.action, [this.done]);
+  final String? overline;
+  final KuberTone tone;
+
+  /// Replaces "Not now" (trial cards: "See all").
+  final String? secondary;
+  const _SgCopy(
+    this.icon,
+    this.title,
+    this.body,
+    this.action, [
+    this.done,
+    this.overline,
+    this.tone = KuberTone.secondary,
+    this.secondary,
+  ]);
 }
 
 _SgCopy _copyFor(BuildContext context, WidgetRef ref, SgCandidate c) {
@@ -45,6 +62,8 @@ _SgCopy _copyFor(BuildContext context, WidgetRef ref, SgCandidate c) {
       l.trialClaimBody,
       l.trialClaimCta,
     ),
+    SgType.proTrialSuggestion => _trialSuggestionCopy(context, ref, c),
+    SgType.proTrialReminder => _trialReminderCopy(context, ref, c),
     SgType.quickAddIntro => _SgCopy(
       Icons.bolt_rounded,
       l.homeV33SgQuickTitle,
@@ -138,6 +157,39 @@ _SgCopy _copyFor(BuildContext context, WidgetRef ref, SgCandidate c) {
   };
 }
 
+_SgCopy _trialSuggestionCopy(BuildContext context, WidgetRef ref, SgCandidate c) {
+  final l = context.l10n;
+  final f = ProTrialFeature.values.byName(c.data['feature'] as String);
+  return _SgCopy(
+    f.icon,
+    f.suggTitle(l),
+    f.suggBody(l),
+    f.suggCta(l),
+    null,
+    l.trialSuggOverline('${ref.watch(triedFeaturesProvider).length}'),
+    KuberTone.primary,
+    l.trialSuggSeeAll,
+  );
+}
+
+_SgCopy _trialReminderCopy(BuildContext context, WidgetRef ref, SgCandidate c) {
+  final l = context.l10n;
+  final last = c.data['last'] == true;
+  final info = ref.watch(proTrialProvider);
+  final left = 10 - ref.watch(triedFeaturesProvider).length;
+  final end = info.endAt ?? info.now;
+  return _SgCopy(
+    Icons.hourglass_top_rounded,
+    last ? l.trialLastTitle : l.trialRem3Title,
+    last ? l.trialLastBody : l.trialRem3CardBody(trialDate(context, end), '$left'),
+    l.trialKeepPro,
+    null,
+    null,
+    KuberTone.warning,
+    l.trialSuggSeeAll,
+  );
+}
+
 /// Suggestion card (board HV2.3): icon tile, title, body, close (dismiss),
 /// Not now and the tonal main action. [success] cross-fades to the done line.
 class SuggestionCard extends ConsumerWidget {
@@ -177,6 +229,14 @@ class SuggestionCard extends ConsumerWidget {
         final pending = context.push('/more/sms-import');
         await notifier.afterMainAction(c);
         await pending;
+        return;
+      case SgType.proTrialSuggestion:
+        final f = ProTrialFeature.values.byName(d['feature'] as String);
+        await context.push(f.route);
+        await notifier.afterMainAction(c);
+        return;
+      case SgType.proTrialReminder:
+        await context.push('/pro');
         return;
       case SgType.quickAddIntro:
         final pending = context.push('/quick-add');
@@ -275,13 +335,66 @@ class SuggestionCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final copy = _copyFor(context, ref, candidate);
+    final trial = candidate.type == SgType.proTrialSuggestion ||
+        candidate.type == SgType.proTrialReminder;
+    return SuggestionCardView(
+      icon: copy.icon,
+      tone: copy.tone,
+      overline: copy.overline,
+      title: copy.title,
+      body: copy.body,
+      actionLabel: copy.action,
+      onAction: () => _main(context, ref),
+      secondaryLabel: copy.secondary ?? l.homeV2SgNotNow,
+      onSecondary: trial
+          ? () => showTrialChecklistSheet(context)
+          : () => ref.read(homeSuggestionProvider.notifier).notNow(candidate),
+      dismissLabel: candidate.type == SgType.whyKuber
+          ? l.homeV33TourCardHideA11y
+          : l.homeV2SgDismissA11y,
+      onDismiss: () => _dismiss(context, ref),
+      doneText: success ? copy.done : null,
+    );
+  }
+}
+
+/// The suggestion card's look, with no Home state: icon tile, optional
+/// overline, title, body, close, a text secondary action and the tonal main
+/// action. [doneText] cross-fades to the done line. Used by [SuggestionCard]
+/// and by the trial cards on History, Analytics and More.
+class SuggestionCardView extends StatelessWidget {
+  const SuggestionCardView({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.body,
+    required this.actionLabel,
+    required this.onAction,
+    required this.secondaryLabel,
+    required this.onSecondary,
+    required this.dismissLabel,
+    required this.onDismiss,
+    this.overline,
+    this.tone = KuberTone.secondary,
+    this.doneText,
+  });
+
+  final IconData icon;
+  final KuberTone tone;
+  final String? overline;
+  final String title, body, actionLabel, secondaryLabel, dismissLabel;
+  final String? doneText;
+  final VoidCallback onAction, onSecondary, onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
-    final copy = _copyFor(context, ref, candidate);
     return KuberCard(
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 150),
-        child: success && copy.done != null
+        child: doneText != null
             ? Row(
                 key: const ValueKey('done'),
                 children: [
@@ -289,7 +402,7 @@ class SuggestionCard extends ConsumerWidget {
                   const SizedBox(width: KuberSpace.md),
                   Expanded(
                     child: Text(
-                      copy.done!,
+                      doneText!,
                       style: tt.titleSmall!.copyWith(color: cs.onSurface),
                     ),
                   ),
@@ -302,21 +415,29 @@ class SuggestionCard extends ConsumerWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      KuberIconTile(icon: copy.icon),
+                      KuberIconTile(icon: icon, tone: tone),
                       const SizedBox(width: KuberSpace.md),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            if (overline != null)
+                              Text(
+                                overline!.toUpperCase(),
+                                style: tt.labelMedium!.copyWith(
+                                  letterSpacing: .8,
+                                  color: cs.primary,
+                                ),
+                              ),
                             Text(
-                              copy.title,
+                              title,
                               style: tt.titleMedium!.copyWith(
                                 color: cs.onSurface,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              copy.body,
+                              body,
                               style: tt.bodyMedium!.copyWith(
                                 color: cs.onSurfaceVariant,
                               ),
@@ -328,10 +449,8 @@ class SuggestionCard extends ConsumerWidget {
                         icon: Icons.close_rounded,
                         kind: AppIconButtonKind.plain,
                         size: 40,
-                        semanticLabel: candidate.type == SgType.whyKuber
-                            ? l.homeV33TourCardHideA11y
-                            : l.homeV2SgDismissA11y,
-                        onPressed: () => _dismiss(context, ref),
+                        semanticLabel: dismissLabel,
+                        onPressed: onDismiss,
                       ),
                     ],
                   ),
@@ -340,17 +459,15 @@ class SuggestionCard extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       TextButton(
-                        onPressed: () => ref
-                            .read(homeSuggestionProvider.notifier)
-                            .notNow(candidate),
-                        child: Text(l.homeV2SgNotNow),
+                        onPressed: onSecondary,
+                        child: Text(secondaryLabel),
                       ),
                       const SizedBox(width: KuberSpace.sm),
                       AppButton(
-                        label: copy.action,
+                        label: actionLabel,
                         type: AppButtonType.normal,
                         height: 40,
-                        onPressed: () => _main(context, ref),
+                        onPressed: onAction,
                       ),
                     ],
                   ),

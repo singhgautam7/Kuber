@@ -443,6 +443,10 @@ class AppTheme {
       ],
       textTheme: text,
       splashFactory: InkSparkle.splashFactory,
+      // Part G: every remaining InkWell / ListTile / menu item presses with the
+      // same layer as the History card (`kuberPressedLayer`, onSurface 10%).
+      splashColor: cs.onSurface.withValues(alpha: 0.1),
+      highlightColor: cs.onSurface.withValues(alpha: 0.1),
       scaffoldBackgroundColor: cs.surface,
       canvasColor: cs.surface,
       cardTheme: CardThemeData(

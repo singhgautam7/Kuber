@@ -7,6 +7,10 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.content.res.Resources
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -98,6 +102,62 @@ class MainActivity : FlutterFragmentActivity() {
         } catch (_: Throwable) {
             // Best effort: the splash just keeps following the phone.
         }
+    }
+
+    // Shake to add: the accelerometer is read only while the setting is on and
+    // the activity is resumed. The callback is math only.
+    private var shakeChannel: MethodChannel? = null
+    private var shakeEnabled = false
+    private var shakeListening = false
+    private var shakeFirstPeak = 0L
+    private var shakeLastFired = 0L
+    private val shakeListener = object : SensorEventListener {
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+        override fun onSensorChanged(e: SensorEvent) {
+            val g = Math.sqrt(
+                (e.values[0] * e.values[0] + e.values[1] * e.values[1] +
+                    e.values[2] * e.values[2]).toDouble()
+            ) / SensorManager.GRAVITY_EARTH
+            if (g < 2.7) return
+            val now = android.os.SystemClock.elapsedRealtime()
+            if (now - shakeLastFired < 1500) return
+            if (shakeFirstPeak == 0L || now - shakeFirstPeak > 500) {
+                shakeFirstPeak = now
+            } else if (now - shakeFirstPeak > 80) {
+                shakeFirstPeak = 0L
+                shakeLastFired = now
+                shakeChannel?.invokeMethod("shake", null)
+            }
+        }
+    }
+
+    private fun updateShakeListening() {
+        val sm = getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return
+        val want = shakeEnabled && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+        if (want == shakeListening) return
+        shakeListening = want
+        if (want) {
+            val acc = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+            if (acc == null) { shakeListening = false; return }
+            shakeFirstPeak = 0L
+            sm.registerListener(shakeListener, acc, SensorManager.SENSOR_DELAY_UI)
+        } else {
+            sm.unregisterListener(shakeListener)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateShakeListening()
+    }
+
+    override fun onPause() {
+        // Unregister before the state drops below RESUMED is not guaranteed
+        // here, so force it off directly.
+        (getSystemService(Context.SENSOR_SERVICE) as? SensorManager)
+            ?.unregisterListener(shakeListener)
+        shakeListening = false
+        super.onPause()
     }
 
     override fun onDestroy() {
@@ -238,6 +298,20 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                 }
                 else -> result.notImplemented()
+            }
+        }
+
+        // Shake to add transaction: Flutter switches it on/off, native reports.
+        shakeChannel = MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "com.grs.kuber/shake"
+        ).also { ch ->
+            ch.setMethodCallHandler { call, result ->
+                if (call.method == "setEnabled") {
+                    shakeEnabled = call.arguments as? Boolean ?: false
+                    updateShakeListening()
+                    result.success(null)
+                } else result.notImplemented()
             }
         }
 

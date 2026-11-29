@@ -2,8 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
-/// The four voice UI states from voice-states.md.
-enum VoiceState { idle, listening, processing, error }
+/// The voice UI states from voice-states.md, plus the two microphone
+/// permission screens (v71.E1): off (can ask again) and blocked (Android stopped
+/// asking, so only system settings can turn it on).
+enum VoiceState { idle, listening, processing, error, micOff, micBlocked }
 
 /// Microphone permission outcome, distinguishing "ask again" from "must open
 /// system settings" so the pill can route correctly.
@@ -42,6 +44,18 @@ class QuickAddVoiceController {
     }
     return MicPermission.denied;
   }
+
+  /// Shows the permission screen for a denied [perm] (no-op when granted).
+  void showPermission(MicPermission perm) {
+    if (perm == MicPermission.granted) return;
+    state.value = perm == MicPermission.permanentlyDenied
+        ? VoiceState.micBlocked
+        : VoiceState.micOff;
+  }
+
+  /// True when the speech engine could not start at all (no recognizer on the
+  /// phone), as opposed to hearing nothing.
+  bool get isUnavailable => errorMessage.value == 'unavailable';
 
   /// Starts a listening session. [onTranscript] fires with each partial/final
   /// result so the page can stream it into the shared text field (unified

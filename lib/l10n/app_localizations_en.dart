@@ -7984,10 +7984,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Black background in dark mode. Saves battery on OLED screens.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'Applies when your phone is in dark mode';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'Pure black. Off. Works in dark mode.';
 
@@ -11269,22 +11265,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String balCmpSpendMore(String amount) {
-    return 'Spending $amount more than last month';
+    return 'Spent $amount more than last month';
   }
 
   @override
   String balCmpSpendLess(String amount) {
-    return 'Spending $amount less than last month';
+    return 'Spent $amount less than last month';
   }
 
   @override
   String balCmpEarnMore(String amount) {
-    return 'Earnings $amount more than last month';
+    return 'Earned $amount more than last month';
   }
 
   @override
   String balCmpEarnLess(String amount) {
-    return 'Earnings $amount less than last month';
+    return 'Earned $amount less than last month';
   }
 
   @override
@@ -11745,12 +11741,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'See what\'s left';
-
-  @override
-  String get trialLastCta => 'What changes';
-
-  @override
   String get trialKeepPro => 'Keep Pro';
 
   @override
@@ -11882,4 +11872,1300 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get setKwFloatingHeader =>
       'floating header pill sticky top bar scroll hide app bar title bar';
+
+  @override
+  String get aboutChangelogTitle => 'Changelog';
+
+  @override
+  String get aboutChangelogSubtitle => 'What changed in each version';
+
+  @override
+  String get txnFallbackExpense => 'Expense';
+
+  @override
+  String get txnFallbackIncome => 'Income';
+
+  @override
+  String get addSetTitle => 'Configure add transaction';
+
+  @override
+  String get addSetRow => 'Add transaction';
+
+  @override
+  String get addSetRowSub => 'Autofill and quick amounts';
+
+  @override
+  String get addSetSecAutofill => 'Autofill';
+
+  @override
+  String get addSetAutofillRow => 'Autofill from a suggestion';
+
+  @override
+  String addSetFills(String value) {
+    return 'Fills $value';
+  }
+
+  @override
+  String get addSetOff => 'Off: only the name is filled';
+
+  @override
+  String get addSetAutofillHint =>
+      'When you pick a past transaction while typing a name.';
+
+  @override
+  String get addSetSheetSub =>
+      'What Kuber copies when you pick a past transaction';
+
+  @override
+  String get addSetExampleLabel => 'Example: you type \"Gro\" and pick';
+
+  @override
+  String get addSetExampleName => 'Weekly groceries';
+
+  @override
+  String addSetExampleSub(String amount) {
+    return '$amount · Groceries · Cash · 2 tags · a note';
+  }
+
+  @override
+  String get addSetFAmount => 'Amount';
+
+  @override
+  String get addSetFCategory => 'Category';
+
+  @override
+  String get addSetFAccount => 'Account';
+
+  @override
+  String get addSetFNote => 'Note';
+
+  @override
+  String get addSetFTags => 'Tags';
+
+  @override
+  String get addSetVCategory => 'Groceries';
+
+  @override
+  String get addSetVAccount => 'Cash';
+
+  @override
+  String get addSetVNote => '\"BigBasket, weekly order\"';
+
+  @override
+  String get addSetVTags => '#home, #monthly';
+
+  @override
+  String get addSetLeftEmpty => 'Left empty';
+
+  @override
+  String get addSetNever =>
+      'Kuber never replaces something you already typed: the amount and note fill only when empty, tags are added to yours.';
+
+  @override
+  String get addSetDone => 'Done';
+
+  @override
+  String get addSetSecQuick => 'Quick amounts';
+
+  @override
+  String get addSetShowQuick => 'Show quick amounts';
+
+  @override
+  String get addSetShowQuickSub =>
+      'Chips under the amount that add or take away';
+
+  @override
+  String get addSetAmounts => 'Amounts';
+
+  @override
+  String get addSetTapChange => 'Tap to change';
+
+  @override
+  String get addSetReset => 'Reset to defaults';
+
+  @override
+  String get addSetQaSub => '+ adds to the amount, − takes away';
+
+  @override
+  String addSetChip(String n) {
+    return 'Chip $n';
+  }
+
+  @override
+  String get addSetQaNote =>
+      'Whole rupees, more than 0, each chip different. They show in this order.';
+
+  @override
+  String get addSetErrEmpty => 'Enter an amount';
+
+  @override
+  String addSetErrZero(String zero) {
+    return 'Must be more than $zero';
+  }
+
+  @override
+  String addSetErrDup(String n) {
+    return 'Already used by chip $n';
+  }
+
+  @override
+  String get addSetSave => 'Save';
+
+  @override
+  String get addSetSaved => 'Quick amounts saved';
+
+  @override
+  String get addSetKw =>
+      'add transaction autofill suggestion fill quick amounts chips plus minus name form defaults configure';
+
+  @override
+  String get addFormNameOptional => 'Name (optional)';
+
+  @override
+  String get addFormConfigure => 'Configure add transaction';
+
+  @override
+  String addFormSetBy(String source) {
+    return 'Set by $source';
+  }
+
+  @override
+  String get addFormYouCanChange => 'You can change';
+
+  @override
+  String linkedPartOf(String name) {
+    return 'Part of $name';
+  }
+
+  @override
+  String get linkedPartOfLedger => 'Part of a ledger entry';
+
+  @override
+  String linkedShowIn(String name) {
+    return 'Show in $name';
+  }
+
+  @override
+  String get linkedShowLedger => 'Show ledger entry';
+
+  @override
+  String linkedUpdatedFrom(String source) {
+    return 'Updated from $source';
+  }
+
+  @override
+  String linkedSetBy(String source) {
+    return 'Set by $source';
+  }
+
+  @override
+  String get linkedYouCanChange => 'You can change';
+
+  @override
+  String get linkedTheLedger => 'the ledger';
+
+  @override
+  String linkedWhyChangeTitle(String source) {
+    return 'Change this in $source';
+  }
+
+  @override
+  String linkedWhyDeleteTitle(String source) {
+    return 'Delete this in $source';
+  }
+
+  @override
+  String linkedWhyLoan(String name) {
+    return 'This payment belongs to $name. Change it there so the loan stays correct.';
+  }
+
+  @override
+  String linkedWhyLoanDelete(String name) {
+    return 'This payment belongs to $name. Delete or change it there so the loan stays correct.';
+  }
+
+  @override
+  String linkedWhyLent(String name) {
+    return 'This money lent belongs to the ledger entry with $name. Change it there so what $name owes stays correct.';
+  }
+
+  @override
+  String linkedWhyLentDelete(String name) {
+    return 'This money lent belongs to the ledger entry with $name. Delete or change it there so what $name owes stays correct.';
+  }
+
+  @override
+  String linkedWhyBorrowed(String name) {
+    return 'This money borrowed belongs to the ledger entry with $name. Change it there so what you owe stays correct.';
+  }
+
+  @override
+  String linkedWhyBorrowedDelete(String name) {
+    return 'This money borrowed belongs to the ledger entry with $name. Delete or change it there so what you owe stays correct.';
+  }
+
+  @override
+  String linkedWhyInvestment(String name) {
+    return 'This contribution belongs to $name. Change it there so the investment stays correct.';
+  }
+
+  @override
+  String linkedWhyInvestmentDelete(String name) {
+    return 'This contribution belongs to $name. Delete or change it there so the investment stays correct.';
+  }
+
+  @override
+  String linkedFieldLine(String field) {
+    return 'You tried to change: $field. Note, tags and attachments can be changed here.';
+  }
+
+  @override
+  String linkedRemovedLoan(String name) {
+    return 'This payment was removed from $name';
+  }
+
+  @override
+  String get linkedRemovedLedger => 'This entry was removed from the ledger';
+
+  @override
+  String linkedRemovedInvestment(String name) {
+    return 'This contribution was removed from $name';
+  }
+
+  @override
+  String linkedSwipe(String source) {
+    return 'Linked to $source. Change it there.';
+  }
+
+  @override
+  String get linkedShowAction => 'Show';
+
+  @override
+  String linkedBulkSkipped(String m) {
+    return '$m linked transactions are skipped. Change those from their loan or ledger entry.';
+  }
+
+  @override
+  String linkedBulkDone(String n, String m) {
+    return '$n deleted. $m linked transactions skipped.';
+  }
+
+  @override
+  String linkedDeleteN(String n) {
+    return 'Delete $n';
+  }
+
+  @override
+  String get linkedNothingTitle => 'Nothing to delete';
+
+  @override
+  String linkedNothingBody(String m) {
+    return 'All $m selected transactions belong to a loan or the ledger. Change them there.';
+  }
+
+  @override
+  String get linkedWasLoan => 'Was part of a deleted loan';
+
+  @override
+  String get linkedWasInvestment => 'Was part of a deleted investment';
+
+  @override
+  String get linkedWasLedger => 'Was part of a deleted ledger entry';
+
+  @override
+  String get linkedLocked => 'Locked';
+
+  @override
+  String get linkedRowLabel => 'Linked';
+
+  @override
+  String get wdgAdd => 'Add';
+
+  @override
+  String get wdgViewAll => 'View all';
+
+  @override
+  String get wdgTryAgain => 'Try again';
+
+  @override
+  String get wdgCantLoadLong => 'Can\'t load right now';
+
+  @override
+  String get wdgCantLoad => 'Can\'t load';
+
+  @override
+  String get wdgIncome => 'Income';
+
+  @override
+  String get wdgExpense => 'Expense';
+
+  @override
+  String get wdgToday => 'Today';
+
+  @override
+  String get wdgYesterday => 'Yesterday';
+
+  @override
+  String wdgNetTitle(String month) {
+    return '$month net';
+  }
+
+  @override
+  String get wdgNetWeek => 'This week';
+
+  @override
+  String get wdgNetEmpty => 'No transactions this month yet';
+
+  @override
+  String get wdgAcctTitle => 'Account balance';
+
+  @override
+  String get wdgAcctRemoved => 'This account was removed';
+
+  @override
+  String get wdgPickOne => 'Pick one';
+
+  @override
+  String get wdgCreditCard => 'Credit card';
+
+  @override
+  String wdgOwedLimit(String amount) {
+    return 'Owed · limit $amount';
+  }
+
+  @override
+  String wdgSmsToReview(String n) {
+    return '$n to review';
+  }
+
+  @override
+  String get wdgSmsBank => 'Bank SMS';
+
+  @override
+  String get wdgSmsCaughtUp => 'All caught up';
+
+  @override
+  String get wdgSmsNone => 'No new bank SMS';
+
+  @override
+  String get wdgEventsTitle => 'Next 30 days';
+
+  @override
+  String get wdgEventsShort => 'Due';
+
+  @override
+  String wdgMore(String n) {
+    return '+$n more';
+  }
+
+  @override
+  String get wdgEventsEmpty => 'Nothing due in the next 30 days';
+
+  @override
+  String get wdgAddReminder => 'Add reminder';
+
+  @override
+  String get wdgRecentTitle => 'Recent';
+
+  @override
+  String get wdgRecentEmpty => 'Your transactions will show here';
+
+  @override
+  String get wdgAddTxn => 'Add transaction';
+
+  @override
+  String get wdgTrendTitle => 'Spending trend';
+
+  @override
+  String get wdgTrendShort => 'Spending';
+
+  @override
+  String get wdgLast7 => 'last 7 days';
+
+  @override
+  String get wdgLast4w => 'last 4 weeks';
+
+  @override
+  String get wdgLast6m => 'last 6 months';
+
+  @override
+  String get wdgTrendEmpty => 'Add a few transactions to see a trend';
+
+  @override
+  String wdgDonutTitle(String month) {
+    return '$month by category';
+  }
+
+  @override
+  String get wdgDonutEmpty => 'No spending this month yet';
+
+  @override
+  String get wdgOther => 'Other';
+
+  @override
+  String wdgBudgetTitle(String month) {
+    return 'Budgets · $month';
+  }
+
+  @override
+  String get wdgBudgetEmpty => 'Set a budget to track it here';
+
+  @override
+  String get wdgAddBudget => 'Add budget';
+
+  @override
+  String get wdgNotesTitle => 'Notes';
+
+  @override
+  String get wdgAddNote => 'Add note';
+
+  @override
+  String get wdgViewAllNotes => 'View all notes';
+
+  @override
+  String get wdgNotesEmpty =>
+      'Jot down a list or a split. Kuber can turn lines into transactions.';
+
+  @override
+  String get wdgUntitled => 'Untitled note';
+
+  @override
+  String get wdgQaAdd => 'Add';
+
+  @override
+  String get wdgQaVoice => 'Voice';
+
+  @override
+  String get wdgQaRecurring => 'Recurring';
+
+  @override
+  String get wdgQaLoan => 'Loan';
+
+  @override
+  String get wdgQaInvest => 'Invest';
+
+  @override
+  String get wdgQaLend => 'Lend';
+
+  @override
+  String get wdgQaAsk => 'Ask';
+
+  @override
+  String get wdgQaCalc => 'Calc';
+
+  @override
+  String get wdgQaNotes => 'Notes';
+
+  @override
+  String get wdgQaSms => 'SMS';
+
+  @override
+  String get wdgSetAdd => 'Add widget';
+
+  @override
+  String get wdgSetSave => 'Save';
+
+  @override
+  String get wdgSetColours => 'Colours';
+
+  @override
+  String get wdgModeApp => 'App accent';
+
+  @override
+  String get wdgModeWall => 'Wallpaper colours';
+
+  @override
+  String get wdgModeLight => 'Light';
+
+  @override
+  String get wdgModeDark => 'Dark';
+
+  @override
+  String get wdgSetBackground => 'Background';
+
+  @override
+  String get wdgSetHide => 'Hide amounts';
+
+  @override
+  String wdgSetHideSub(String mask) {
+    return 'Shows $mask instead';
+  }
+
+  @override
+  String get wdgSetPeriod => 'Period';
+
+  @override
+  String get wdgPeriodMonth => 'This month';
+
+  @override
+  String get wdgPeriodWeek => 'This week';
+
+  @override
+  String get wdgSetAccount => 'Account';
+
+  @override
+  String get wdgSetNoAccounts => 'No accounts yet';
+
+  @override
+  String get wdgSetButtons => 'Buttons';
+
+  @override
+  String wdgSetButtonsCount(String n) {
+    return '$n of 8';
+  }
+
+  @override
+  String get wdgSetStartOn => 'Start on';
+
+  @override
+  String get wdgSetButtonsHint =>
+      'The 4×1 size shows the first four; larger sizes show up to eight.';
+
+  @override
+  String get wdgBtnAdd => 'Add transaction';
+
+  @override
+  String get wdgBtnVoice => 'Voice add';
+
+  @override
+  String get wdgBtnRecurring => 'Add recurring';
+
+  @override
+  String get wdgBtnLoan => 'Add loan';
+
+  @override
+  String get wdgBtnInvest => 'Add investment';
+
+  @override
+  String get wdgBtnLend => 'Lend / borrow';
+
+  @override
+  String get wdgBtnAsk => 'Ask Kuber';
+
+  @override
+  String get wdgBtnCalc => 'Calculators';
+
+  @override
+  String get wdgBtnNotes => 'Notes';
+
+  @override
+  String get wdgBtnSms => 'SMS import';
+
+  @override
+  String get wdgNameNet => 'Monthly net';
+
+  @override
+  String get wdgNameAccount => 'Account balance';
+
+  @override
+  String get wdgNameSms => 'SMS import badge';
+
+  @override
+  String get wdgNameEvents => 'Upcoming events';
+
+  @override
+  String get wdgNameRecent => 'Recent transactions';
+
+  @override
+  String get wdgNameQuick => 'Quick actions';
+
+  @override
+  String get wdgNameTrends => 'Trends';
+
+  @override
+  String get wdgNameDonut => 'Category donut';
+
+  @override
+  String get wdgNameBudget => 'Budget status';
+
+  @override
+  String get wdgNameNotes => 'Notes';
+
+  @override
+  String get csvImpCardTitle => 'Moving from another app?';
+
+  @override
+  String get csvImpCardDesc =>
+      'Now with account_type, so card and wallet accounts come in right';
+
+  @override
+  String get csvImpSeeColumns => 'See the columns';
+
+  @override
+  String get csvImpColsTitle => 'Template columns';
+
+  @override
+  String get csvImpRequired => 'Required';
+
+  @override
+  String get csvImpOptional => 'Optional';
+
+  @override
+  String get csvImpOptionalNew => 'Optional · new';
+
+  @override
+  String get csvImpTransfersTag => 'Transfers';
+
+  @override
+  String get csvImpColsNote =>
+      'account_type sets the type of a new account. Leave it empty and Kuber guesses from the name (for example \"Card\" means credit card); guesses are marked in the preview.';
+
+  @override
+  String get csvImpExDate => '2026-11-28 or 28/11/2026';
+
+  @override
+  String get csvImpExType => 'expense, income or transfer';
+
+  @override
+  String get csvImpExTags => 'Tags split by |';
+
+  @override
+  String get csvImpExIds => 'Used by Kuber exports';
+
+  @override
+  String get csvImpPageTitle => 'Import from CSV';
+
+  @override
+  String get csvImpPreviewTitle => 'Import preview';
+
+  @override
+  String csvImpNothingSaved(String size) {
+    return '$size · nothing saved yet';
+  }
+
+  @override
+  String get csvImpGuessOne =>
+      '1 account type was guessed from the name. Check it before you import.';
+
+  @override
+  String csvImpGuessMany(String n) {
+    return '$n account types were guessed from the name. Check them before you import.';
+  }
+
+  @override
+  String get csvImpSummary => 'Summary';
+
+  @override
+  String get csvImpRowsFound => 'Rows found';
+
+  @override
+  String get csvImpDateRange => 'Date range';
+
+  @override
+  String csvImpNExpenses(String n) {
+    return '$n expenses';
+  }
+
+  @override
+  String csvImpNIncome(String n) {
+    return '$n income';
+  }
+
+  @override
+  String csvImpNTransfers(String n) {
+    return '$n transfers';
+  }
+
+  @override
+  String get csvImpDuplicates => 'Possible duplicates';
+
+  @override
+  String get csvImpCategories => 'Categories';
+
+  @override
+  String get csvImpTags => 'Tags';
+
+  @override
+  String csvImpNExisting(String n) {
+    return '$n existing';
+  }
+
+  @override
+  String csvImpNNew(String n) {
+    return '$n new';
+  }
+
+  @override
+  String get csvImpNone => 'none';
+
+  @override
+  String get csvImpSkipDup => 'Skip possible duplicates';
+
+  @override
+  String get csvImpSkipDupSub => 'Same date, amount and account as a saved one';
+
+  @override
+  String csvImpAccountsHeader(String n) {
+    return 'Accounts in the file · $n';
+  }
+
+  @override
+  String get csvImpAccountsHint =>
+      'Tap one to change its type or use an account you already have.';
+
+  @override
+  String get csvImpNewAccount => 'New account';
+
+  @override
+  String csvImpMatches(String account) {
+    return 'Matches $account';
+  }
+
+  @override
+  String csvImpAccountSub(String rows, String state, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rows rows · $state',
+      one: '1 row · $state',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpGuessedPill => 'Guessed, check it';
+
+  @override
+  String get csvImpExistingPill => 'Existing';
+
+  @override
+  String csvImpNewCategories(String n) {
+    return 'New categories · $n';
+  }
+
+  @override
+  String csvImpImportN(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $n rows',
+      one: 'Import 1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpFromFile => 'From the file';
+
+  @override
+  String get csvImpType => 'Type';
+
+  @override
+  String get csvImpAddAs => 'Add as';
+
+  @override
+  String get csvImpANew => 'A new account';
+
+  @override
+  String csvImpKuberCreates(String name) {
+    return 'Kuber creates \"$name\"';
+  }
+
+  @override
+  String get csvImpAnExisting => 'An account I already have';
+
+  @override
+  String get csvImpPickBelow => 'Pick one below';
+
+  @override
+  String get csvImpRowsGoBelow => 'Rows go into the account below';
+
+  @override
+  String get csvImpYourAccounts => 'Your accounts';
+
+  @override
+  String csvImpGuessNote(String word) {
+    return 'Guessed from \"$word\" in the name. The file has no account_type column.';
+  }
+
+  @override
+  String csvImpGuessNoteBad(String word) {
+    return 'Guessed from \"$word\" in the name. The account_type value was not recognised.';
+  }
+
+  @override
+  String get csvImpGuessNoteBank =>
+      'Nothing in the name says more, so Kuber guessed a bank account.';
+
+  @override
+  String csvImpNRows(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows',
+      one: '1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpImporting => 'Importing';
+
+  @override
+  String csvImpNOfTotal(String n, String total) {
+    return '$n of $total';
+  }
+
+  @override
+  String csvImpSecondsLeft(String s) {
+    return 'About $s seconds left';
+  }
+
+  @override
+  String get csvImpFewSeconds => 'A few seconds left';
+
+  @override
+  String get csvImpImported => 'Imported';
+
+  @override
+  String get csvImpSkippedDup => 'Skipped as duplicates';
+
+  @override
+  String get csvImpFailed => 'Failed';
+
+  @override
+  String get csvImpFailedSoFar => 'Failed so far';
+
+  @override
+  String get csvImpKeepOpen =>
+      'Keep Kuber open until this finishes. If you leave, the import pauses and continues when you come back.';
+
+  @override
+  String get csvImpStop => 'Stop import';
+
+  @override
+  String get csvImpStopTitle => 'Stop the import?';
+
+  @override
+  String csvImpStopBody(String n, String m, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$n rows are already imported and stay. The other $m are not imported.',
+      one:
+          '1 row is already imported and stays. The other $m are not imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpStopBodyAtomic =>
+      'Stopping cancels the whole import. Nothing is erased and nothing is imported.';
+
+  @override
+  String get csvImpKeepGoing => 'Keep going';
+
+  @override
+  String get csvImpStopBtn => 'Stop';
+
+  @override
+  String get csvImpResultTitle => 'Import result';
+
+  @override
+  String get csvImpFinished => 'Import finished';
+
+  @override
+  String get csvImpAllImported => 'Every row was imported.';
+
+  @override
+  String csvImpSomeFailed(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$n rows could not be imported. Download them, fix them and import only those.',
+      one:
+          '1 row could not be imported. Download it, fix it and import only that row.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpOneFailed =>
+      '1 row could not be imported. Download it, fix it and import only that one.';
+
+  @override
+  String get csvImpNothingImported => 'Nothing was imported';
+
+  @override
+  String get csvImpAllFailedBody =>
+      'Every row had a problem. Fix them in the file and try again.';
+
+  @override
+  String get csvImpStopped => 'Import stopped';
+
+  @override
+  String csvImpStoppedBody(String n, String m, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows were imported before you stopped. $m were not imported.',
+      one: '1 row was imported before you stopped. $m were not imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpWhyFailed => 'Why rows failed';
+
+  @override
+  String csvImpGDate(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: date not recognised',
+      one: '1 row: date not recognised',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGAmount(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: amount missing or not a number',
+      one: '1 row: amount missing or not a number',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGType(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: type is not expense, income or transfer',
+      one: '1 row: type is not expense, income or transfer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGTransfer(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: transfer is missing an account',
+      one: '1 row: transfer is missing an account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGAccountType(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: account type not recognised',
+      one: '1 row: account type not recognised',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGLayout(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: file uses a different column layout',
+      one: '1 row: file uses a different column layout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpHDate => 'Use a date like 2026-11-28 or 28/11/2026';
+
+  @override
+  String get csvImpHAmount => 'Use digits only, like 1240.50';
+
+  @override
+  String get csvImpHType => 'Use one of: expense, income, transfer';
+
+  @override
+  String get csvImpHTransfer => 'Fill in from_account and to_account';
+
+  @override
+  String get csvImpHAccountType =>
+      'Use bank, cash, wallet, credit_card or overdraft';
+
+  @override
+  String csvImpHLayout(String cols) {
+    return 'Columns found: $cols';
+  }
+
+  @override
+  String get csvImpDownloadFailed => 'Download failed rows';
+
+  @override
+  String get csvImpDownloadFailedSub =>
+      'Saves a CSV with the original columns and a failure_reason column. Fix them and import that file; only those rows come in.';
+
+  @override
+  String get csvImpSaved => 'Saved kuber_failed_rows.csv';
+
+  @override
+  String get csvImpGoHistory => 'Go to History';
+
+  @override
+  String get csvImpChooseAnother => 'Choose another file';
+
+  @override
+  String get csvImpFailedOverline => 'Failed';
+
+  @override
+  String get csvImpGuessedOverline => 'Imported, type guessed';
+
+  @override
+  String csvImpRowN(String n) {
+    return 'Row $n';
+  }
+
+  @override
+  String csvImpAndMore(String n) {
+    return 'and $n more';
+  }
+
+  @override
+  String get csvImpNotCsv => 'This is not a CSV file';
+
+  @override
+  String csvImpNotCsvBody(String file) {
+    return '\"$file\" is not a CSV file. Export your data as CSV (comma separated) and pick that file.';
+  }
+
+  @override
+  String get csvImpEmptyTitle => 'This file has no rows';
+
+  @override
+  String csvImpEmptyBody(String file) {
+    return '\"$file\" has the column names but no transactions under them.';
+  }
+
+  @override
+  String get csvImpMissingTitle => 'A required column is missing';
+
+  @override
+  String csvImpMissingBody(String file, String column) {
+    return '\"$file\" has no $column column. Kuber needs date, amount and type; the rest are optional.';
+  }
+
+  @override
+  String get csvImpFound => 'Found';
+
+  @override
+  String get csvImpMissing => 'Missing';
+
+  @override
+  String get scVoiceAddTitle => 'Voice add';
+
+  @override
+  String get scVoiceAddSub => 'Say it, Kuber fills in the rest';
+
+  @override
+  String get scNew => 'New';
+
+  @override
+  String get scAlwaysHere => 'Always here';
+
+  @override
+  String get scAlwaysHereSub => 'Always here, can\'t be removed';
+
+  @override
+  String scYourActions(String n) {
+    return 'Your actions · $n of 8';
+  }
+
+  @override
+  String get scAddMenuHint =>
+      'Long press + to open this menu. Drag to reorder.';
+
+  @override
+  String csvImpRange(String from, String to) {
+    return '$from to $to';
+  }
+
+  @override
+  String get wdgNameAsk => 'Ask Kuber bar';
+
+  @override
+  String get wdgNameVoice => 'Voice add';
+
+  @override
+  String get wdgNameQadd => 'Quick add';
+
+  @override
+  String get wdgNameToday => 'Today\'s spending';
+
+  @override
+  String get wdgNameLedger => 'Lent and borrowed';
+
+  @override
+  String get wdgNameCal => 'Spending calendar';
+
+  @override
+  String get wdgAskHint => 'Ask Kuber about your money';
+
+  @override
+  String get wdgTodayTitle => 'Spent today';
+
+  @override
+  String get wdgTodayNothing => 'Nothing yet today';
+
+  @override
+  String wdgTodayWeek(String amount) {
+    return 'Week $amount';
+  }
+
+  @override
+  String wdgTodayLeft(String amount) {
+    return '$amount left this week';
+  }
+
+  @override
+  String get wdgLedgerGet => 'You get back';
+
+  @override
+  String get wdgLedgerOwe => 'You owe';
+
+  @override
+  String wdgLedgerNext(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String get wdgLedgerEmpty => 'Track money you lend or borrow';
+
+  @override
+  String get wdgCalLess => 'Less';
+
+  @override
+  String get wdgCalMore => 'More';
+
+  @override
+  String get wdgCalEmpty => 'Days fill in as you spend';
+
+  @override
+  String get wdgDescAsk =>
+      'Looks like a search bar; opens Ask Kuber with the keyboard up';
+
+  @override
+  String get wdgDescVoice => 'Starts voice add straight away';
+
+  @override
+  String get wdgDescQadd => 'Opens Add transaction';
+
+  @override
+  String get wdgDescToday => 'Spent today and this week, plus budget left';
+
+  @override
+  String get wdgDescLedger =>
+      'What you get back, what you owe, and the next due';
+
+  @override
+  String get wdgDescCal => 'This month as a grid of days, coloured by spending';
+
+  @override
+  String get wdgGalTitle => 'Home screen widgets';
+
+  @override
+  String wdgGalSub(String n) {
+    return '$n widgets, all free. Long press a widget on your home screen to resize it or change its settings.';
+  }
+
+  @override
+  String get wdgGalAll => 'All';
+
+  @override
+  String get wdgGalGlance => 'At a glance';
+
+  @override
+  String get wdgGalLists => 'Lists';
+
+  @override
+  String get wdgGalCharts => 'Charts';
+
+  @override
+  String get wdgGalShortcuts => 'Shortcuts';
+
+  @override
+  String get wdgGalNew => 'New';
+
+  @override
+  String get wdgGalSizes => 'Sizes';
+
+  @override
+  String get wdgGalAddHome => 'Add to home screen';
+
+  @override
+  String get wdgGalNote =>
+      'Settings on placement: colours, background and hide amounts.';
+
+  @override
+  String get wdgGalFallbackTitle => 'Add from your home screen';
+
+  @override
+  String get wdgGalFallbackBody =>
+      'Your launcher doesn\'t support adding widgets directly. Long press an empty spot on your home screen, tap Widgets, and find Kuber in the list.';
+
+  @override
+  String get wdgDescNet => 'This month\'s net, income and expense';
+
+  @override
+  String get wdgDescAccount => 'One account\'s balance';
+
+  @override
+  String get wdgDescSms => 'Bank messages waiting to review';
+
+  @override
+  String get wdgDescEvents =>
+      'EMIs, SIPs, reminders and more in the next 30 days';
+
+  @override
+  String get wdgDescRecent => 'Your latest transactions';
+
+  @override
+  String get wdgDescQuick => 'Up to 8 buttons you pick';
+
+  @override
+  String get wdgDescTrends => 'Spending trend with 7D, 4W and 6M';
+
+  @override
+  String get wdgDescDonut => 'This month\'s spending by category';
+
+  @override
+  String get wdgDescBudget => 'Top budgets and how close they are to the limit';
+
+  @override
+  String get wdgDescNotes => 'Recent notes with Add note';
+
+  @override
+  String get proCardExplore => 'Explore Pro features';
+
+  @override
+  String get shakeTitle => 'Shake to add';
+
+  @override
+  String get shakeSub => 'Shake your phone to add a transaction';
+
+  @override
+  String get shakeKw => 'shake add transaction motion sensor gesture';
+
+  @override
+  String get shakePermTitle => 'Motion sensor';
+
+  @override
+  String get shakePermDesc =>
+      'No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.';
+
+  @override
+  String get shakeOn => 'ON';
+
+  @override
+  String get shakeOff => 'OFF';
+
+  @override
+  String get addSetFieldsLabel => 'Fields Kuber fills in';
 }

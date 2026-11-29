@@ -4,6 +4,8 @@ import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/kuber_progress.dart';
 import '../../../shared/widgets/kuber_list.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 import '../../../shared/widgets/app_icon_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -841,11 +843,9 @@ class _CategoryListItem extends ConsumerWidget {
     );
     final budget = budgetAsync.valueOrNull;
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(KuberShape.full),
+    return Pressable(
+      kind: PressKind.card,
       child: Container(
-        padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: cs.surfaceContainer,
           borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
@@ -854,7 +854,13 @@ class _CategoryListItem extends ConsumerWidget {
             width: 1,
           ),
         ),
-        child: Column(
+        child: KuberInkWell(
+          material: true,
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
           children: [
             // Top Row
             Row(
@@ -912,6 +918,8 @@ class _CategoryListItem extends ConsumerWidget {
             else
               _buildBudgetProgress(context, ref, budget, stats),
           ],
+            ),
+          ),
         ),
       ),
     );
@@ -1095,18 +1103,20 @@ class _BudgetStatusSection extends ConsumerWidget {
         budgetAsync.when(
           data: (budget) {
             if (budget == null || !budget.isActive) {
-              return InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                  context.push('/budgets/add', extra: category);
-                },
-                borderRadius: KuberShape.cardR,
-                child: Container(
+              return Container(
+                decoration: BoxDecoration(
+                  color: cs.secondaryContainer,
+                  borderRadius: KuberShape.cardR,
+                ),
+                child: KuberInkWell(
+                  material: true,
+                  onTap: () {
+                    Navigator.pop(context);
+                    context.push('/budgets/add', extra: category);
+                  },
+                  borderRadius: KuberShape.cardR,
+                  child: Padding(
                   padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: cs.secondaryContainer,
-                    borderRadius: KuberShape.cardR,
-                  ),
                   child: Row(
                     children: [
                       Icon(
@@ -1125,13 +1135,14 @@ class _BudgetStatusSection extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  ),
                 ),
               );
             }
 
             final progressAsync = ref.watch(budgetProgressProvider(budget));
             return progressAsync.when(
-              data: (p) => InkWell(
+              data: (p) => KuberInkWell(
                 onTap: () {
                   Navigator.pop(context);
                   showModalBottomSheet(

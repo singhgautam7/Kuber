@@ -10,7 +10,6 @@ import '../paywall/billing_ui_state.dart';
 import '../paywall/pro_state.dart';
 import '../trial/trial_reconcile.dart';
 import '../trial/trial_state.dart';
-import '../trial/widgets/trial_checklist_sheet.dart';
 
 /// Replaces the "Ask Kuber" pill in [HomeHeader] (Home tab only — every other
 /// screen keeps `KuberAppBar` unchanged). Ask Kuber gets its own dedicated
@@ -85,8 +84,9 @@ class PremiumHomeButton extends ConsumerWidget {
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () =>
-              inTrial ? showTrialChecklistSheet(context) : context.push('/pro'),
+          // Always the Pro page, trial or not (the checklist sheet opens from
+          // "Explore Pro features" there). Guarded by premium_home_button_test.
+          onTap: () => context.push('/pro'),
           child: Container(
             height: 32,
             padding: const EdgeInsets.only(left: 8, right: 12),

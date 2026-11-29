@@ -177,16 +177,18 @@ void main() {
 
   testWidgets('loan EMI', (t) async {
     await _open(t, loan());
+    // v7.1.0: the banner replaces the v7.0.0-b link for loans.
     expect(find.text('Auto-recorded from loans'), findsOneWidget);
-    expectButtonBelowTable(t, 'From Home loan');
-    expect(find.text('From Home loan'), findsOneWidget);
+    expect(find.byType(SourceLinkButton), findsNothing);
+    expect(find.text('Show in Home loan'), findsOneWidget);
   });
 
   testWidgets('investment', (t) async {
     await _open(t, inv());
     expect(find.text('Auto-recorded from investments'), findsOneWidget);
     expect(find.text('SIP installment'), findsNothing);
-    expectButtonBelowTable(t, 'From Index fund SIP');
+    expect(find.byType(SourceLinkButton), findsNothing);
+    expect(find.text('Show in Index fund SIP'), findsOneWidget);
   });
 
   testWidgets('recurring', (t) async {
@@ -196,9 +198,9 @@ void main() {
   });
 
   for (final (name, txn, text) in <(String, Transaction Function(), String)>[
-    ('loan', () => loan('gone'), 'Auto-recorded from a deleted loan'),
+    ('loan', () => loan('gone'), 'Was part of a deleted loan'),
     ('investment', () => inv()..sourceId = 'gone'..linkedRuleId = 'gone',
-        'Auto-recorded from a deleted investment'),
+        'Was part of a deleted investment'),
     ('recurring', () => rec('99'), 'Auto-recorded from a deleted recurring payment'),
   ]) {
     testWidgets('deleted $name source', (t) async {
@@ -224,7 +226,7 @@ void main() {
   testWidgets('largest font, long name: no overflow, two lines max', (t) async {
     await _open(t, loan('L2'), scale: 2.0);
     expect(t.takeException(), isNull);
-    final btn = find.byType(SourceLinkButton);
+    final btn = find.textContaining('Show in');
     expect(btn, findsOneWidget);
     expect(t.getSize(btn).height, lessThan(160));
     await expectLater(find.byType(MaterialApp),

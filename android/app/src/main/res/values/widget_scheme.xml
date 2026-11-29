@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- v7.1.0 widget colour modes. Fixed Light (wl_) and Dark (wd_) schemes do
+         not follow the system night mode; App accent resolves the family
+         resources in colors.xml; Wallpaper colours (wdyn_) map the system
+         palette on Android 12+ (values-v31 / values-night-v31) and fall back to
+         the light scheme below that (the option is hidden there). -->
+    <color name="wl_surface">#FAFAFA</color>
+    <color name="wl_container">#F0F0F3</color>
+    <color name="wl_on_surface">#1B1B1F</color>
+    <color name="wl_on_variant">#5B5E66</color>
+    <color name="wl_primary">#2F6FEB</color>
+    <color name="wl_on_primary">#FFFFFF</color>
+    <color name="wl_primary_container">#D8E3FF</color>
+    <color name="wl_on_primary_container">#001B3F</color>
+    <color name="wl_secondary_container">#E1E2EC</color>
+    <color name="wl_on_secondary_container">#191C22</color>
+    <color name="wl_outline_variant">#C4C6D0</color>
+    <color name="wl_income">#16A34A</color>
+    <color name="wl_expense">#DC2626</color>
+    <color name="wl_warning">#D97706</color>
+
+    <color name="wd_surface">#09090B</color>
+    <color name="wd_container">#1C1C20</color>
+    <color name="wd_on_surface">#E6E6EA</color>
+    <color name="wd_on_variant">#A8A9B0</color>
+    <color name="wd_primary">#8AB4FF</color>
+    <color name="wd_on_primary">#002F65</color>
+    <color name="wd_primary_container">#0F3D87</color>
+    <color name="wd_on_primary_container">#D8E3FF</color>
+    <color name="wd_secondary_container">#2E3038</color>
+    <color name="wd_on_secondary_container">#E1E2EC</color>
+    <color name="wd_outline_variant">#44474F</color>
+    <color name="wd_income">#22C55E</color>
+    <color name="wd_expense">#EF4444</color>
+    <color name="wd_warning">#F59E0B</color>
+
+    <color name="wdyn_surface">@color/wl_surface</color>
+    <color name="wdyn_container">@color/wl_container</color>
+    <color name="wdyn_on_surface">@color/wl_on_surface</color>
+    <color name="wdyn_on_variant">@color/wl_on_variant</color>
+    <color name="wdyn_primary">@color/wl_primary</color>
+    <color name="wdyn_on_primary">@color/wl_on_primary</color>
+    <color name="wdyn_primary_container">@color/wl_primary_container</color>
+    <color name="wdyn_on_primary_container">@color/wl_on_primary_container</color>
+    <color name="wdyn_secondary_container">@color/wl_secondary_container</color>
+    <color name="wdyn_on_secondary_container">@color/wl_on_secondary_container</color>
+    <color name="wdyn_outline_variant">@color/wl_outline_variant</color>
+    <color name="wdyn_income">@color/wl_income</color>
+    <color name="wdyn_expense">@color/wl_expense</color>
+    <color name="wdyn_warning">@color/wl_warning</color>
+
+    <!-- Tile and icon tints used in every mode -->
+    <color name="w_white">#FFFFFFFF</color>
+    <color name="w_black">#FF000000</color>
+</resources>

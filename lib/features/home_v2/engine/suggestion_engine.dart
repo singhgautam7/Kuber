@@ -15,6 +15,12 @@ enum SgType {
   /// claimed (right after the tour, never in the session the trial sheet showed).
   proTrialClaim(0),
 
+  /// During the trial: "try this Pro feature" (one new per day) and the day
+  /// 12 to 14 reminder. Same slot and rank as the claim: they replace it once
+  /// the trial runs. Rules live in `trial_suggestions.dart`.
+  proTrialSuggestion(0),
+  proTrialReminder(0),
+
   /// Quick Add intro (widget, voice and text) from 2 transactions.
   quickAddIntro(0),
 

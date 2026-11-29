@@ -105,6 +105,14 @@ class SuggestionService {
     return results.take(15).toList();
   }
 
+  /// The newest transaction with this (lower-cased) name: one indexed lookup,
+  /// run when a suggestion is picked and Note or Tags autofill is on (never
+  /// when the form opens). Suggestions carry no note or tags of their own.
+  Future<Transaction?> latestNamed(String nameLower) => isar.transactions
+      .where(sort: Sort.desc)
+      .nameLowerEqualToAnyUpdatedAt(nameLower)
+      .findFirst();
+
   Future<void> clearAll() async {
     await isar.writeTxn(() => isar.transactionSuggestions.clear());
   }

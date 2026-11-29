@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_button.dart';
+import '../../../shared/widgets/kuber_chips.dart';
 import '../services/quick_add_voice_controller.dart';
 import 'quick_add_waveform.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
@@ -16,6 +17,11 @@ class QuickAddVoiceOverlay extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onTypeInstead;
   final VoidCallback onRetry;
+  final VoidCallback onAllowMic;
+  final VoidCallback onOpenSettings;
+
+  /// Opens the Quick Add how-to. Null hides the "Learn how to use it" button.
+  final VoidCallback? onLearn;
 
   const QuickAddVoiceOverlay({
     super.key,
@@ -24,7 +30,17 @@ class QuickAddVoiceOverlay extends StatelessWidget {
     required this.onCancel,
     required this.onTypeInstead,
     required this.onRetry,
+    required this.onAllowMic,
+    required this.onOpenSettings,
+    this.onLearn,
   });
+
+  /// Spoken examples. Each one is checked against the parser in tests.
+  static const examples = <String>[
+    'Spent 250 on groceries',
+    '120 petrol from cash',
+    'Received 50000 salary',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +83,46 @@ class QuickAddVoiceOverlay extends StatelessWidget {
                         reducedMotion,
                       ),
                       VoiceState.processing => _processing(context, cs),
+                      VoiceState.error when controller.isUnavailable =>
+                        _message(
+                          context,
+                          cs,
+                          title: 'Voice add isn’t available on this phone',
+                          body:
+                              'This phone has no speech recognition. You can still type it.',
+                          primary: null,
+                        ),
                       VoiceState.error => _error(context, cs),
+                      VoiceState.micOff => _message(
+                        context,
+                        cs,
+                        title: 'Microphone is off',
+                        body:
+                            'Kuber needs the microphone to hear you. You can still type it.',
+                        primary: AppButton(
+                          label: 'Allow microphone',
+                          type: AppButtonType.primary,
+                          icon: Icons.mic_rounded,
+                          height: 52,
+                          fullWidth: true,
+                          onPressed: onAllowMic,
+                        ),
+                      ),
+                      VoiceState.micBlocked => _message(
+                        context,
+                        cs,
+                        title: 'Microphone is blocked',
+                        body:
+                            'Turn it on in Android settings › Apps › Kuber › Permissions.',
+                        primary: AppButton(
+                          label: 'Open settings',
+                          type: AppButtonType.primary,
+                          icon: Icons.open_in_new_rounded,
+                          height: 52,
+                          fullWidth: true,
+                          onPressed: onOpenSettings,
+                        ),
+                      ),
                       VoiceState.idle => const SizedBox.shrink(),
                     },
                   ),
@@ -83,42 +138,87 @@ class QuickAddVoiceOverlay extends StatelessWidget {
   Widget _listening(BuildContext context, ColorScheme cs, bool reducedMotion) {
     return Column(
       children: [
-        const Spacer(),
-        QuickAddWaveform(
-          amplitude: controller.amplitude,
-          color: cs.primary,
-          reducedMotion: reducedMotion,
-        ),
-        const SizedBox(height: KuberSpace.xl),
-        ValueListenableBuilder<String>(
-          valueListenable: controller.transcript,
-          builder: (context, text, _) => Text(
-            text.isEmpty ? 'Listening…' : text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 22,
-              height: 1.35,
-              color: text.isEmpty ? cs.onSurfaceVariant : cs.onSurface,
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  QuickAddWaveform(
+                    amplitude: controller.amplitude,
+                    color: cs.primary,
+                    reducedMotion: reducedMotion,
+                  ),
+                  const SizedBox(height: KuberSpace.xl),
+                  ValueListenableBuilder<String>(
+                    valueListenable: controller.transcript,
+                    builder: (context, text, _) => Text(
+                      text.isEmpty ? 'Listening…' : text,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 22,
+                        height: 1.35,
+                        color: text.isEmpty ? cs.onSurfaceVariant : cs.onSurface,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: KuberSpace.lg),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.lock_outline_rounded,
+                        size: 13,
+                        color: cs.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'On-device · nothing leaves your phone',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: KuberSpace.lg),
+                  ValueListenableBuilder<String>(
+                    valueListenable: controller.transcript,
+                    builder: (context, text, child) => AnimatedOpacity(
+                      opacity: text.isEmpty ? 1 : 0,
+                      duration: reducedMotion
+                          ? KuberMotion.fxInstant
+                          : KuberMotion.fxFast,
+                      child: ExcludeSemantics(excluding: text.isNotEmpty, child: child),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: KuberSpace.sm,
+                      runSpacing: KuberSpace.sm,
+                      children: [
+                        for (final e in examples)
+                          KuberChip(label: '“$e”', showCheck: false, shrink: true, maxLines: 2),
+                      ],
+                    ),
+                  ),
+                  if (onLearn != null) ...[
+                    const SizedBox(height: KuberSpace.md),
+                    AppButton(
+                      label: 'Learn how to use it',
+                      type: AppButtonType.normal,
+                      icon: Icons.help_outline_rounded,
+                      height: 40,
+                      onPressed: onLearn,
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: KuberSpace.lg),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.lock_outline_rounded,
-              size: 13,
-              color: cs.onSurfaceVariant,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              'On-device · nothing leaves your phone',
-              style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-            ),
-          ],
-        ),
-        const Spacer(),
+        const SizedBox(height: KuberSpace.md),
         Row(
           children: [
             Expanded(
@@ -187,6 +287,63 @@ class QuickAddVoiceOverlay extends StatelessWidget {
             onPressed: onCancel,
           ),
         ),
+      ],
+    );
+  }
+
+  /// v71.E1 state: 96 dp mic-off tile, title, body, then Type instead plus an
+  /// optional primary action.
+  Widget _message(
+    BuildContext context,
+    ColorScheme cs, {
+    required String title,
+    required String body,
+    required Widget? primary,
+  }) {
+    final theme = Theme.of(context);
+    final typeInstead = AppButton(
+      label: 'Type instead',
+      type: AppButtonType.outline,
+      height: 52,
+      fullWidth: true,
+      onPressed: onTypeInstead,
+    );
+    return Column(
+      children: [
+        const Spacer(),
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(
+            color: cs.secondaryContainer,
+            shape: BoxShape.circle,
+          ),
+          child: Icon(
+            Icons.mic_off_rounded,
+            size: 40,
+            color: cs.onSecondaryContainer,
+          ),
+        ),
+        const SizedBox(height: KuberSpace.xl),
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.headlineSmall!.copyWith(color: cs.onSurface),
+        ),
+        const SizedBox(height: KuberSpace.sm),
+        Text(
+          body,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyLarge!.copyWith(
+            color: cs.onSurfaceVariant,
+          ),
+        ),
+        const Spacer(),
+        // Stacked, primary first: side by side the two labels do not fit a
+        // 360 dp screen (design shows a row; deviation logged).
+        ?primary,
+        if (primary != null) const SizedBox(height: KuberSpace.sm),
+        typeInstead,
       ],
     );
   }

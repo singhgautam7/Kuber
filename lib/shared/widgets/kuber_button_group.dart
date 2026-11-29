@@ -13,12 +13,17 @@ class KuberButtonOption<T> {
     required this.value,
     required this.label,
     this.icon,
+    this.selectedIcon,
     this.selectedFill,
     this.onSelectedFill,
   });
   final T value;
   final String label;
   final IconData? icon;
+
+  /// Icon shown while selected (v7.1.0: filled; [icon] is the outlined one).
+  /// The two cross-fade on fx.fast. Null: [icon] in both states.
+  final IconData? selectedIcon;
 
   /// Selected colours for an option with its own intent (income / expense);
   /// default primary / onPrimary.
@@ -47,6 +52,8 @@ class KuberButtonGroup<T> extends StatefulWidget {
     this.height = 40,
     this.showCheck = true,
     this.expand = true,
+    this.iconSize = 18,
+    this.collapseToIcons = false,
   }) : assert(options.length > 0);
 
   final List<KuberButtonOption<T>> options;
@@ -58,6 +65,15 @@ class KuberButtonGroup<T> extends StatefulWidget {
   /// Draw the check on the selected item (skip it for 4+ options).
   final bool showCheck;
   final bool expand;
+  final double iconSize;
+
+  /// v7.1.0 fit rule (type selector). Measure: when any pill's icon + label
+  /// + 12 dp each side does not fit its share of the row, the unselected
+  /// pills become icon-only (height + 8 wide, label kept in semantics and a
+  /// long-press tooltip) and the selected one keeps icon and full label. The
+  /// width change plays on spring.default (subtle: spring.subtle; off: none).
+  /// Needs [expand] and options with an [KuberButtonOption.icon].
+  final bool collapseToIcons;
 
   @override
   State<KuberButtonGroup<T>> createState() => _KuberButtonGroupState<T>();
@@ -66,11 +82,70 @@ class KuberButtonGroup<T> extends StatefulWidget {
 class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
     with SingleTickerProviderStateMixin {
   static const double _gap = 8;
+  // Side padding: 12, or 6 for the type selector's icon pills (v71.A1 spec).
+  double get _hPad => widget.collapseToIcons ? 6 : 12;
   final ValueNotifier<double> _v = ValueNotifier(0);
   AnimationController? _c;
   int _pressed = -1; // stays set during the release so widths ease back
   bool _down = false;
   Offset? _downAt;
+
+  // Collapsed layout (collapseToIcons): per-pill "expanded" share, 1 for the
+  // selected pill and 0 for the others, eased from _eFrom to _eTo by _wv.
+  final ValueNotifier<double> _wv = ValueNotifier(1);
+  AnimationController? _wc;
+  late List<double> _eFrom = _oneHot(_selIndex);
+  late List<double> _eTo = _eFrom;
+  double? _fitW, _fitScale;
+  bool _fitTight = false;
+
+  int get _selIndex =>
+      widget.options.indexWhere((o) => o.value == widget.selected);
+
+  List<double> _oneHot(int k) =>
+      [for (var i = 0; i < widget.options.length; i++) i == k ? 1.0 : 0.0];
+
+  @override
+  void didUpdateWidget(KuberButtonGroup<T> old) {
+    super.didUpdateWidget(old);
+    if (!widget.collapseToIcons || old.selected == widget.selected) return;
+    final p = _wv.value;
+    _eFrom = [for (var i = 0; i < _eTo.length; i++) _eFrom[i] + (_eTo[i] - _eFrom[i]) * p];
+    _eTo = _oneHot(_selIndex);
+    final level = KuberMotion.levelOf(context);
+    final c = _wc ??= AnimationController.unbounded(vsync: this)
+      ..addListener(() => _wv.value = _wc!.value);
+    c.value = 0;
+    if (level == MotionLevel.off) {
+      c.value = 1;
+    } else {
+      c.springTo(1, KuberMotion.spatial(level, KuberMotion.springDefault));
+    }
+  }
+
+  bool _measureTight(double maxWidth) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final scale = scaler.scale(14);
+    if (_fitW == maxWidth && _fitScale == scale) return _fitTight;
+    final base = Theme.of(context).textTheme.labelLarge!;
+    final n = widget.options.length;
+    final share = (maxWidth - _gap * (n - 1)) / n;
+    var tight = false;
+    for (final o in widget.options) {
+      final tp = TextPainter(
+        text: TextSpan(text: o.label, style: KuberMotion.weightStyle(base, 700)),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final need = tp.width + 2 * _hPad + (o.icon != null ? widget.iconSize + 6 : 0);
+      tp.dispose();
+      if (need > share) tight = true;
+    }
+    _fitW = maxWidth;
+    _fitScale = scale;
+    return _fitTight = tight;
+  }
 
   AnimationController get _ctrl => _c ??= AnimationController.unbounded(vsync: this)
     ..addListener(() => _v.value = _c!.value);
@@ -78,7 +153,9 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
   @override
   void dispose() {
     _c?.dispose();
+    _wc?.dispose();
     _v.dispose();
+    _wv.dispose();
     super.dispose();
   }
 
@@ -117,8 +194,12 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
     final expressive = level == MotionLevel.expressive;
     final checkCurve = KuberMotion.spatialCurve(level, KuberMotion.standardCurve);
 
-    Widget item(int i, double flex) {
+    Widget item(int i, double flex, {double? width, double e = 1}) {
       final o = widget.options[i];
+      // Collapsed layout: this pill is a fixed width; the label stays only
+      // while the pill is (or is still shrinking from being) the wide one.
+      final collapsed = width != null;
+      final showLabel = !collapsed || e > 0.02;
       final sel = o.value == widget.selected;
       final isPressed = _down && _pressed == i;
       // Selected is primary / onPrimary, not the design's secondaryContainer:
@@ -132,10 +213,56 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
           ? (o.onSelectedFill ?? cs.onPrimary)
           : (widget.enabled ? cs.onSurface : cs.onSurfaceVariant);
       final restR = sel ? 12.0 : widget.height / 2;
-      return Flexible(
-        flex: (flex * 1000).round().clamp(1, 1 << 30),
-        fit: widget.expand ? FlexFit.tight : FlexFit.loose,
-        child: Listener(
+      Widget content({bool flexLabel = true}) {
+        final icon = o.icon;
+        final label = AnimatedWeight(
+          o.label,
+          isActive: sel || isPressed,
+          rest: 600,
+          active: 700,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+        );
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (widget.showCheck)
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: sel ? 1 : 0),
+                duration: level == MotionLevel.off ? Duration.zero : checkCurve.settle,
+                curve: checkCurve.clamped,
+                builder: (context, k, child) => ClipRect(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: k,
+                    child: Opacity(opacity: k, child: child),
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 6),
+                  child: Icon(Icons.check_rounded, size: 18, color: fg),
+                ),
+              ),
+            if (icon != null) ...[
+              if (o.selectedIcon == null)
+                Icon(icon, size: widget.iconSize, color: fg)
+              else
+                AnimatedSwitcher(
+                  duration: level == MotionLevel.off ? Duration.zero : KuberMotion.fxFast,
+                  switchInCurve: KuberMotion.curveEffects,
+                  switchOutCurve: KuberMotion.curveEffects,
+                  child: Icon(sel ? o.selectedIcon : icon,
+                      key: ValueKey(sel), size: widget.iconSize, color: fg),
+                ),
+              if (showLabel) const SizedBox(width: 6),
+            ],
+            if (showLabel) (flexLabel ? Flexible(child: label) : label),
+          ],
+        );
+      }
+
+      Widget pill = Listener(
           behavior: HitTestBehavior.translucent,
           onPointerDown: (e) => _press(i, e),
           onPointerMove: (e) {
@@ -177,49 +304,16 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
                         child: SizedBox(
                           height: widget.height,
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                if (widget.showCheck)
-                                  TweenAnimationBuilder<double>(
-                                    tween: Tween(end: sel ? 1 : 0),
-                                    duration: level == MotionLevel.off
-                                        ? Duration.zero
-                                        : checkCurve.settle,
-                                    curve: checkCurve.clamped,
-                                    builder: (context, k, child) => ClipRect(
-                                      child: Align(
-                                        alignment: Alignment.centerLeft,
-                                        widthFactor: k,
-                                        child: Opacity(opacity: k, child: child),
-                                      ),
+                            padding: EdgeInsets.symmetric(horizontal: _hPad),
+                            child: collapsed
+                                ? ClipRect(
+                                    child: OverflowBox(
+                                      minWidth: 0,
+                                      maxWidth: double.infinity,
+                                      child: content(flexLabel: false),
                                     ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(right: 6),
-                                      child: Icon(Icons.check_rounded, size: 18, color: fg),
-                                    ),
-                                  ),
-                                if (o.icon != null) ...[
-                                  Icon(o.icon, size: 18, color: fg),
-                                  const SizedBox(width: 6),
-                                ],
-                                Flexible(
-                                  child: AnimatedWeight(
-                                    o.label,
-                                    isActive: sel || isPressed,
-                                    rest: 600,
-                                    active: 700,
-                                    textAlign: TextAlign.center,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge
-                                        ?.copyWith(color: fg),
-                                  ),
-                                ),
-                              ],
-                            ),
+                                  )
+                                : content(),
                           ),
                         ),
                       ),
@@ -229,11 +323,20 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
               ),
             ),
           ),
-        ),
       );
+      if (collapsed && !sel && e < 0.5) {
+        pill = Tooltip(message: o.label, excludeFromSemantics: true, child: pill);
+      }
+      return collapsed
+          ? SizedBox(width: width, child: pill)
+          : Flexible(
+              flex: (flex * 1000).round().clamp(1, 1 << 30),
+              fit: widget.expand ? FlexFit.tight : FlexFit.loose,
+              child: pill,
+            );
     }
 
-    final group = AnimatedBuilder(
+    Widget group = AnimatedBuilder(
       animation: _v,
       builder: (context, _) {
         // Pressed item: 1 + .15v of its share; the rest split what is left.
@@ -252,6 +355,33 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
         );
       },
     );
+    if (widget.collapseToIcons && widget.expand) {
+      final plain = group;
+      group = LayoutBuilder(
+        builder: (context, box) {
+          if (!_measureTight(box.maxWidth)) return plain;
+          final cw = widget.height + 8;
+          final extra = (box.maxWidth - _gap * (n - 1) - cw * n).clamp(0.0, double.infinity);
+          return AnimatedBuilder(
+            animation: _wv,
+            builder: (context, _) {
+              final p = _wv.value;
+              return Row(
+                children: [
+                  for (var i = 0; i < n; i++) ...[
+                    if (i > 0) const SizedBox(width: _gap),
+                    Builder(builder: (context) {
+                      final e = _eFrom[i] + (_eTo[i] - _eFrom[i]) * p;
+                      return item(i, 1, width: (cw + e * extra).clamp(0.0, double.infinity), e: e);
+                    }),
+                  ],
+                ],
+              );
+            },
+          );
+        },
+      );
+    }
     return widget.expand ? group : IntrinsicWidth(child: group);
   }
 }

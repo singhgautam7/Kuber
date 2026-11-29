@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 48 dp tile (Voice add, Quick add): circle by default, squircle when the drawable is swapped. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_gravity="center">
+    <ImageView android:id="@+id/w_tl_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_pill" />
+    <ImageView android:id="@+id/w_tl_icon" android:layout_width="24dp" android:layout_height="24dp"
+        android:layout_gravity="center" android:importantForAccessibility="no" />
+</FrameLayout>

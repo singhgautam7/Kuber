@@ -7986,10 +7986,6 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕਾਲਾ ਪਿਛੋਕੜ। OLED ਸਕ੍ਰੀਨਾਂ ’ਤੇ ਬੈਟਰੀ ਬਚਦੀ ਹੈ।';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'ਫ਼ੋਨ ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'ਗੂੜ੍ਹਾ ਕਾਲਾ। ਬੰਦ। ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।';
 
@@ -11723,12 +11719,6 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'ਬਾਕੀ ਕੀ ਹੈ ਦੇਖੋ';
-
-  @override
-  String get trialLastCta => 'ਕੀ ਬਦਲੇਗਾ';
-
-  @override
   String get trialKeepPro => 'Pro ਰੱਖੋ';
 
   @override
@@ -11859,4 +11849,1295 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get setKwFloatingHeader =>
       'ਫਲੋਟਿੰਗ ਹੈਡਰ ਪਿਲ ਸਟਿੱਕੀ ਉੱਪਰਲੀ ਬਾਰ ਸਕ੍ਰੋਲ ਲੁਕਾਓ floating header pill';
+
+  @override
+  String get aboutChangelogTitle => 'ਬਦਲਾਵਾਂ ਦੀ ਸੂਚੀ';
+
+  @override
+  String get aboutChangelogSubtitle => 'ਹਰ ਵਰਜ਼ਨ ਵਿੱਚ ਕੀ ਬਦਲਿਆ';
+
+  @override
+  String get txnFallbackExpense => 'ਖਰਚਾ';
+
+  @override
+  String get txnFallbackIncome => 'ਆਮਦਨ';
+
+  @override
+  String get addSetTitle => 'ਲੈਣ-ਦੇਣ ਜੋੜਨਾ ਕੌਂਫਿਗਰ ਕਰੋ';
+
+  @override
+  String get addSetRow => 'ਲੈਣ-ਦੇਣ ਜੋੜੋ';
+
+  @override
+  String get addSetRowSub => 'ਆਟੋਫਿਲ ਅਤੇ ਤੇਜ਼ ਰਕਮਾਂ';
+
+  @override
+  String get addSetSecAutofill => 'ਆਟੋਫਿਲ';
+
+  @override
+  String get addSetAutofillRow => 'ਸੁਝਾਅ ਤੋਂ ਆਟੋਫਿਲ';
+
+  @override
+  String addSetFills(String value) {
+    return '$value ਭਰਦਾ ਹੈ';
+  }
+
+  @override
+  String get addSetOff => 'ਬੰਦ: ਸਿਰਫ਼ ਨਾਂ ਭਰਿਆ ਜਾਂਦਾ ਹੈ';
+
+  @override
+  String get addSetAutofillHint => 'ਨਾਂ ਲਿਖਦੇ ਸਮੇਂ ਪੁਰਾਣਾ ਲੈਣ-ਦੇਣ ਚੁਣਨ ਤੇ।';
+
+  @override
+  String get addSetSheetSub => 'ਪੁਰਾਣਾ ਲੈਣ-ਦੇਣ ਚੁਣਨ ਤੇ Kuber ਕੀ ਕਾਪੀ ਕਰਦਾ ਹੈ';
+
+  @override
+  String get addSetExampleLabel => 'ਉਦਾਹਰਨ: ਤੁਸੀਂ \"Gro\" ਲਿਖ ਕੇ ਚੁਣਦੇ ਹੋ';
+
+  @override
+  String get addSetExampleName => 'ਹਫ਼ਤਾਵਾਰੀ ਕਰਿਆਨਾ';
+
+  @override
+  String addSetExampleSub(String amount) {
+    return '$amount · ਕਰਿਆਨਾ · ਨਕਦ · 2 ਟੈਗ · ਇੱਕ ਨੋਟ';
+  }
+
+  @override
+  String get addSetFAmount => 'ਰਕਮ';
+
+  @override
+  String get addSetFCategory => 'ਸ਼੍ਰੇਣੀ';
+
+  @override
+  String get addSetFAccount => 'ਖਾਤਾ';
+
+  @override
+  String get addSetFNote => 'ਨੋਟ';
+
+  @override
+  String get addSetFTags => 'ਟੈਗ';
+
+  @override
+  String get addSetVCategory => 'ਕਰਿਆਨਾ';
+
+  @override
+  String get addSetVAccount => 'ਨਕਦ';
+
+  @override
+  String get addSetVNote => '\"BigBasket, ਹਫ਼ਤਾਵਾਰੀ ਆਰਡਰ\"';
+
+  @override
+  String get addSetVTags => '#ਘਰ, #ਮਹੀਨਾਵਾਰ';
+
+  @override
+  String get addSetLeftEmpty => 'ਖਾਲੀ ਰਹਿੰਦਾ ਹੈ';
+
+  @override
+  String get addSetNever =>
+      'ਜੋ ਤੁਸੀਂ ਪਹਿਲਾਂ ਲਿਖਿਆ ਹੈ Kuber ਉਸਨੂੰ ਕਦੇ ਨਹੀਂ ਬਦਲਦਾ: ਰਕਮ ਅਤੇ ਨੋਟ ਸਿਰਫ਼ ਖਾਲੀ ਹੋਣ ਤੇ ਭਰੇ ਜਾਂਦੇ ਹਨ, ਟੈਗ ਤੁਹਾਡੇ ਟੈਗਾਂ ਵਿੱਚ ਜੁੜਦੇ ਹਨ।';
+
+  @override
+  String get addSetDone => 'ਹੋ ਗਿਆ';
+
+  @override
+  String get addSetSecQuick => 'ਤੇਜ਼ ਰਕਮਾਂ';
+
+  @override
+  String get addSetShowQuick => 'ਤੇਜ਼ ਰਕਮਾਂ ਦਿਖਾਓ';
+
+  @override
+  String get addSetShowQuickSub => 'ਰਕਮ ਹੇਠਾਂ ਚਿਪਸ ਜੋ ਜੋੜਦੇ ਜਾਂ ਘਟਾਉਂਦੇ ਹਨ';
+
+  @override
+  String get addSetAmounts => 'ਰਕਮਾਂ';
+
+  @override
+  String get addSetTapChange => 'ਬਦਲਣ ਲਈ ਟੈਪ ਕਰੋ';
+
+  @override
+  String get addSetReset => 'ਡਿਫੌਲਟ ਤੇ ਵਾਪਸ';
+
+  @override
+  String get addSetQaSub => '+ ਰਕਮ ਵਿੱਚ ਜੋੜਦਾ ਹੈ, − ਘਟਾਉਂਦਾ ਹੈ';
+
+  @override
+  String addSetChip(String n) {
+    return 'ਚਿਪ $n';
+  }
+
+  @override
+  String get addSetQaNote =>
+      'ਪੂਰੇ ਰੁਪਏ, 0 ਤੋਂ ਵੱਧ, ਹਰ ਚਿਪ ਵੱਖਰੀ। ਇਹ ਇਸੇ ਕ੍ਰਮ ਵਿੱਚ ਦਿਸਦੀਆਂ ਹਨ।';
+
+  @override
+  String get addSetErrEmpty => 'ਰਕਮ ਪਾਓ';
+
+  @override
+  String addSetErrZero(String zero) {
+    return '$zero ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ';
+  }
+
+  @override
+  String addSetErrDup(String n) {
+    return 'ਚਿਪ $n ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ ਹੈ';
+  }
+
+  @override
+  String get addSetSave => 'ਸੰਭਾਲੋ';
+
+  @override
+  String get addSetSaved => 'ਤੇਜ਼ ਰਕਮਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ';
+
+  @override
+  String get addSetKw =>
+      'ਲੈਣ-ਦੇਣ ਜੋੜੋ ਆਟੋਫਿਲ ਸੁਝਾਅ ਭਰਨਾ ਤੇਜ਼ ਰਕਮਾਂ ਚਿਪਸ ਪਲੱਸ ਮਾਇਨਸ ਨਾਂ ਫਾਰਮ ਡਿਫੌਲਟ add transaction autofill quick amounts';
+
+  @override
+  String get addFormNameOptional => 'ਨਾਮ (ਵਿਕਲਪਿਕ)';
+
+  @override
+  String get addFormConfigure => 'ਲੈਣ-ਦੇਣ ਜੋੜਨਾ ਕਨਫ਼ਿਗਰ ਕਰੋ';
+
+  @override
+  String addFormSetBy(String source) {
+    return '$source ਵੱਲੋਂ ਤੈਅ';
+  }
+
+  @override
+  String get addFormYouCanChange => 'ਤੁਸੀਂ ਬਦਲ ਸਕਦੇ ਹੋ';
+
+  @override
+  String linkedPartOf(String name) {
+    return '$name ਦਾ ਹਿੱਸਾ';
+  }
+
+  @override
+  String get linkedPartOfLedger => 'ਖਾਤਾ ਐਂਟਰੀ ਦਾ ਹਿੱਸਾ';
+
+  @override
+  String linkedShowIn(String name) {
+    return '$name ਵਿੱਚ ਦਿਖਾਓ';
+  }
+
+  @override
+  String get linkedShowLedger => 'ਖਾਤਾ ਐਂਟਰੀ ਦਿਖਾਓ';
+
+  @override
+  String linkedUpdatedFrom(String source) {
+    return '$source ਤੋਂ ਅੱਪਡੇਟ ਹੋਇਆ';
+  }
+
+  @override
+  String linkedSetBy(String source) {
+    return '$source ਵੱਲੋਂ ਤੈਅ';
+  }
+
+  @override
+  String get linkedYouCanChange => 'ਤੁਸੀਂ ਬਦਲ ਸਕਦੇ ਹੋ';
+
+  @override
+  String get linkedTheLedger => 'ਖਾਤਾ ਬਹੀ';
+
+  @override
+  String linkedWhyChangeTitle(String source) {
+    return 'ਇਹ $source ਵਿੱਚ ਬਦਲੋ';
+  }
+
+  @override
+  String linkedWhyDeleteTitle(String source) {
+    return 'ਇਹ $source ਵਿੱਚ ਹਟਾਓ';
+  }
+
+  @override
+  String linkedWhyLoan(String name) {
+    return 'ਇਹ ਭੁਗਤਾਨ $name ਦਾ ਹੈ। ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ ਤਾਂ ਜੋ ਲੋਨ ਸਹੀ ਰਹੇ।';
+  }
+
+  @override
+  String linkedWhyLoanDelete(String name) {
+    return 'ਇਹ ਭੁਗਤਾਨ $name ਦਾ ਹੈ। ਲੋਨ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਹਟਾਓ ਜਾਂ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyLent(String name) {
+    return 'ਉਧਾਰ ਦਿੱਤੇ ਇਹ ਪੈਸੇ $name ਨਾਲ ਖਾਤਾ ਐਂਟਰੀ ਦੇ ਹਨ। $name ਦਾ ਬਕਾਇਆ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyLentDelete(String name) {
+    return 'ਉਧਾਰ ਦਿੱਤੇ ਇਹ ਪੈਸੇ $name ਨਾਲ ਖਾਤਾ ਐਂਟਰੀ ਦੇ ਹਨ। $name ਦਾ ਬਕਾਇਆ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਹਟਾਓ ਜਾਂ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyBorrowed(String name) {
+    return 'ਉਧਾਰ ਲਏ ਇਹ ਪੈਸੇ $name ਨਾਲ ਖਾਤਾ ਐਂਟਰੀ ਦੇ ਹਨ। ਤੁਹਾਡਾ ਦੇਣਾ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyBorrowedDelete(String name) {
+    return 'ਉਧਾਰ ਲਏ ਇਹ ਪੈਸੇ $name ਨਾਲ ਖਾਤਾ ਐਂਟਰੀ ਦੇ ਹਨ। ਤੁਹਾਡਾ ਦੇਣਾ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਹਟਾਓ ਜਾਂ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyInvestment(String name) {
+    return 'ਇਹ ਯੋਗਦਾਨ $name ਦਾ ਹੈ। ਨਿਵੇਸ਼ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedWhyInvestmentDelete(String name) {
+    return 'ਇਹ ਯੋਗਦਾਨ $name ਦਾ ਹੈ। ਨਿਵੇਸ਼ ਸਹੀ ਰਹੇ ਇਸ ਲਈ ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਹਟਾਓ ਜਾਂ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedFieldLine(String field) {
+    return 'ਤੁਸੀਂ ਬਦਲਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ: $field। ਨੋਟ, ਟੈਗ ਅਤੇ ਅਟੈਚਮੈਂਟ ਇੱਥੇ ਬਦਲੇ ਜਾ ਸਕਦੇ ਹਨ।';
+  }
+
+  @override
+  String linkedRemovedLoan(String name) {
+    return 'ਇਹ ਭੁਗਤਾਨ $name ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ';
+  }
+
+  @override
+  String get linkedRemovedLedger => 'ਇਹ ਐਂਟਰੀ ਖਾਤਾ ਬਹੀ ਤੋਂ ਹਟਾ ਦਿੱਤੀ ਗਈ';
+
+  @override
+  String linkedRemovedInvestment(String name) {
+    return 'ਇਹ ਯੋਗਦਾਨ $name ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ';
+  }
+
+  @override
+  String linkedSwipe(String source) {
+    return '$source ਨਾਲ ਜੁੜਿਆ ਹੈ। ਇਸਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ।';
+  }
+
+  @override
+  String get linkedShowAction => 'ਦਿਖਾਓ';
+
+  @override
+  String linkedBulkSkipped(String m) {
+    return '$m ਜੁੜੇ ਲੈਣ-ਦੇਣ ਛੱਡ ਦਿੱਤੇ ਜਾਣਗੇ। ਉਨ੍ਹਾਂ ਨੂੰ ਉਨ੍ਹਾਂ ਦੇ ਲੋਨ ਜਾਂ ਖਾਤਾ ਐਂਟਰੀ ਤੋਂ ਬਦਲੋ।';
+  }
+
+  @override
+  String linkedBulkDone(String n, String m) {
+    return '$n ਹਟਾਏ ਗਏ। $m ਜੁੜੇ ਲੈਣ-ਦੇਣ ਛੱਡੇ ਗਏ।';
+  }
+
+  @override
+  String linkedDeleteN(String n) {
+    return '$n ਹਟਾਓ';
+  }
+
+  @override
+  String get linkedNothingTitle => 'ਹਟਾਉਣ ਲਈ ਕੁਝ ਨਹੀਂ';
+
+  @override
+  String linkedNothingBody(String m) {
+    return 'ਚੁਣੇ ਗਏ ਸਾਰੇ $m ਲੈਣ-ਦੇਣ ਕਿਸੇ ਲੋਨ ਜਾਂ ਖਾਤਾ ਬਹੀ ਦੇ ਹਨ। ਉਨ੍ਹਾਂ ਨੂੰ ਉੱਥੇ ਹੀ ਬਦਲੋ।';
+  }
+
+  @override
+  String get linkedWasLoan => 'ਹਟਾਏ ਲੋਨ ਦਾ ਹਿੱਸਾ ਸੀ';
+
+  @override
+  String get linkedWasInvestment => 'ਹਟਾਏ ਨਿਵੇਸ਼ ਦਾ ਹਿੱਸਾ ਸੀ';
+
+  @override
+  String get linkedWasLedger => 'ਹਟਾਈ ਖਾਤਾ ਐਂਟਰੀ ਦਾ ਹਿੱਸਾ ਸੀ';
+
+  @override
+  String get linkedLocked => 'ਲੌਕ ਹੈ';
+
+  @override
+  String get linkedRowLabel => 'ਜੁੜਿਆ';
+
+  @override
+  String get wdgAdd => 'ਜੋੜੋ';
+
+  @override
+  String get wdgViewAll => 'ਸਭ ਵੇਖੋ';
+
+  @override
+  String get wdgTryAgain => 'ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ';
+
+  @override
+  String get wdgCantLoadLong => 'ਹੁਣੇ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ';
+
+  @override
+  String get wdgCantLoad => 'ਲੋਡ ਨਹੀਂ ਹੋਇਆ';
+
+  @override
+  String get wdgIncome => 'ਆਮਦਨ';
+
+  @override
+  String get wdgExpense => 'ਖਰਚ';
+
+  @override
+  String get wdgToday => 'ਅੱਜ';
+
+  @override
+  String get wdgYesterday => 'ਕੱਲ੍ਹ';
+
+  @override
+  String wdgNetTitle(String month) {
+    return '$month ਦਾ ਸ਼ੁੱਧ';
+  }
+
+  @override
+  String get wdgNetWeek => 'ਇਸ ਹਫ਼ਤੇ';
+
+  @override
+  String get wdgNetEmpty => 'ਇਸ ਮਹੀਨੇ ਹਾਲੇ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ';
+
+  @override
+  String get wdgAcctTitle => 'ਖਾਤਾ ਬੈਲੰਸ';
+
+  @override
+  String get wdgAcctRemoved => 'ਇਹ ਖਾਤਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ';
+
+  @override
+  String get wdgPickOne => 'ਇੱਕ ਚੁਣੋ';
+
+  @override
+  String get wdgCreditCard => 'ਕ੍ਰੈਡਿਟ ਕਾਰਡ';
+
+  @override
+  String wdgOwedLimit(String amount) {
+    return 'ਬਕਾਇਆ · ਸੀਮਾ $amount';
+  }
+
+  @override
+  String wdgSmsToReview(String n) {
+    return '$n ਦੇਖਣ ਲਈ';
+  }
+
+  @override
+  String get wdgSmsBank => 'ਬੈਂਕ SMS';
+
+  @override
+  String get wdgSmsCaughtUp => 'ਸਭ ਹੋ ਗਿਆ';
+
+  @override
+  String get wdgSmsNone => 'ਕੋਈ ਨਵਾਂ ਬੈਂਕ SMS ਨਹੀਂ';
+
+  @override
+  String get wdgEventsTitle => 'ਅਗਲੇ 30 ਦਿਨ';
+
+  @override
+  String get wdgEventsShort => 'ਬਕਾਇਆ';
+
+  @override
+  String wdgMore(String n) {
+    return '+$n ਹੋਰ';
+  }
+
+  @override
+  String get wdgEventsEmpty => 'ਅਗਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਕੁਝ ਬਕਾਇਆ ਨਹੀਂ';
+
+  @override
+  String get wdgAddReminder => 'ਰੀਮਾਈਂਡਰ ਜੋੜੋ';
+
+  @override
+  String get wdgRecentTitle => 'ਹਾਲੀਆ';
+
+  @override
+  String get wdgRecentEmpty => 'ਤੁਹਾਡੇ ਲੈਣ-ਦੇਣ ਇੱਥੇ ਦਿਖਣਗੇ';
+
+  @override
+  String get wdgAddTxn => 'ਲੈਣ-ਦੇਣ ਜੋੜੋ';
+
+  @override
+  String get wdgTrendTitle => 'ਖਰਚ ਦਾ ਰੁਝਾਨ';
+
+  @override
+  String get wdgTrendShort => 'ਖਰਚ';
+
+  @override
+  String get wdgLast7 => 'ਪਿਛਲੇ 7 ਦਿਨ';
+
+  @override
+  String get wdgLast4w => 'ਪਿਛਲੇ 4 ਹਫ਼ਤੇ';
+
+  @override
+  String get wdgLast6m => 'ਪਿਛਲੇ 6 ਮਹੀਨੇ';
+
+  @override
+  String get wdgTrendEmpty => 'ਰੁਝਾਨ ਵੇਖਣ ਲਈ ਕੁਝ ਲੈਣ-ਦੇਣ ਜੋੜੋ';
+
+  @override
+  String wdgDonutTitle(String month) {
+    return '$month, ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ';
+  }
+
+  @override
+  String get wdgDonutEmpty => 'ਇਸ ਮਹੀਨੇ ਹਾਲੇ ਕੋਈ ਖਰਚ ਨਹੀਂ';
+
+  @override
+  String get wdgOther => 'ਹੋਰ';
+
+  @override
+  String wdgBudgetTitle(String month) {
+    return 'ਬਜਟ · $month';
+  }
+
+  @override
+  String get wdgBudgetEmpty => 'ਇੱਥੇ ਵੇਖਣ ਲਈ ਬਜਟ ਸੈੱਟ ਕਰੋ';
+
+  @override
+  String get wdgAddBudget => 'ਬਜਟ ਜੋੜੋ';
+
+  @override
+  String get wdgNotesTitle => 'ਨੋਟਸ';
+
+  @override
+  String get wdgAddNote => 'ਨੋਟ ਜੋੜੋ';
+
+  @override
+  String get wdgViewAllNotes => 'ਸਾਰੇ ਨੋਟ ਵੇਖੋ';
+
+  @override
+  String get wdgNotesEmpty =>
+      'ਸੂਚੀ ਜਾਂ ਵੰਡ ਲਿਖੋ। ਕੁਬੇਰ ਲਾਈਨਾਂ ਨੂੰ ਲੈਣ-ਦੇਣ ਵਿੱਚ ਬਦਲ ਸਕਦਾ ਹੈ।';
+
+  @override
+  String get wdgUntitled => 'ਬਿਨਾਂ ਸਿਰਲੇਖ ਨੋਟ';
+
+  @override
+  String get wdgQaAdd => 'ਜੋੜੋ';
+
+  @override
+  String get wdgQaVoice => 'ਆਵਾਜ਼';
+
+  @override
+  String get wdgQaRecurring => 'ਆਵਰਤੀ';
+
+  @override
+  String get wdgQaLoan => 'ਕਰਜ਼ਾ';
+
+  @override
+  String get wdgQaInvest => 'ਨਿਵੇਸ਼';
+
+  @override
+  String get wdgQaLend => 'ਉਧਾਰ';
+
+  @override
+  String get wdgQaAsk => 'ਪੁੱਛੋ';
+
+  @override
+  String get wdgQaCalc => 'ਗਣਨਾ';
+
+  @override
+  String get wdgQaNotes => 'ਨੋਟਸ';
+
+  @override
+  String get wdgQaSms => 'SMS';
+
+  @override
+  String get wdgSetAdd => 'ਵਿਜੇਟ ਜੋੜੋ';
+
+  @override
+  String get wdgSetSave => 'ਸੰਭਾਲੋ';
+
+  @override
+  String get wdgSetColours => 'ਰੰਗ';
+
+  @override
+  String get wdgModeApp => 'ਐਪ ਦਾ ਰੰਗ';
+
+  @override
+  String get wdgModeWall => 'ਵਾਲਪੇਪਰ ਦੇ ਰੰਗ';
+
+  @override
+  String get wdgModeLight => 'ਹਲਕਾ';
+
+  @override
+  String get wdgModeDark => 'ਗੂੜ੍ਹਾ';
+
+  @override
+  String get wdgSetBackground => 'ਪਿਛੋਕੜ';
+
+  @override
+  String get wdgSetHide => 'ਰਕਮ ਲੁਕਾਓ';
+
+  @override
+  String wdgSetHideSub(String mask) {
+    return 'ਇਸ ਦੀ ਥਾਂ $mask ਦਿਸਦਾ ਹੈ';
+  }
+
+  @override
+  String get wdgSetPeriod => 'ਮਿਆਦ';
+
+  @override
+  String get wdgPeriodMonth => 'ਇਸ ਮਹੀਨੇ';
+
+  @override
+  String get wdgPeriodWeek => 'ਇਸ ਹਫ਼ਤੇ';
+
+  @override
+  String get wdgSetAccount => 'ਖਾਤਾ';
+
+  @override
+  String get wdgSetNoAccounts => 'ਹਾਲੇ ਕੋਈ ਖਾਤਾ ਨਹੀਂ';
+
+  @override
+  String get wdgSetButtons => 'ਬਟਨ';
+
+  @override
+  String wdgSetButtonsCount(String n) {
+    return '8 ਵਿੱਚੋਂ $n';
+  }
+
+  @override
+  String get wdgSetStartOn => 'ਸ਼ੁਰੂਆਤ';
+
+  @override
+  String get wdgSetButtonsHint =>
+      '4×1 ਆਕਾਰ ਵਿੱਚ ਪਹਿਲੇ ਚਾਰ ਦਿਸਦੇ ਹਨ; ਵੱਡੇ ਆਕਾਰ ਵਿੱਚ ਅੱਠ ਤੱਕ।';
+
+  @override
+  String get wdgBtnAdd => 'ਲੈਣ-ਦੇਣ ਜੋੜੋ';
+
+  @override
+  String get wdgBtnVoice => 'ਆਵਾਜ਼ ਨਾਲ ਜੋੜੋ';
+
+  @override
+  String get wdgBtnRecurring => 'ਆਵਰਤੀ ਜੋੜੋ';
+
+  @override
+  String get wdgBtnLoan => 'ਕਰਜ਼ਾ ਜੋੜੋ';
+
+  @override
+  String get wdgBtnInvest => 'ਨਿਵੇਸ਼ ਜੋੜੋ';
+
+  @override
+  String get wdgBtnLend => 'ਉਧਾਰ ਦੇਣਾ / ਲੈਣਾ';
+
+  @override
+  String get wdgBtnAsk => 'ਕੁਬੇਰ ਨੂੰ ਪੁੱਛੋ';
+
+  @override
+  String get wdgBtnCalc => 'ਕੈਲਕੁਲੇਟਰ';
+
+  @override
+  String get wdgBtnNotes => 'ਨੋਟਸ';
+
+  @override
+  String get wdgBtnSms => 'SMS ਇੰਪੋਰਟ';
+
+  @override
+  String get wdgNameNet => 'ਮਾਸਿਕ ਸ਼ੁੱਧ';
+
+  @override
+  String get wdgNameAccount => 'ਖਾਤਾ ਬੈਲੰਸ';
+
+  @override
+  String get wdgNameSms => 'SMS ਇੰਪੋਰਟ ਬੈਜ';
+
+  @override
+  String get wdgNameEvents => 'ਆਉਣ ਵਾਲੇ ਇਵੈਂਟ';
+
+  @override
+  String get wdgNameRecent => 'ਹਾਲੀਆ ਲੈਣ-ਦੇਣ';
+
+  @override
+  String get wdgNameQuick => 'ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ';
+
+  @override
+  String get wdgNameTrends => 'ਰੁਝਾਨ';
+
+  @override
+  String get wdgNameDonut => 'ਸ਼੍ਰੇਣੀ ਡੋਨਟ';
+
+  @override
+  String get wdgNameBudget => 'ਬਜਟ ਸਥਿਤੀ';
+
+  @override
+  String get wdgNameNotes => 'ਨੋਟਸ';
+
+  @override
+  String get csvImpCardTitle => 'ਕਿਸੇ ਹੋਰ ਐਪ ਤੋਂ ਆ ਰਹੇ ਹੋ?';
+
+  @override
+  String get csvImpCardDesc =>
+      'ਹੁਣ account_type ਨਾਲ, ਤਾਂ ਜੋ ਕਾਰਡ ਅਤੇ ਵਾਲੇਟ ਖਾਤੇ ਸਹੀ ਆਉਣ';
+
+  @override
+  String get csvImpSeeColumns => 'ਕਾਲਮ ਵੇਖੋ';
+
+  @override
+  String get csvImpColsTitle => 'ਟੈਮਪਲੇਟ ਦੇ ਕਾਲਮ';
+
+  @override
+  String get csvImpRequired => 'ਲੋੜੀਂਦਾ';
+
+  @override
+  String get csvImpOptional => 'ਚੋਣਵਾਂ';
+
+  @override
+  String get csvImpOptionalNew => 'ਚੋਣਵਾਂ · ਨਵਾਂ';
+
+  @override
+  String get csvImpTransfersTag => 'ਟ੍ਰਾਂਸਫਰ';
+
+  @override
+  String get csvImpColsNote =>
+      'account_type ਨਵੇਂ ਖਾਤੇ ਦੀ ਕਿਸਮ ਤੈਅ ਕਰਦਾ ਹੈ। ਖਾਲੀ ਛੱਡੋ ਤਾਂ Kuber ਨਾਮ ਤੋਂ ਅੰਦਾਜ਼ਾ ਲਾਉਂਦਾ ਹੈ (ਜਿਵੇਂ \"Card\" ਦਾ ਮਤਲਬ ਕ੍ਰੈਡਿਟ ਕਾਰਡ); ਅੰਦਾਜ਼ੇ ਪ੍ਰੀਵਿਊ ਵਿੱਚ ਨਿਸ਼ਾਨਬੱਧ ਹੁੰਦੇ ਹਨ।';
+
+  @override
+  String get csvImpExDate => '2026-11-28 ਜਾਂ 28/11/2026';
+
+  @override
+  String get csvImpExType => 'expense, income ਜਾਂ transfer';
+
+  @override
+  String get csvImpExTags => 'ਟੈਗ | ਨਾਲ ਵੱਖ';
+
+  @override
+  String get csvImpExIds => 'Kuber ਐਕਸਪੋਰਟ ਵਿੱਚ ਵਰਤਿਆ';
+
+  @override
+  String get csvImpPageTitle => 'CSV ਤੋਂ ਇੰਪੋਰਟ';
+
+  @override
+  String get csvImpPreviewTitle => 'ਇੰਪੋਰਟ ਪ੍ਰੀਵਿਊ';
+
+  @override
+  String csvImpNothingSaved(String size) {
+    return '$size · ਹਾਲੇ ਕੁਝ ਸੇਵ ਨਹੀਂ ਹੋਇਆ';
+  }
+
+  @override
+  String get csvImpGuessOne =>
+      '1 ਖਾਤੇ ਦੀ ਕਿਸਮ ਨਾਮ ਤੋਂ ਅੰਦਾਜ਼ੇ ਨਾਲ ਤੈਅ ਹੋਈ। ਇੰਪੋਰਟ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ ਲਓ।';
+
+  @override
+  String csvImpGuessMany(String n) {
+    return '$n ਖਾਤਿਆਂ ਦੀਆਂ ਕਿਸਮਾਂ ਨਾਮ ਤੋਂ ਅੰਦਾਜ਼ੇ ਨਾਲ ਤੈਅ ਹੋਈਆਂ। ਇੰਪੋਰਟ ਤੋਂ ਪਹਿਲਾਂ ਜਾਂਚ ਲਓ।';
+  }
+
+  @override
+  String get csvImpSummary => 'ਸਾਰ';
+
+  @override
+  String get csvImpRowsFound => 'ਮਿਲੀਆਂ ਕਤਾਰਾਂ';
+
+  @override
+  String get csvImpDateRange => 'ਤਾਰੀਖ਼ ਦੀ ਸੀਮਾ';
+
+  @override
+  String csvImpNExpenses(String n) {
+    return '$n ਖਰਚੇ';
+  }
+
+  @override
+  String csvImpNIncome(String n) {
+    return '$n ਆਮਦਨ';
+  }
+
+  @override
+  String csvImpNTransfers(String n) {
+    return '$n ਟ੍ਰਾਂਸਫਰ';
+  }
+
+  @override
+  String get csvImpDuplicates => 'ਸੰਭਾਵਿਤ ਡੁਪਲੀਕੇਟ';
+
+  @override
+  String get csvImpCategories => 'ਸ਼੍ਰੇਣੀਆਂ';
+
+  @override
+  String get csvImpTags => 'ਟੈਗ';
+
+  @override
+  String csvImpNExisting(String n) {
+    return '$n ਮੌਜੂਦ';
+  }
+
+  @override
+  String csvImpNNew(String n) {
+    return '$n ਨਵੇਂ';
+  }
+
+  @override
+  String get csvImpNone => 'ਕੋਈ ਨਹੀਂ';
+
+  @override
+  String get csvImpSkipDup => 'ਸੰਭਾਵਿਤ ਡੁਪਲੀਕੇਟ ਛੱਡੋ';
+
+  @override
+  String get csvImpSkipDupSub => 'ਸੇਵ ਕੀਤੇ ਵਾਂਗ ਹੀ ਤਾਰੀਖ਼, ਰਕਮ ਅਤੇ ਖਾਤਾ';
+
+  @override
+  String csvImpAccountsHeader(String n) {
+    return 'ਫ਼ਾਈਲ ਦੇ ਖਾਤੇ · $n';
+  }
+
+  @override
+  String get csvImpAccountsHint =>
+      'ਕਿਸਮ ਬਦਲਣ ਜਾਂ ਆਪਣਾ ਮੌਜੂਦਾ ਖਾਤਾ ਵਰਤਣ ਲਈ ਕਿਸੇ ਉੱਤੇ ਟੈਪ ਕਰੋ।';
+
+  @override
+  String get csvImpNewAccount => 'ਨਵਾਂ ਖਾਤਾ';
+
+  @override
+  String csvImpMatches(String account) {
+    return '$account ਨਾਲ ਮੇਲ';
+  }
+
+  @override
+  String csvImpAccountSub(String rows, String state, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$rows rows · $state',
+      one: '1 row · $state',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpGuessedPill => 'ਅੰਦਾਜ਼ਾ, ਜਾਂਚੋ';
+
+  @override
+  String get csvImpExistingPill => 'ਮੌਜੂਦਾ';
+
+  @override
+  String csvImpNewCategories(String n) {
+    return 'ਨਵੀਆਂ ਸ਼੍ਰੇਣੀਆਂ · $n';
+  }
+
+  @override
+  String csvImpImportN(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $n rows',
+      one: 'Import 1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpFromFile => 'ਫ਼ਾਈਲ ਤੋਂ';
+
+  @override
+  String get csvImpType => 'ਕਿਸਮ';
+
+  @override
+  String get csvImpAddAs => 'ਇਸ ਤਰ੍ਹਾਂ ਜੋੜੋ';
+
+  @override
+  String get csvImpANew => 'ਇੱਕ ਨਵਾਂ ਖਾਤਾ';
+
+  @override
+  String csvImpKuberCreates(String name) {
+    return 'Kuber \"$name\" ਬਣਾਏਗਾ';
+  }
+
+  @override
+  String get csvImpAnExisting => 'ਮੇਰਾ ਮੌਜੂਦਾ ਖਾਤਾ';
+
+  @override
+  String get csvImpPickBelow => 'ਹੇਠਾਂ ਤੋਂ ਚੁਣੋ';
+
+  @override
+  String get csvImpRowsGoBelow => 'ਕਤਾਰਾਂ ਹੇਠਲੇ ਖਾਤੇ ਵਿੱਚ ਜਾਣਗੀਆਂ';
+
+  @override
+  String get csvImpYourAccounts => 'ਤੁਹਾਡੇ ਖਾਤੇ';
+
+  @override
+  String csvImpGuessNote(String word) {
+    return 'ਨਾਮ ਵਿੱਚ \"$word\" ਵੇਖ ਕੇ ਅੰਦਾਜ਼ਾ ਲਾਇਆ। ਫ਼ਾਈਲ ਵਿੱਚ account_type ਕਾਲਮ ਨਹੀਂ ਹੈ।';
+  }
+
+  @override
+  String csvImpGuessNoteBad(String word) {
+    return 'ਨਾਮ ਵਿੱਚ \"$word\" ਵੇਖ ਕੇ ਅੰਦਾਜ਼ਾ ਲਾਇਆ। account_type ਦਾ ਮੁੱਲ ਪਛਾਣਿਆ ਨਹੀਂ ਗਿਆ।';
+  }
+
+  @override
+  String get csvImpGuessNoteBank =>
+      'ਨਾਮ ਤੋਂ ਹੋਰ ਕੁਝ ਪਤਾ ਨਹੀਂ ਲੱਗਾ, ਇਸ ਲਈ Kuber ਨੇ ਬੈਂਕ ਖਾਤਾ ਮੰਨ ਲਿਆ।';
+
+  @override
+  String csvImpNRows(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows',
+      one: '1 row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpImporting => 'ਇੰਪੋਰਟ ਹੋ ਰਿਹਾ ਹੈ';
+
+  @override
+  String csvImpNOfTotal(String n, String total) {
+    return '$total ਵਿੱਚੋਂ $n';
+  }
+
+  @override
+  String csvImpSecondsLeft(String s) {
+    return 'ਲਗਭਗ $s ਸਕਿੰਟ ਬਾਕੀ';
+  }
+
+  @override
+  String get csvImpFewSeconds => 'ਕੁਝ ਸਕਿੰਟ ਬਾਕੀ';
+
+  @override
+  String get csvImpImported => 'ਇੰਪੋਰਟ ਹੋਏ';
+
+  @override
+  String get csvImpSkippedDup => 'ਡੁਪਲੀਕੇਟ ਹੋਣ ਕਰਕੇ ਛੱਡੇ';
+
+  @override
+  String get csvImpFailed => 'ਅਸਫਲ';
+
+  @override
+  String get csvImpFailedSoFar => 'ਹੁਣ ਤੱਕ ਅਸਫਲ';
+
+  @override
+  String get csvImpKeepOpen =>
+      'ਇਹ ਪੂਰਾ ਹੋਣ ਤੱਕ Kuber ਖੁੱਲ੍ਹਾ ਰੱਖੋ। ਬਾਹਰ ਗਏ ਤਾਂ ਇੰਪੋਰਟ ਰੁਕ ਜਾਵੇਗਾ ਅਤੇ ਵਾਪਸ ਆਉਣ ਤੇ ਫਿਰ ਚੱਲੇਗਾ।';
+
+  @override
+  String get csvImpStop => 'ਇੰਪੋਰਟ ਰੋਕੋ';
+
+  @override
+  String get csvImpStopTitle => 'ਇੰਪੋਰਟ ਰੋਕਣਾ ਹੈ?';
+
+  @override
+  String csvImpStopBody(String n, String m, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$n rows are already imported and stay. The other $m are not imported.',
+      one:
+          '1 row is already imported and stays. The other $m are not imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpStopBodyAtomic =>
+      'ਰੋਕਣ ਤੇ ਪੂਰਾ ਇੰਪੋਰਟ ਰੱਦ ਹੋ ਜਾਵੇਗਾ। ਕੁਝ ਮਿਟੇਗਾ ਨਹੀਂ ਅਤੇ ਕੁਝ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਵੇਗਾ।';
+
+  @override
+  String get csvImpKeepGoing => 'ਜਾਰੀ ਰੱਖੋ';
+
+  @override
+  String get csvImpStopBtn => 'ਰੋਕੋ';
+
+  @override
+  String get csvImpResultTitle => 'ਇੰਪੋਰਟ ਨਤੀਜਾ';
+
+  @override
+  String get csvImpFinished => 'ਇੰਪੋਰਟ ਪੂਰਾ ਹੋਇਆ';
+
+  @override
+  String get csvImpAllImported => 'ਹਰ ਕਤਾਰ ਇੰਪੋਰਟ ਹੋ ਗਈ।';
+
+  @override
+  String csvImpSomeFailed(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$n rows could not be imported. Download them, fix them and import only those.',
+      one:
+          '1 row could not be imported. Download it, fix it and import only that row.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpOneFailed =>
+      '1 ਕਤਾਰ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋ ਸਕੀ। ਉਸਨੂੰ ਡਾਊਨਲੋਡ ਕਰੋ, ਠੀਕ ਕਰੋ ਅਤੇ ਸਿਰਫ਼ ਉਹੀ ਇੰਪੋਰਟ ਕਰੋ।';
+
+  @override
+  String get csvImpNothingImported => 'ਕੁਝ ਵੀ ਇੰਪੋਰਟ ਨਹੀਂ ਹੋਇਆ';
+
+  @override
+  String get csvImpAllFailedBody =>
+      'ਹਰ ਕਤਾਰ ਵਿੱਚ ਕੋਈ ਸਮੱਸਿਆ ਸੀ। ਫ਼ਾਈਲ ਵਿੱਚ ਠੀਕ ਕਰਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get csvImpStopped => 'ਇੰਪੋਰਟ ਰੋਕ ਦਿੱਤਾ ਗਿਆ';
+
+  @override
+  String csvImpStoppedBody(String n, String m, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows were imported before you stopped. $m were not imported.',
+      one: '1 row was imported before you stopped. $m were not imported.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpWhyFailed => 'ਕਤਾਰਾਂ ਕਿਉਂ ਅਸਫਲ ਹੋਈਆਂ';
+
+  @override
+  String csvImpGDate(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: date not recognised',
+      one: '1 row: date not recognised',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGAmount(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: amount missing or not a number',
+      one: '1 row: amount missing or not a number',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGType(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: type is not expense, income or transfer',
+      one: '1 row: type is not expense, income or transfer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGTransfer(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: transfer is missing an account',
+      one: '1 row: transfer is missing an account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGAccountType(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: account type not recognised',
+      one: '1 row: account type not recognised',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csvImpGLayout(String n, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$n rows: file uses a different column layout',
+      one: '1 row: file uses a different column layout',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csvImpHDate => '2026-11-28 ਜਾਂ 28/11/2026 ਵਰਗੀ ਤਾਰੀਖ਼ ਲਿਖੋ';
+
+  @override
+  String get csvImpHAmount => 'ਸਿਰਫ਼ ਅੰਕ ਲਿਖੋ, ਜਿਵੇਂ 1240.50';
+
+  @override
+  String get csvImpHType => 'ਇਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਲਿਖੋ: expense, income, transfer';
+
+  @override
+  String get csvImpHTransfer => 'from_account ਅਤੇ to_account ਭਰੋ';
+
+  @override
+  String get csvImpHAccountType =>
+      'bank, cash, wallet, credit_card ਜਾਂ overdraft ਲਿਖੋ';
+
+  @override
+  String csvImpHLayout(String cols) {
+    return 'ਮਿਲੇ ਕਾਲਮ: $cols';
+  }
+
+  @override
+  String get csvImpDownloadFailed => 'ਅਸਫਲ ਕਤਾਰਾਂ ਡਾਊਨਲੋਡ ਕਰੋ';
+
+  @override
+  String get csvImpDownloadFailedSub =>
+      'ਮੂਲ ਕਾਲਮਾਂ ਅਤੇ failure_reason ਕਾਲਮ ਸਮੇਤ ਇੱਕ CSV ਸੇਵ ਹੁੰਦੀ ਹੈ। ਉਨ੍ਹਾਂ ਨੂੰ ਠੀਕ ਕਰੋ ਅਤੇ ਉਹ ਫ਼ਾਈਲ ਇੰਪੋਰਟ ਕਰੋ; ਸਿਰਫ਼ ਉਹੀ ਕਤਾਰਾਂ ਆਉਣਗੀਆਂ।';
+
+  @override
+  String get csvImpSaved => 'kuber_failed_rows.csv ਸੇਵ ਹੋ ਗਈ';
+
+  @override
+  String get csvImpGoHistory => 'ਹਿਸਟਰੀ ਤੇ ਜਾਓ';
+
+  @override
+  String get csvImpChooseAnother => 'ਹੋਰ ਫ਼ਾਈਲ ਚੁਣੋ';
+
+  @override
+  String get csvImpFailedOverline => 'ਅਸਫਲ';
+
+  @override
+  String get csvImpGuessedOverline => 'ਇੰਪੋਰਟ ਹੋਇਆ, ਕਿਸਮ ਅੰਦਾਜ਼ੇ ਨਾਲ';
+
+  @override
+  String csvImpRowN(String n) {
+    return 'ਕਤਾਰ $n';
+  }
+
+  @override
+  String csvImpAndMore(String n) {
+    return 'ਅਤੇ $n ਹੋਰ';
+  }
+
+  @override
+  String get csvImpNotCsv => 'ਇਹ CSV ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ';
+
+  @override
+  String csvImpNotCsvBody(String file) {
+    return '\"$file\" CSV ਫ਼ਾਈਲ ਨਹੀਂ ਹੈ। ਆਪਣਾ ਡਾਟਾ CSV (ਕਾਮੇ ਨਾਲ ਵੱਖ) ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ ਅਤੇ ਉਹ ਫ਼ਾਈਲ ਚੁਣੋ।';
+  }
+
+  @override
+  String get csvImpEmptyTitle => 'ਇਸ ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਕਤਾਰ ਨਹੀਂ ਹੈ';
+
+  @override
+  String csvImpEmptyBody(String file) {
+    return '\"$file\" ਵਿੱਚ ਕਾਲਮਾਂ ਦੇ ਨਾਮ ਹਨ ਪਰ ਹੇਠਾਂ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ।';
+  }
+
+  @override
+  String get csvImpMissingTitle => 'ਇੱਕ ਲੋੜੀਂਦਾ ਕਾਲਮ ਨਹੀਂ ਹੈ';
+
+  @override
+  String csvImpMissingBody(String file, String column) {
+    return '\"$file\" ਵਿੱਚ $column ਕਾਲਮ ਨਹੀਂ ਹੈ। Kuber ਨੂੰ date, amount ਅਤੇ type ਚਾਹੀਦੇ ਹਨ; ਬਾਕੀ ਚੋਣਵੇਂ ਹਨ।';
+  }
+
+  @override
+  String get csvImpFound => 'ਮਿਲਿਆ';
+
+  @override
+  String get csvImpMissing => 'ਨਹੀਂ ਹੈ';
+
+  @override
+  String get scVoiceAddTitle => 'ਆਵਾਜ਼ ਨਾਲ ਜੋੜੋ';
+
+  @override
+  String get scVoiceAddSub => 'ਬੋਲੋ, ਬਾਕੀ Kuber ਭਰ ਦੇਵੇਗਾ';
+
+  @override
+  String get scNew => 'ਨਵਾਂ';
+
+  @override
+  String get scAlwaysHere => 'ਹਮੇਸ਼ਾ ਇੱਥੇ';
+
+  @override
+  String get scAlwaysHereSub => 'ਹਮੇਸ਼ਾ ਇੱਥੇ, ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ';
+
+  @override
+  String scYourActions(String n) {
+    return 'ਤੁਹਾਡੀਆਂ ਕਾਰਵਾਈਆਂ · 8 ਵਿੱਚੋਂ $n';
+  }
+
+  @override
+  String get scAddMenuHint =>
+      'ਇਹ ਮੀਨੂ ਖੋਲ੍ਹਣ ਲਈ + ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ। ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਖਿੱਚੋ।';
+
+  @override
+  String csvImpRange(String from, String to) {
+    return '$from ਤੋਂ $to';
+  }
+
+  @override
+  String get wdgNameAsk => 'ਕੁਬੇਰ ਨੂੰ ਪੁੱਛੋ ਬਾਰ';
+
+  @override
+  String get wdgNameVoice => 'ਆਵਾਜ਼ ਨਾਲ ਜੋੜੋ';
+
+  @override
+  String get wdgNameQadd => 'ਤੁਰੰਤ ਜੋੜੋ';
+
+  @override
+  String get wdgNameToday => 'ਅੱਜ ਦਾ ਖਰਚ';
+
+  @override
+  String get wdgNameLedger => 'ਉਧਾਰ ਦਿੱਤਾ ਤੇ ਲਿਆ';
+
+  @override
+  String get wdgNameCal => 'ਖਰਚ ਕੈਲੰਡਰ';
+
+  @override
+  String get wdgAskHint => 'ਕੁਬੇਰ ਨੂੰ ਆਪਣੇ ਪੈਸਿਆਂ ਬਾਰੇ ਪੁੱਛੋ';
+
+  @override
+  String get wdgTodayTitle => 'ਅੱਜ ਖਰਚ ਕੀਤਾ';
+
+  @override
+  String get wdgTodayNothing => 'ਅੱਜ ਹਾਲੇ ਕੁਝ ਨਹੀਂ';
+
+  @override
+  String wdgTodayWeek(String amount) {
+    return 'ਹਫ਼ਤਾ $amount';
+  }
+
+  @override
+  String wdgTodayLeft(String amount) {
+    return 'ਇਸ ਹਫ਼ਤੇ $amount ਬਾਕੀ';
+  }
+
+  @override
+  String get wdgLedgerGet => 'ਤੁਹਾਨੂੰ ਵਾਪਸ ਮਿਲੇਗਾ';
+
+  @override
+  String get wdgLedgerOwe => 'ਤੁਹਾਨੂੰ ਦੇਣਾ ਹੈ';
+
+  @override
+  String wdgLedgerNext(String name) {
+    return 'ਅਗਲਾ: $name';
+  }
+
+  @override
+  String get wdgLedgerEmpty => 'ਉਧਾਰ ਦਿੱਤੇ ਜਾਂ ਲਏ ਪੈਸੇ ਇੱਥੇ ਟ੍ਰੈਕ ਕਰੋ';
+
+  @override
+  String get wdgCalLess => 'ਘੱਟ';
+
+  @override
+  String get wdgCalMore => 'ਵੱਧ';
+
+  @override
+  String get wdgCalEmpty => 'ਖਰਚ ਕਰਦਿਆਂ ਦਿਨ ਭਰਦੇ ਜਾਣਗੇ';
+
+  @override
+  String get wdgDescAsk =>
+      'ਸਰਚ ਬਾਰ ਵਰਗਾ ਦਿਸਦਾ ਹੈ; ਕੀਬੋਰਡ ਨਾਲ ਕੁਬੇਰ ਨੂੰ ਪੁੱਛੋ ਖੋਲ੍ਹਦਾ ਹੈ';
+
+  @override
+  String get wdgDescVoice => 'ਸਿੱਧਾ ਆਵਾਜ਼ ਨਾਲ ਜੋੜਨਾ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ';
+
+  @override
+  String get wdgDescQadd => 'ਲੈਣ-ਦੇਣ ਜੋੜੋ ਖੋਲ੍ਹਦਾ ਹੈ';
+
+  @override
+  String get wdgDescToday => 'ਅੱਜ ਤੇ ਇਸ ਹਫ਼ਤੇ ਦਾ ਖਰਚ, ਨਾਲ ਬਾਕੀ ਬਜਟ';
+
+  @override
+  String get wdgDescLedger =>
+      'ਤੁਹਾਨੂੰ ਕੀ ਵਾਪਸ ਮਿਲੇਗਾ, ਕੀ ਦੇਣਾ ਹੈ, ਅਤੇ ਅਗਲੀ ਤਾਰੀਖ਼';
+
+  @override
+  String get wdgDescCal => 'ਇਸ ਮਹੀਨੇ ਦੇ ਦਿਨ, ਖਰਚ ਅਨੁਸਾਰ ਰੰਗੇ';
+
+  @override
+  String get wdgGalTitle => 'ਹੋਮ ਸਕ੍ਰੀਨ ਵਿਜੇਟ';
+
+  @override
+  String wdgGalSub(String n) {
+    return '$n ਵਿਜੇਟ, ਸਭ ਮੁਫ਼ਤ। ਆਕਾਰ ਬਦਲਣ ਜਾਂ ਸੈਟਿੰਗਾਂ ਬਦਲਣ ਲਈ ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਵਿਜੇਟ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ।';
+  }
+
+  @override
+  String get wdgGalAll => 'ਸਭ';
+
+  @override
+  String get wdgGalGlance => 'ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ';
+
+  @override
+  String get wdgGalLists => 'ਸੂਚੀਆਂ';
+
+  @override
+  String get wdgGalCharts => 'ਚਾਰਟ';
+
+  @override
+  String get wdgGalShortcuts => 'ਸ਼ਾਰਟਕੱਟ';
+
+  @override
+  String get wdgGalNew => 'ਨਵਾਂ';
+
+  @override
+  String get wdgGalSizes => 'ਆਕਾਰ';
+
+  @override
+  String get wdgGalAddHome => 'ਹੋਮ ਸਕ੍ਰੀਨ \'ਤੇ ਜੋੜੋ';
+
+  @override
+  String get wdgGalNote => 'ਜੋੜਨ ਵੇਲੇ ਸੈਟਿੰਗਾਂ: ਰੰਗ, ਪਿਛੋਕੜ ਅਤੇ ਰਕਮ ਲੁਕਾਉਣਾ।';
+
+  @override
+  String get wdgGalFallbackTitle => 'ਆਪਣੀ ਹੋਮ ਸਕ੍ਰੀਨ ਤੋਂ ਜੋੜੋ';
+
+  @override
+  String get wdgGalFallbackBody =>
+      'ਤੁਹਾਡਾ ਲਾਂਚਰ ਸਿੱਧਾ ਵਿਜੇਟ ਜੋੜਨ ਨੂੰ ਸਹਿਯੋਗ ਨਹੀਂ ਦਿੰਦਾ। ਹੋਮ ਸਕ੍ਰੀਨ ਦੀ ਖਾਲੀ ਥਾਂ ਨੂੰ ਦੇਰ ਤੱਕ ਦਬਾਓ, ਵਿਜੇਟ \'ਤੇ ਟੈਪ ਕਰੋ ਅਤੇ ਸੂਚੀ ਵਿੱਚ ਕੁਬੇਰ ਲੱਭੋ।';
+
+  @override
+  String get wdgDescNet => 'ਇਸ ਮਹੀਨੇ ਦਾ ਸ਼ੁੱਧ, ਆਮਦਨ ਅਤੇ ਖਰਚ';
+
+  @override
+  String get wdgDescAccount => 'ਇੱਕ ਖਾਤੇ ਦਾ ਬੈਲੰਸ';
+
+  @override
+  String get wdgDescSms => 'ਦੇਖਣ ਲਈ ਬੈਂਕ ਸੁਨੇਹੇ';
+
+  @override
+  String get wdgDescEvents => 'ਅਗਲੇ 30 ਦਿਨਾਂ ਦੇ EMI, SIP, ਰੀਮਾਈਂਡਰ ਆਦਿ';
+
+  @override
+  String get wdgDescRecent => 'ਤੁਹਾਡੇ ਤਾਜ਼ਾ ਲੈਣ-ਦੇਣ';
+
+  @override
+  String get wdgDescQuick => 'ਤੁਹਾਡੇ ਚੁਣੇ 8 ਤੱਕ ਬਟਨ';
+
+  @override
+  String get wdgDescTrends => '7D, 4W ਅਤੇ 6M ਨਾਲ ਖਰਚ ਦਾ ਰੁਝਾਨ';
+
+  @override
+  String get wdgDescDonut => 'ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਇਸ ਮਹੀਨੇ ਦਾ ਖਰਚ';
+
+  @override
+  String get wdgDescBudget => 'ਮੁੱਖ ਬਜਟ ਅਤੇ ਸੀਮਾ ਤੋਂ ਦੂਰੀ';
+
+  @override
+  String get wdgDescNotes => 'ਹਾਲੀਆ ਨੋਟ ਅਤੇ ਨੋਟ ਜੋੜੋ';
+
+  @override
+  String get proCardExplore => 'Pro ਫੀਚਰ ਦੇਖੋ';
+
+  @override
+  String get shakeTitle => 'ਹਿਲਾ ਕੇ ਜੋੜੋ';
+
+  @override
+  String get shakeSub => 'ਲੈਣ-ਦੇਣ ਜੋੜਨ ਲਈ ਫ਼ੋਨ ਹਿਲਾਓ';
+
+  @override
+  String get shakeKw => 'ਹਿਲਾਉਣਾ ਸ਼ੇਕ ਲੈਣ-ਦੇਣ ਜੋੜੋ ਮੋਸ਼ਨ ਸੈਂਸਰ';
+
+  @override
+  String get shakePermTitle => 'ਮੋਸ਼ਨ ਸੈਂਸਰ';
+
+  @override
+  String get shakePermDesc =>
+      'ਕਿਸੇ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ। ਸਿਰਫ਼ ਕੁਬੇਰ ਖੁੱਲ੍ਹਾ ਹੋਣ ਅਤੇ ਹਿਲਾ ਕੇ ਜੋੜੋ ਚਾਲੂ ਹੋਣ ਵੇਲੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਵੀ ਰਿਕਾਰਡ ਜਾਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ।';
+
+  @override
+  String get shakeOn => 'ਚਾਲੂ';
+
+  @override
+  String get shakeOff => 'ਬੰਦ';
+
+  @override
+  String get addSetFieldsLabel => 'Kuber ਇਹ ਖੇਤਰ ਭਰਦਾ ਹੈ';
 }

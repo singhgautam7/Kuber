@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 1 dp rule, tinted with the outline colour. -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_dv"
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:importantForAccessibility="no"
+    android:scaleType="fitXY"
+    android:src="@drawable/w_pill" />

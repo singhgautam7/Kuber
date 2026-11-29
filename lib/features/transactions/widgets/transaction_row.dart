@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +19,8 @@ import '../../history/providers/selection_provider.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../../sms_import/widgets/sms_badge.dart';
 import '../data/transaction.dart';
+import '../helpers/transaction_display.dart';
+import 'linked/linked_source.dart';
 
 /// State layer inset inside a row (concentric with the 20 dp day card).
 const double _kRowInset = 4;
@@ -362,6 +366,18 @@ class TransactionRow extends ConsumerWidget {
     }
 
     final isIncome = transaction.type == 'income';
+    final linked = linkedKindOf(transaction) != null;
+
+    // The optional name (v7.1.0): empty falls back to the category, the
+    // transfer's accounts, or Expense / Income. Fields the row already has.
+    String nameFor(String? categoryName) => txnDisplayName(
+      transaction,
+      categoryName: categoryName,
+      fromAccountName: fromName,
+      toAccountName: toName,
+      expenseLabel: context.l10n.txnFallbackExpense,
+      incomeLabel: context.l10n.txnFallbackIncome,
+    );
 
     // Adjustment-specific styling
     final IconData iconData;
@@ -375,14 +391,14 @@ class TransactionRow extends ConsumerWidget {
       // Loan money reaching an account: its own look, not a correction.
       iconData = Icons.south_west_rounded;
       iconColor = cs.primary;
-      displayName = transaction.name;
+      displayName = nameFor(null);
       subtitle = account?.name ?? context.l10n.unknownLabel;
       amountColor = context.kuberMoney.income;
       amountPrefix = '+';
     } else if (isAdjustment) {
       iconData = Icons.account_balance_rounded;
       iconColor = cs.onSurfaceVariant;
-      displayName = transaction.name;
+      displayName = nameFor(null);
       subtitle = context.l10n.accountCorrectionSubtitle;
       // Income (+) adjustments read green like any other inflow; expense stays
       // neutral.
@@ -391,8 +407,7 @@ class TransactionRow extends ConsumerWidget {
     } else if (isTransfer) {
       iconData = Icons.swap_horiz_rounded;
       iconColor = cs.onSurfaceVariant;
-      displayName =
-          '${fromName ?? context.l10n.unknownLabel} → ${toName ?? context.l10n.unknownLabel}';
+      displayName = nameFor(null);
       subtitle =
           '${context.l10n.transferLabel} · ${toName ?? context.l10n.unknownLabel}';
       amountColor = cs.onSurface;
@@ -404,7 +419,7 @@ class TransactionRow extends ConsumerWidget {
       iconColor = category != null
           ? harmonizeCategory(context, Color(category!.colorValue))
           : cs.primary;
-      displayName = transaction.name;
+      displayName = nameFor(category?.name);
       subtitle =
           '${category?.name ?? context.l10n.unknownLabel} · ${account?.name ?? context.l10n.unknownLabel}';
       amountColor = isIncome
@@ -602,13 +617,33 @@ class TransactionRow extends ConsumerWidget {
                     ),
                     style: textTheme.titleMedium?.copyWith(color: amountColor),
                   ),
-                  Text(
-                    DateFormatter.time(transaction.createdAt),
-                    style: textTheme.bodySmall?.copyWith(
-                      color: isSelected
-                          ? cs.onSecondaryContainer
-                          : cs.onSurfaceVariant,
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Linked to a loan, ledger entry or investment: field
+                      // check only, no lookup per row.
+                      if (linked) ...[
+                        Semantics(
+                          label: context.l10n.linkedRowLabel,
+                          child: Icon(
+                            Icons.link_rounded,
+                            size: 14,
+                            color: isSelected
+                                ? cs.onSecondaryContainer
+                                : cs.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                      ],
+                      Text(
+                        DateFormatter.time(transaction.createdAt),
+                        style: textTheme.bodySmall?.copyWith(
+                          color: isSelected
+                              ? cs.onSecondaryContainer
+                              : cs.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -620,6 +655,15 @@ class TransactionRow extends ConsumerWidget {
         ),
       ),
     );
+
+    if (swipeMode == SwipeMode.performActions && !ghost && linked) {
+      return _LinkedSwipeRow(
+        transaction: transaction,
+        onEdit: onEdit,
+        onDelete: onDelete,
+        child: content,
+      );
+    }
 
     if (swipeMode == SwipeMode.performActions && !ghost) {
       return Dismissible(
@@ -651,5 +695,93 @@ class TransactionRow extends ConsumerWidget {
     }
 
     return content;
+  }
+}
+
+/// Swipe on a row owned by a loan, ledger entry or investment. Edit swipes as
+/// usual. Delete swipe: the row follows the finger with resistance (at most
+/// 64 dp; none at Motion off), a lock shows behind it, it springs back and a
+/// snackbar says where to change it. A row whose source no longer exists
+/// deletes like any other.
+class _LinkedSwipeRow extends ConsumerStatefulWidget {
+  const _LinkedSwipeRow({
+    required this.transaction,
+    required this.onEdit,
+    required this.onDelete,
+    required this.child,
+  });
+  final Transaction transaction;
+  final VoidCallback onEdit;
+  final VoidCallback onDelete;
+  final Widget child;
+
+  @override
+  ConsumerState<_LinkedSwipeRow> createState() => _LinkedSwipeRowState();
+}
+
+class _LinkedSwipeRowState extends ConsumerState<_LinkedSwipeRow> {
+  static const _maxPull = 64.0;
+  final _pull = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _pull.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final off = KuberMotion.levelOf(context) == MotionLevel.off;
+    final t = widget.transaction;
+    return LayoutBuilder(
+      builder: (context, c) => Dismissible(
+        key: ValueKey(t.id),
+        direction: DismissDirection.horizontal,
+        dismissThresholds: const {DismissDirection.endToStart: .15},
+        onUpdate: (d) {
+          // Dragged distance -> what the row shows: soft stop at 64 dp.
+          final dragged = d.direction == DismissDirection.endToStart
+              ? d.progress * c.maxWidth
+              : 0.0;
+          _pull.value =
+              off ? dragged : dragged - _maxPull * (1 - math.exp(-dragged / 48));
+        },
+        background: Container(
+          alignment: Alignment.centerLeft,
+          padding: const EdgeInsets.only(left: KuberSpace.xl),
+          color: cs.secondaryContainer,
+          child: Icon(Icons.edit_outlined, color: cs.onSecondaryContainer),
+        ),
+        secondaryBackground: Container(
+          alignment: Alignment.centerRight,
+          padding: const EdgeInsets.only(right: KuberSpace.xl),
+          color: cs.surfaceContainerHighest,
+          child: Icon(Icons.lock_outline_rounded, color: cs.onSurface),
+        ),
+        confirmDismiss: (direction) async {
+          if (direction == DismissDirection.startToEnd) {
+            widget.onEdit();
+            return false;
+          }
+          final lookup = ref.read(linkedLookupProvider);
+          if (!lookup.isLocked(t)) {
+            widget.onDelete();
+            return true;
+          }
+          final info = lookup.infoFor(t).valueOrNull;
+          if (info != null) showLinkedSwipeSnack(context, ref, info);
+          return false;
+        },
+        child: ValueListenableBuilder<double>(
+          valueListenable: _pull,
+          // The Dismissible moves the child by the dragged distance; this
+          // moves it back by what the resistance holds off.
+          builder: (_, pull, child) =>
+              Transform.translate(offset: Offset(pull, 0), child: child),
+          child: widget.child,
+        ),
+      ),
+    );
   }
 }

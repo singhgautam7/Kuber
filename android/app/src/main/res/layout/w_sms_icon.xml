@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SMS badge, 1x1: big icon with a count badge. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_sb"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1">
+    <ImageView android:id="@+id/w_sb_icon" android:layout_width="28dp" android:layout_height="28dp"
+        android:layout_gravity="center" android:importantForAccessibility="no" />
+    <FrameLayout android:id="@+id/w_sb_badge" android:layout_width="wrap_content" android:layout_height="22dp"
+        android:layout_gravity="top|end" android:minWidth="22dp">
+        <ImageView android:id="@+id/w_sb_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_pill" />
+        <TextView android:id="@+id/w_sb_count" style="@style/W.Label" android:layout_width="wrap_content"
+            android:layout_height="match_parent" android:gravity="center" android:minWidth="22dp"
+            android:paddingStart="6dp" android:paddingEnd="6dp" android:maxLines="1" />
+    </FrameLayout>
+</FrameLayout>

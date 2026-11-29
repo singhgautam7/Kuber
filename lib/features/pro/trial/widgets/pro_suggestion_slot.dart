@@ -11,8 +11,8 @@ import 'pro_suggestion_card.dart';
 
 export '../trial_suggestions.dart' show ProSuggestionPlace;
 
-/// One place a trial card can appear. Drop it where the card goes (Home under
-/// the balance card, top of History / Analytics / More). It renders nothing
+/// One place a trial card can appear: top of History / Analytics / More. Home
+/// shows the trial card through the Home suggestion system instead. It renders nothing
 /// (SizedBox.shrink) for Pro users, outside a trial, or when no rule allows a
 /// card: at most one card per screen and one new card per day.
 class ProSuggestionSlot extends ConsumerStatefulWidget {
@@ -62,7 +62,8 @@ class _ProSuggestionSlotState extends ConsumerState<ProSuggestionSlot> {
       child: Padding(
         padding: const EdgeInsets.only(bottom: KuberSpace.md),
         child: switch (shown) {
-          SlotReminder(:final last) => TrialReminderCard(last: last),
+          // The reminder is a Home suggestion (SgType.proTrialReminder).
+          SlotReminder() => const SizedBox.shrink(),
           SlotSuggestion(:final feature) => ProSuggestionCard(feature: feature),
         },
       ),

@@ -1,4 +1,6 @@
 import '../../transactions/helpers/transaction_filters.dart';
+import '../../transactions/data/transaction.dart';
+import '../../transactions/helpers/transaction_display.dart';
 import '../models/handler_result.dart';
 import '../models/query_context.dart';
 import '../models/thinking_info.dart';
@@ -40,7 +42,7 @@ class BiggestExpenseHandler extends QueryHandler {
     final top = expenses.first;
     return HandlerResult(
       text:
-          'Your biggest expense is "${top.name}" (${ctx.money(top.amount)}) on ${ctx.fmtDate(top.createdAt)}.',
+          'Your biggest expense is "${_name(ctx, top)}" (${ctx.money(top.amount)}) on ${ctx.fmtDate(top.createdAt)}.',
       thinking: ThinkingInfo(
         dateFilter: 'All time',
         scanned: const ['Transactions'],
@@ -48,9 +50,16 @@ class BiggestExpenseHandler extends QueryHandler {
           intentStep('largest expense', 'all time'),
           scannedStep(ctx.txns.length, 'transactions'),
           resultStep(
-              '**${top.name}** is the largest at **${ctx.money(top.amount)}**.'),
+              '**${_name(ctx, top)}** is the largest at **${ctx.money(top.amount)}**.'),
         ],
       ),
     );
   }
+}
+
+String _name(QueryContext ctx, Transaction t) {
+  final catId = int.tryParse(t.categoryId);
+  final cat = ctx.categories.where((c) => c.id == catId).firstOrNull;
+  return txnDisplayName(t,
+      categoryName: cat?.name, expenseLabel: 'Expense', incomeLabel: 'Income');
 }

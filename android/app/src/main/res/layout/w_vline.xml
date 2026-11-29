@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Legend line: dot, label, optional value. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+    <ImageView android:id="@+id/w_v_dot" android:layout_width="8dp" android:layout_height="8dp"
+        android:importantForAccessibility="no" android:src="@drawable/w_pill" />
+    <TextView android:id="@+id/w_v_label" style="@style/W.Body" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1"
+        android:ellipsize="end" android:maxLines="1" />
+    <TextView android:id="@+id/w_v_value" style="@style/W.Title" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp" android:maxLines="1" />
+</LinearLayout>

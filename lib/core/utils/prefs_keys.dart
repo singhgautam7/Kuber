@@ -191,4 +191,18 @@ class PrefsKeys {
   // v7.0.0-c: FloatingHeaderMode index (0 always, 1 scrollUp, 2 scrollStop,
   // 3 off).
   static const floatingHeader = 'kuber_floating_header';
+
+  // v7.1.0 Configure add transaction (read once at boot, AddTxnPrefs).
+  static const autofillAmount = 'kuber_autofill_amount';
+  static const autofillCategory = 'kuber_autofill_category';
+  static const autofillAccount = 'kuber_autofill_account';
+  static const autofillNote = 'kuber_autofill_note';
+  static const autofillTags = 'kuber_autofill_tags';
+  static const quickAmountsVisible = 'kuber_quick_amounts_visible';
+  static const quickAmounts = 'kuber_quick_amounts'; // signed ints as strings
+
+  // v7.1.0: the one-time "New" badge on Voice add in the + menu.
+  static const voiceAddBadgeSeen = 'kuber_voice_add_badge_seen';
+  // Shake to add transaction (Android, default off). Read once at boot.
+  static const shakeToAdd = 'kuber_shake_to_add';
 }

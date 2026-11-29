@@ -158,6 +158,13 @@ const List<ShortcutMeta> _kSignatureShortcuts = [
     section: ShortcutSection.kuberSpecific,
   ),
   ShortcutMeta(
+    id: 'data',
+    label: 'Data',
+    icon: Icons.storage_rounded,
+    route: '/more/data',
+    section: ShortcutSection.kuberSpecific,
+  ),
+  ShortcutMeta(
     id: 'upcoming_events',
     label: 'Upcoming Events',
     shortLabel: 'Events',

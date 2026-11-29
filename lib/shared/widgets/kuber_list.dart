@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
 import 'app_button.dart';
+import 'kuber_ink_well.dart';
 
 /// Section header (components/cards-lists.md): labelMedium caps, 0.8 tracking,
 /// onSurfaceVariant, 8 above the content, optional trailing slot.
@@ -145,8 +146,9 @@ class KuberCard extends StatelessWidget {
         color: color ?? cs.surfaceContainer,
         shape: shape,
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
+          borderRadius: KuberShape.cardR,
           child: Padding(padding: pad, child: child),
         ),
       ),
@@ -334,15 +336,10 @@ class KuberListRow extends StatelessWidget {
       color: selected ? cs.secondaryContainer : null,
       padding: EdgeInsets.all(inset),
       child: tappable
-          ? InkWell(
-              borderRadius: BorderRadius.circular(KuberShape.large),
+          ? KuberInkWell(
+              borderRadius: KuberShape.largeR,
               onTap: onTap,
-              onLongPress: onLongPress == null
-                  ? null
-                  : () {
-                      KuberHaptics.longPress();
-                      onLongPress!();
-                    },
+              onLongPress: onLongPress,
               child: body,
             )
           : body,
@@ -395,10 +392,9 @@ class KuberGroupRow extends StatelessWidget {
     final row = Container(
       constraints: const BoxConstraints(minHeight: KuberSpace.listItem2),
       padding: const EdgeInsets.all(_kRowInset),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(KuberShape.large),
+      child: KuberInkWell(
+        borderRadius: KuberShape.largeR,
         onTap: onTap,
-        overlayColor: kuberPressedLayer(cs),
         child: Padding(
           padding: const EdgeInsets.symmetric(
             horizontal: KuberSpace.lg - _kRowInset,

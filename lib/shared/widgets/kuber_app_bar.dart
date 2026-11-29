@@ -18,8 +18,8 @@ import '../../features/settings/providers/settings_provider.dart';
 import 'app_icon_button.dart';
 import 'kuber_info_bottom_sheet.dart';
 import 'kuber_menu.dart';
-import 'kuber_list.dart';
 import 'kuber_path.dart';
+import 'kuber_ink_well.dart';
 import 'kuber_search_pill.dart';
 
 /// The one header (components/header.md, board 2b).
@@ -245,10 +245,9 @@ class _KuberAppBarState extends ConsumerState<KuberAppBar> {
           child: Semantics(
             button: true,
             hint: AppLocalizations.of(context)!.pathSheetHint,
-            child: InkWell(
+            child: KuberInkWell(
               onTap: () => KuberPath.open(context),
               borderRadius: KuberShape.mediumR,
-              overlayColor: kuberPressedLayer(cs),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(minHeight: 40),
                 child: Padding(

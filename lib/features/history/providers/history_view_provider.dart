@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../categories/providers/category_provider.dart';
 import '../../tags/providers/tag_providers.dart';
 import '../../transactions/providers/transaction_provider.dart';
 import '../utils/filter_utils.dart';
@@ -53,10 +54,19 @@ final historyViewProvider = FutureProvider<HistoryView>((ref) async {
   final transferPairAccountId =
       await ref.watch(transferPairAccountIdsProvider.future);
 
+  final hasQuery = filter.searchQuery?.isNotEmpty ?? false;
+  final categoryNames = hasQuery
+      ? {
+          for (final e in (await ref.watch(categoryMapProvider.future)).entries)
+            e.key.toString(): e.value.name,
+        }
+      : null;
+
   final filtered = applyHistoryFilters(
     transactions,
     filter,
     txnTagsMap: txnTagsMap,
+    categoryNames: categoryNames,
   );
 
   // History only needs income/expense totals here, so sum them directly rather

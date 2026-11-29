@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/utils/insight_helpers.dart';
 import '../../../core/utils/formatters.dart';
 import '../../categories/data/category.dart';
+import '../../transactions/helpers/transaction_display.dart';
 import '../../insights/models/insight.dart';
 import '../../investments/data/investment.dart';
 import '../../ledger/data/ledger.dart';
@@ -537,6 +538,15 @@ class InsightEngine {
     final biggest = recent.reduce((a, b) => a.amount > b.amount ? a : b);
     final ratio = biggest.amount / med;
     if (ratio < 2) return [];
+    final l10n = lookupAppLocalizations(AppLocale.current);
+    final bigCatId = int.tryParse(biggest.categoryId);
+    final bigName = txnDisplayName(
+      biggest,
+      categoryName:
+          categories.firstWhereOrNull((c) => c.id == bigCatId)?.name,
+      expenseLabel: l10n.txnFallbackExpense,
+      incomeLabel: l10n.txnFallbackIncome,
+    );
 
     final (icon, color, label) = _iconForType(
       InsightType.biggestExpense,
@@ -547,7 +557,7 @@ class InsightEngine {
       KuberInsight(
         type: InsightType.biggestExpense,
         message: lookupAppLocalizations(AppLocale.current).biggestExpenseInsight(
-          biggest.name,
+          bigName,
           _moneyWhole(biggest.amount),
           ratio.toStringAsFixed(1),
         ),
@@ -557,7 +567,7 @@ class InsightEngine {
         iconData: icon,
         iconAccent: color,
         typeLabel: label,
-        highlights: [biggest.name, '${ratio.toStringAsFixed(1)}×'],
+        highlights: [bigName, '${ratio.toStringAsFixed(1)}×'],
         highlightIsWarning: true,
       ),
     ];

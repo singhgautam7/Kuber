@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/motion/motion.dart';
+import 'kuber_ink_well.dart';
 import '../../core/theme/app_theme.dart';
 
 /// One row of [showKuberMenu], or a divider.
@@ -152,14 +153,40 @@ Future<T?> showKuberMenu<T>({
             ),
           )
         else
-          PopupMenuItem<T>(
-            value: e.value,
-            height: 0,
-            padding: EdgeInsets.zero,
-            child: _MenuRow<T>(entry: e),
-          ),
+          _MenuItem<T>(entry: e),
     ],
   );
+}
+
+/// A menu item with the shared tap response (pressed layer, 8 dp clip), in
+/// place of PopupMenuItem's default ink. Pops the route with the value.
+class _MenuItem<T> extends PopupMenuEntry<T> {
+  const _MenuItem({super.key, required this.entry});
+
+  final KuberMenuEntry<T> entry;
+
+  @override
+  double get height => 0;
+
+  @override
+  bool represents(T? value) => entry.value == value;
+
+  @override
+  State<_MenuItem<T>> createState() => _MenuItemState<T>();
+}
+
+class _MenuItemState<T> extends State<_MenuItem<T>> {
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        enabled: true,
+        child: KuberInkWell(
+          borderRadius: KuberShape.mediumR,
+          material: true,
+          onTap: () => Navigator.pop<T>(context, widget.entry.value),
+          child: _MenuRow<T>(entry: widget.entry),
+        ),
+      );
 }
 
 class _MenuRow<T> extends StatelessWidget {

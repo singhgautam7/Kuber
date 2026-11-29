@@ -1,3 +1,4 @@
+import '../../features/transactions/providers/add_txn_prefs.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,11 +54,20 @@ class MotionBoot {
   final DeviceClass device;
   final bool haptics;
   final FloatingHeaderMode floatingHeader;
+
+  /// v7.1.0: Configure add transaction and the Voice add badge ride on the
+  /// same boot read, so Add transaction opens without touching storage.
+  final AddTxnPrefs addTxn;
+  final bool voiceAddBadgeSeen;
+  final bool shakeToAdd;
   const MotionBoot({
     this.pref = MotionPreference.auto,
     this.device = DeviceClass.unknown,
     this.haptics = false,
     this.floatingHeader = FloatingHeaderMode.always,
+    this.addTxn = const AddTxnPrefs(),
+    this.voiceAddBadgeSeen = false,
+    this.shakeToAdd = false,
   });
 
   factory MotionBoot.fromPrefs(SharedPreferences p) => MotionBoot(
@@ -66,6 +76,9 @@ class MotionBoot {
         haptics: p.getBool(PrefsKeys.hapticsEnabled) ?? false,
         floatingHeader:
             _at(FloatingHeaderMode.values, p.getInt(PrefsKeys.floatingHeader)),
+        addTxn: AddTxnPrefs.fromPrefs(p),
+        voiceAddBadgeSeen: p.getBool(PrefsKeys.voiceAddBadgeSeen) ?? false,
+        shakeToAdd: p.getBool(PrefsKeys.shakeToAdd) ?? false,
       );
 }
 

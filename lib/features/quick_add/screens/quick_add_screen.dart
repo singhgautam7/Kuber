@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/models/info_config.dart';
+import '../../../shared/widgets/kuber_info_bottom_sheet.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../core/services/shortcut_pin_service.dart';
@@ -51,9 +52,17 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
   /// Field contents captured when voice starts, restored if the user cancels.
   String _preVoiceText = '';
 
+  /// Back from system settings with the blocked screen up: try again.
+  late final _life = AppLifecycleListener(
+    onResume: () {
+      if (_voice.state.value == VoiceState.micBlocked) _startVoice();
+    },
+  );
+
   @override
   void initState() {
     super.initState();
+    _life;
     _controller.addListener(_recompute);
     if (widget.autoStartVoice) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -64,6 +73,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
 
   @override
   void dispose() {
+    _life.dispose();
     _controller.removeListener(_recompute);
     _controller.dispose();
     _focusNode.dispose();
@@ -96,12 +106,14 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
   }
 
   Future<void> _startVoice() async {
+    // No permission: ask right away (the system dialog over Voice add).
     var perm = await _voice.checkPermission();
     if (perm == MicPermission.denied) perm = await _voice.requestPermission();
     if (!mounted) return;
     setState(() => _micPermission = perm);
     if (perm != MicPermission.granted) {
-      if (perm == MicPermission.permanentlyDenied) _showMicDeniedDialog();
+      _focusNode.unfocus();
+      _voice.showPermission(perm);
       return;
     }
     _focusNode.unfocus();
@@ -115,54 +127,6 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
           selection: TextSelection.collapsed(offset: text.length),
         );
       },
-    );
-  }
-
-  void _showMicDeniedDialog() {
-    final cs = Theme.of(context).colorScheme;
-    showDialog(
-      animationStyle: kuberDialogStyle(context),
-      context: context,
-      builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(KuberShape.extraLarge),
-        ),
-        title: Text(
-          'Microphone access off',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: cs.onSurface,
-          ),
-        ),
-        content: Text(
-          'Voice input needs the microphone. Turn it on in system settings, or type your transaction instead.',
-          style: TextStyle(
-            fontSize: 14,
-            color: cs.onSurfaceVariant,
-            height: 1.4,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(
-              'Not now',
-              style: TextStyle(color: cs.onSurfaceVariant),
-            ),
-          ),
-          AppButton(
-            label: 'Open settings',
-            type: AppButtonType.primary,
-            width: 150,
-            height: 44,
-            onPressed: () {
-              Navigator.pop(ctx);
-              openAppSettings();
-            },
-          ),
-        ],
-      ),
     );
   }
 
@@ -325,6 +289,14 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
               _focusNode.requestFocus();
             },
             onRetry: _startVoice,
+            onAllowMic: _startVoice,
+            onOpenSettings: openAppSettings,
+            // Close Voice add (mic off), then show the Quick Add how-to.
+            onLearn: () {
+              _voice.cancel();
+              _restorePreVoiceText();
+              KuberInfoBottomSheet.show(context, _infoConfig());
+            },
           ),
         ],
       ),

@@ -47,6 +47,7 @@ TransactionExportData buildTransactionExportData(
   final allTransactions = ref.read(transactionListProvider).valueOrNull ?? [];
   final filter = ref.read(historyFilterProvider);
   final categoryMap = ref.read(categoryMapProvider).valueOrNull ?? {};
+  final categoryNames = {for (final e in categoryMap.entries) e.key.toString(): e.value.name};
   // Full list (including disabled) so exported transactions on a hidden
   // account still resolve their account name.
   final accounts = ref.read(allAccountsProvider).valueOrNull ?? [];
@@ -65,7 +66,8 @@ TransactionExportData buildTransactionExportData(
   // Filter transactions
   List<Transaction> transactions;
   if (applyFilters && !filter.isEmpty) {
-    transactions = applyHistoryFilters(allTransactions, filter, txnTagsMap: txnTagsMap);
+    transactions = applyHistoryFilters(allTransactions, filter,
+        txnTagsMap: txnTagsMap, categoryNames: categoryNames);
   } else {
     transactions = allTransactions;
   }

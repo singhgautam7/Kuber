@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
 import 'app_button.dart';
+import 'kuber_ink_well.dart';
 import 'kuber_list.dart';
 import 'kuber_progress.dart';
 
@@ -94,10 +95,9 @@ class KuberOptionCard extends StatelessWidget {
           ),
           child: Material(
             type: MaterialType.transparency,
-            child: InkWell(
+            child: KuberInkWell(
               onTap: idle ? onTap : null,
               borderRadius: KuberShape.cardR,
-              overlayColor: kuberPressedLayer(cs),
               child: AnimatedSize(
                 duration: grow,
                 curve: motion ? Curves.linear : KuberMotion.standardCurve.clamped,
@@ -296,10 +296,9 @@ class KuberConsentRow extends StatelessWidget {
         ),
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: () => onChanged(!value),
             borderRadius: KuberShape.cardR,
-            overlayColor: kuberPressedLayer(cs),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(4, 12, 16, 12),
               child: Row(

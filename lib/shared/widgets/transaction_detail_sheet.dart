@@ -1,5 +1,6 @@
 import 'package:kuber/core/utils/locale_font.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
+import 'dart:async';
 import 'dart:io';
 
 import 'package:collection/collection.dart';
@@ -21,7 +22,11 @@ import '../../core/utils/icon_mapper.dart';
 import '../../features/accounts/providers/account_provider.dart';
 import '../../features/categories/providers/category_provider.dart';
 import '../../features/transactions/data/transaction.dart';
+import '../../features/transactions/helpers/transaction_display.dart';
 import '../../features/transactions/providers/transaction_provider.dart';
+import '../../features/transactions/data/transaction_repository.dart'
+    show LinkedTransactionLockedException;
+import '../../features/transactions/widgets/linked/linked_source.dart';
 import '../../features/recurring/providers/recurring_provider.dart';
 import '../../features/recurring/widgets/rule_sheet.dart';
 import '../../features/loans/providers/loan_provider.dart';
@@ -69,6 +74,14 @@ void showTransactionDetailSheet(
 
 /// Deletes the transaction and shows an undo snackbar.
 void deleteTransactionWithUndo(BuildContext context, WidgetRef ref, Transaction t) {
+  // v7.1.0 Part D: a loan, ledger or investment owns this row; it is deleted
+  // there (the repository refuses it too).
+  final lookup = ref.read(linkedLookupProvider);
+  if (lookup.isLocked(t)) {
+    final info = lookup.infoFor(t).valueOrNull;
+    if (info != null) showLinkedSwipeSnack(context, ref, info);
+    return;
+  }
   // If transfer, find pair BEFORE deleting
   Transaction? pair;
   if (t.isTransfer && t.transferId != null) {
@@ -77,7 +90,12 @@ void deleteTransactionWithUndo(BuildContext context, WidgetRef ref, Transaction 
         (tx) => tx.transferId == t.transferId && tx.id != t.id);
   }
 
-  ref.read(transactionListProvider.notifier).delete(t.id);
+  // A race (the link appeared after the check) still ends in the Show snack.
+  ref.read(transactionListProvider.notifier).delete(t.id).catchError((Object e) {
+    if (e is! LinkedTransactionLockedException) throw e;
+    final info = lookup.infoFor(t).valueOrNull;
+    if (info != null && context.mounted) showLinkedSwipeSnack(context, ref, info);
+  });
   showKuberSnackBar(
     context,
     t.isTransfer ? context.l10n.transferDeleted : context.l10n.transactionDeleted,
@@ -110,7 +128,88 @@ class TransactionDetailSheet extends ConsumerStatefulWidget {
 
 class _TransactionDetailSheetState
     extends ConsumerState<TransactionDetailSheet> {
-  Transaction get transaction => widget.transaction;
+  /// The latest copy of a linked transaction (see [transactionWatchProvider]);
+  /// null until the source changes it.
+  Transaction? _live;
+  Transaction get transaction => _live ?? widget.transaction;
+
+  /// "Updated from {source}" shows after the source changed a locked value.
+  bool _updated = false;
+
+  /// Changed values hold a tint for 2 s.
+  bool _tint = false;
+  int _version = 0;
+  Timer? _tintTimer;
+
+  @override
+  void dispose() {
+    _tintTimer?.cancel();
+    super.dispose();
+  }
+
+  /// The locked values as last shown. A snapshot, not the Transaction: the
+  /// ledger edit changes the cached object this sheet was opened with in
+  /// place, so comparing objects would never see the change.
+  static (double, DateTime, String, String) _lockedOf(Transaction t) =>
+      (t.amount, t.createdAt, t.accountId, t.type);
+  late (double, DateTime, String, String) _shown;
+
+  @override
+  void initState() {
+    super.initState();
+    _shown = _lockedOf(widget.transaction);
+  }
+
+  void _onWatched(AsyncValue<Transaction?> next, LinkedSourceInfo? info) {
+    if (next is! AsyncData<Transaction?> || !mounted) return;
+    final fresh = next.value;
+    if (fresh == null) {
+      _onRemoved(info);
+      return;
+    }
+    final changed = _lockedOf(fresh) != _shown;
+    setState(() {
+      _live = fresh;
+      if (changed) {
+        _shown = _lockedOf(fresh);
+        _updated = true;
+        _tint = true;
+        _version++;
+      }
+    });
+    if (changed) {
+      _tintTimer?.cancel();
+      _tintTimer = Timer(const Duration(seconds: 2), () {
+        if (mounted) setState(() => _tint = false);
+      });
+    }
+  }
+
+  /// The source deleted this transaction: close the sheet, say so.
+  void _onRemoved(LinkedSourceInfo? info) {
+    final l = context.l10n;
+    final message = switch (info?.kind) {
+      LinkedKind.loan => l.linkedRemovedLoan(info!.name),
+      LinkedKind.investment => l.linkedRemovedInvestment(info!.name),
+      _ => l.linkedRemovedLedger,
+    };
+    final overlay = Overlay.of(context, rootOverlay: true);
+    final snackContext = Navigator.of(context, rootNavigator: true).context;
+    final route = ModalRoute.of(context);
+    final nav = Navigator.of(context, rootNavigator: true);
+    // A source sheet may be open on top: only remove this sheet.
+    if (route != null && route.isCurrent) {
+      nav.pop();
+    } else if (route != null) {
+      nav.removeRoute(route);
+    }
+    showKuberSnackBar(snackContext, message, overlay: overlay);
+  }
+
+  void _why(LinkedSourceInfo? info, String? field, {bool delete = false}) {
+    if (info == null) return;
+    showLinkedWhySheet(context, ref, info, field: field, delete: delete);
+  }
 
   String _formatDetailDatetime(DateTime dt) {
     final now = DateTime.now();
@@ -250,10 +349,36 @@ class _TransactionDetailSheetState
     context.push('/notes/editor?id=${note.id}');
   }
 
+  /// Values swapped by the source cross-fade on fx.default (Off: instant).
+  Widget _crossFade(Widget body) => AnimatedSwitcher(
+        duration: KuberMotion.levelOf(context) == MotionLevel.off
+            ? Duration.zero
+            : KuberMotion.fxDefault,
+        child: SizedBox(
+          key: ValueKey(_version),
+          width: double.infinity,
+          child: body,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final isTransfer = transaction.isTransfer;
+
+    // v7.1.0 Part D: a transaction owned by a loan, ledger entry or
+    // investment (field check first, then the cached lookup). A list still
+    // loading counts as locked; a source that is gone makes it a normal one.
+    final linkedAsync = linkedKindOf(transaction) == null
+        ? null
+        : ref.watch(linkedSourceInfoProvider(transaction));
+    final info = linkedAsync?.valueOrNull;
+    final locked = linkedAsync != null && (linkedAsync.isLoading || info != null);
+    final goneSource = linkedAsync != null && linkedAsync.hasValue && info == null;
+    if (linkedAsync != null) {
+      ref.listen(transactionWatchProvider(transaction.id),
+          (_, next) => _onWatched(next, info));
+    }
 
     final category = ref.watch(categoryListProvider.select(
       (async) => async.whenOrNull(
@@ -312,9 +437,14 @@ class _TransactionDetailSheetState
     final iconColor = isTransfer
         ? cs.onSurfaceVariant
         : (category != null ? Color(category.colorValue) : cs.primary);
-    final displayName = isTransfer
-        ? '${fromAccountName ?? context.l10n.unknownLabel} → ${toAccountName ?? context.l10n.unknownLabel}'
-        : transaction.name;
+    final displayName = txnDisplayName(
+      transaction,
+      categoryName: category?.name,
+      fromAccountName: fromAccountName,
+      toAccountName: toAccountName,
+      expenseLabel: context.l10n.txnFallbackExpense,
+      incomeLabel: context.l10n.txnFallbackIncome,
+    );
 
     // Account display
     String accountDisplay = account?.name ?? context.l10n.unknownLabel;
@@ -329,7 +459,17 @@ class _TransactionDetailSheetState
         : cs.primary;
 
     final dateLabel = _formatDetailDatetime(transaction.createdAt);
-    final source = _source(context);
+    var source = _source(context);
+    if (goneSource) {
+      source = (
+        label: switch (linkedKindOf(transaction)!) {
+          LinkedKind.loan => context.l10n.linkedWasLoan,
+          LinkedKind.investment => context.l10n.linkedWasInvestment,
+          _ => context.l10n.linkedWasLedger,
+        },
+        icon: Icons.link_off_rounded,
+      );
+    }
     final link = _resolveLink();
     final hasSms = transaction.importSource == 'sms' &&
         transaction.importedFromSms != null &&
@@ -339,12 +479,21 @@ class _TransactionDetailSheetState
 
     // ── InfoTable rows ──────────────────────────────────────────────────────
     final rows = <InfoTableRow>[
-      InfoTableDataRow(label: context.l10n.dateTimeTitle, value: dateLabel),
+      InfoTableDataRow(
+        label: context.l10n.dateTimeTitle,
+        value: dateLabel,
+        valueTrailingIcon: locked ? Icons.lock_outline_rounded : null,
+        onTap: locked ? () => _why(info, context.l10n.dateTimeTitle) : null,
+        onLongPress: locked ? () => _why(info, context.l10n.dateTimeTitle) : null,
+      ),
       InfoTableDataRow(
         label: context.l10n.accountLabel,
         value: accountDisplay,
         valueLeadingIcon: accountIcon,
         valueIconColor: harmonizeCategory(context, accountColor),
+        valueTrailingIcon: locked ? Icons.lock_outline_rounded : null,
+        onTap: locked ? () => _why(info, context.l10n.accountLabel) : null,
+        onLongPress: locked ? () => _why(info, context.l10n.accountLabel) : null,
       ),
       InfoTableDataRow(
         label: context.l10n.categoryLabel,
@@ -357,6 +506,16 @@ class _TransactionDetailSheetState
             ? cs.onSurfaceVariant
             : harmonizeCategory(context, iconColor),
       ),
+      if (locked)
+        InfoTableDataRow(
+          label: context.l10n.typeLabel,
+          value: isTransfer
+              ? context.l10n.transferLabel
+              : (isIncome ? context.l10n.incomeLabel : context.l10n.expenseLabel),
+          valueTrailingIcon: Icons.lock_outline_rounded,
+          onTap: () => _why(info, context.l10n.typeLabel),
+          onLongPress: () => _why(info, context.l10n.typeLabel),
+        ),
       if (transaction.sourceNoteId != null)
         InfoTableDataRow(
           label: context.l10n.sourceLabel,
@@ -411,21 +570,36 @@ class _TransactionDetailSheetState
             label: context.l10n.deleteLabel,
             icon: Icons.delete_outline_rounded,
             destructive: true,
-            onPressed: widget.onDelete,
+            onPressed: locked ? () => _why(info, null, delete: true) : widget.onDelete,
           ),
         ],
       ),
-      child: Column(
+      child: _crossFade(Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SheetAmountHero(
-            caption: context.l10n.transactionAmount,
-            amount: amountText,
-            amountColor: amountColor,
-          ),
+          if (locked && info != null) ...[
+            LinkedSourceBanner(info: info, updated: _updated),
+            const SizedBox(height: KuberSpace.xl - 4),
+          ],
+          if (locked)
+            _LockedAmount(
+              caption: context.l10n.transactionAmount,
+              amount: amountText,
+              color: amountColor,
+              tint: _tint,
+              onTap: () => _why(info, context.l10n.transactionAmount),
+            )
+          else
+            SheetAmountHero(
+              caption: context.l10n.transactionAmount,
+              amount: amountText,
+              amountColor: amountColor,
+            ),
           const SizedBox(height: KuberSpace.xl - 4),
           InfoTable(rows: rows),
-          if (link != null && !link.deleted)
+          // Loan / ledger / investment are the banner's job now; recurring
+          // keeps this link.
+          if (link != null && !link.deleted && link.type == 'recurring')
             Align(
               alignment: Alignment.centerRight,
               child: SourceLinkButton(
@@ -581,6 +755,71 @@ class _TransactionDetailSheetState
               ),
             ),
         ],
+      )),
+    );
+  }
+}
+
+/// The amount of a linked transaction: same type as [SheetAmountHero], a 16 dp
+/// lock after the value, and a primary tint for 2 s after the source changed it.
+class _LockedAmount extends StatelessWidget {
+  final String caption;
+  final String amount;
+  final Color color;
+  final bool tint;
+  final VoidCallback onTap;
+  const _LockedAmount({
+    required this.caption,
+    required this.amount,
+    required this.color,
+    required this.tint,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final fade = KuberMotion.levelOf(context) == MotionLevel.off
+        ? Duration.zero
+        : KuberMotion.fxDefault;
+    return Semantics(
+      button: true,
+      label: '$caption, $amount, ${context.l10n.linkedLocked}',
+      excludeSemantics: true,
+      child: AnimatedContainer(
+        duration: fade,
+        decoration: BoxDecoration(
+          color: tint ? cs.primary.withValues(alpha: .12) : Colors.transparent,
+          borderRadius: KuberShape.mediumR,
+        ),
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: KuberShape.mediumR,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                caption.toUpperCase(),
+                style: theme.textTheme.labelMedium!
+                    .copyWith(letterSpacing: 0.8, color: cs.onSurfaceVariant),
+              ),
+              const SizedBox(height: KuberSpace.xs),
+              Row(
+                children: [
+                  Flexible(
+                    child: Text(amount,
+                        style: theme.textTheme.headlineMedium!
+                            .copyWith(color: color)),
+                  ),
+                  const SizedBox(width: 8),
+                  Icon(Icons.lock_outline_rounded,
+                      size: 16, color: cs.onSurfaceVariant),
+                ],
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -15,6 +15,7 @@ import '../../../core/utils/account_helpers.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/locale_font.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/kuber_progress.dart';
 import '../../settings/providers/settings_provider.dart'
@@ -138,12 +139,10 @@ class AccountCard extends ConsumerWidget {
       ),
     );
 
-    return Pressable(
-      kind: PressKind.card,
-      child: InkWell(
-        onTap: onTap,
-        child: account.isDisabled ? Opacity(opacity: 0.38, child: row) : row,
-      ),
+    return KuberInkWell(
+      press: PressKind.card,
+      onTap: onTap,
+      child: account.isDisabled ? Opacity(opacity: 0.38, child: row) : row,
     );
   }
 

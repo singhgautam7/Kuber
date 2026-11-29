@@ -14071,12 +14071,6 @@ abstract class AppLocalizations {
   /// **'Black background in dark mode. Saves battery on OLED screens.'**
   String get themePureBlackSubtitle;
 
-  /// Helper under the row in System mode. The switch is enabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Applies when your phone is in dark mode'**
-  String get themePureBlackHelperSystem;
-
   /// TalkBack label for the disabled switch in Light mode.
   ///
   /// In en, this message translates to:
@@ -19653,25 +19647,25 @@ abstract class AppLocalizations {
   /// No description provided for @balCmpSpendMore.
   ///
   /// In en, this message translates to:
-  /// **'Spending {amount} more than last month'**
+  /// **'Spent {amount} more than last month'**
   String balCmpSpendMore(String amount);
 
   /// No description provided for @balCmpSpendLess.
   ///
   /// In en, this message translates to:
-  /// **'Spending {amount} less than last month'**
+  /// **'Spent {amount} less than last month'**
   String balCmpSpendLess(String amount);
 
   /// No description provided for @balCmpEarnMore.
   ///
   /// In en, this message translates to:
-  /// **'Earnings {amount} more than last month'**
+  /// **'Earned {amount} more than last month'**
   String balCmpEarnMore(String amount);
 
   /// No description provided for @balCmpEarnLess.
   ///
   /// In en, this message translates to:
-  /// **'Earnings {amount} less than last month'**
+  /// **'Earned {amount} less than last month'**
   String balCmpEarnLess(String amount);
 
   /// No description provided for @balCmpSame.
@@ -20466,18 +20460,6 @@ abstract class AppLocalizations {
   /// **'Your trial ends on {date}. {n} Pro features are still to try.'**
   String trialRem3CardBody(String date, String n);
 
-  /// No description provided for @trialRem3Cta.
-  ///
-  /// In en, this message translates to:
-  /// **'See what\'s left'**
-  String get trialRem3Cta;
-
-  /// No description provided for @trialLastCta.
-  ///
-  /// In en, this message translates to:
-  /// **'What changes'**
-  String get trialLastCta;
-
   /// No description provided for @trialKeepPro.
   ///
   /// In en, this message translates to:
@@ -20711,6 +20693,2094 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'floating header pill sticky top bar scroll hide app bar title bar'**
   String get setKwFloatingHeader;
+
+  /// No description provided for @aboutChangelogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changelog'**
+  String get aboutChangelogTitle;
+
+  /// No description provided for @aboutChangelogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What changed in each version'**
+  String get aboutChangelogSubtitle;
+
+  /// No description provided for @txnFallbackExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get txnFallbackExpense;
+
+  /// No description provided for @txnFallbackIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get txnFallbackIncome;
+
+  /// No description provided for @addSetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure add transaction'**
+  String get addSetTitle;
+
+  /// No description provided for @addSetRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get addSetRow;
+
+  /// No description provided for @addSetRowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill and quick amounts'**
+  String get addSetRowSub;
+
+  /// No description provided for @addSetSecAutofill.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill'**
+  String get addSetSecAutofill;
+
+  /// No description provided for @addSetAutofillRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Autofill from a suggestion'**
+  String get addSetAutofillRow;
+
+  /// No description provided for @addSetFills.
+  ///
+  /// In en, this message translates to:
+  /// **'Fills {value}'**
+  String addSetFills(String value);
+
+  /// No description provided for @addSetOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: only the name is filled'**
+  String get addSetOff;
+
+  /// No description provided for @addSetAutofillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When you pick a past transaction while typing a name.'**
+  String get addSetAutofillHint;
+
+  /// No description provided for @addSetSheetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'What Kuber copies when you pick a past transaction'**
+  String get addSetSheetSub;
+
+  /// No description provided for @addSetExampleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: you type \"Gro\" and pick'**
+  String get addSetExampleLabel;
+
+  /// No description provided for @addSetExampleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly groceries'**
+  String get addSetExampleName;
+
+  /// No description provided for @addSetExampleSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · Groceries · Cash · 2 tags · a note'**
+  String addSetExampleSub(String amount);
+
+  /// No description provided for @addSetFAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get addSetFAmount;
+
+  /// No description provided for @addSetFCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get addSetFCategory;
+
+  /// No description provided for @addSetFAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get addSetFAccount;
+
+  /// No description provided for @addSetFNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get addSetFNote;
+
+  /// No description provided for @addSetFTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get addSetFTags;
+
+  /// No description provided for @addSetVCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get addSetVCategory;
+
+  /// No description provided for @addSetVAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get addSetVAccount;
+
+  /// No description provided for @addSetVNote.
+  ///
+  /// In en, this message translates to:
+  /// **'\"BigBasket, weekly order\"'**
+  String get addSetVNote;
+
+  /// No description provided for @addSetVTags.
+  ///
+  /// In en, this message translates to:
+  /// **'#home, #monthly'**
+  String get addSetVTags;
+
+  /// No description provided for @addSetLeftEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Left empty'**
+  String get addSetLeftEmpty;
+
+  /// No description provided for @addSetNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuber never replaces something you already typed: the amount and note fill only when empty, tags are added to yours.'**
+  String get addSetNever;
+
+  /// No description provided for @addSetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get addSetDone;
+
+  /// No description provided for @addSetSecQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts'**
+  String get addSetSecQuick;
+
+  /// No description provided for @addSetShowQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Show quick amounts'**
+  String get addSetShowQuick;
+
+  /// No description provided for @addSetShowQuickSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Chips under the amount that add or take away'**
+  String get addSetShowQuickSub;
+
+  /// No description provided for @addSetAmounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get addSetAmounts;
+
+  /// No description provided for @addSetTapChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to change'**
+  String get addSetTapChange;
+
+  /// No description provided for @addSetReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get addSetReset;
+
+  /// No description provided for @addSetQaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'+ adds to the amount, − takes away'**
+  String get addSetQaSub;
+
+  /// No description provided for @addSetChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Chip {n}'**
+  String addSetChip(String n);
+
+  /// No description provided for @addSetQaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole rupees, more than 0, each chip different. They show in this order.'**
+  String get addSetQaNote;
+
+  /// No description provided for @addSetErrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get addSetErrEmpty;
+
+  /// No description provided for @addSetErrZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be more than {zero}'**
+  String addSetErrZero(String zero);
+
+  /// No description provided for @addSetErrDup.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used by chip {n}'**
+  String addSetErrDup(String n);
+
+  /// No description provided for @addSetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get addSetSave;
+
+  /// No description provided for @addSetSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick amounts saved'**
+  String get addSetSaved;
+
+  /// No description provided for @addSetKw.
+  ///
+  /// In en, this message translates to:
+  /// **'add transaction autofill suggestion fill quick amounts chips plus minus name form defaults configure'**
+  String get addSetKw;
+
+  /// No description provided for @addFormNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get addFormNameOptional;
+
+  /// No description provided for @addFormConfigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure add transaction'**
+  String get addFormConfigure;
+
+  /// No description provided for @addFormSetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by {source}'**
+  String addFormSetBy(String source);
+
+  /// No description provided for @addFormYouCanChange.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change'**
+  String get addFormYouCanChange;
+
+  /// No description provided for @linkedPartOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of {name}'**
+  String linkedPartOf(String name);
+
+  /// No description provided for @linkedPartOfLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of a ledger entry'**
+  String get linkedPartOfLedger;
+
+  /// No description provided for @linkedShowIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in {name}'**
+  String linkedShowIn(String name);
+
+  /// No description provided for @linkedShowLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Show ledger entry'**
+  String get linkedShowLedger;
+
+  /// No description provided for @linkedUpdatedFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated from {source}'**
+  String linkedUpdatedFrom(String source);
+
+  /// No description provided for @linkedSetBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Set by {source}'**
+  String linkedSetBy(String source);
+
+  /// No description provided for @linkedYouCanChange.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change'**
+  String get linkedYouCanChange;
+
+  /// No description provided for @linkedTheLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'the ledger'**
+  String get linkedTheLedger;
+
+  /// No description provided for @linkedWhyChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change this in {source}'**
+  String linkedWhyChangeTitle(String source);
+
+  /// No description provided for @linkedWhyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this in {source}'**
+  String linkedWhyDeleteTitle(String source);
+
+  /// No description provided for @linkedWhyLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment belongs to {name}. Change it there so the loan stays correct.'**
+  String linkedWhyLoan(String name);
+
+  /// No description provided for @linkedWhyLoanDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment belongs to {name}. Delete or change it there so the loan stays correct.'**
+  String linkedWhyLoanDelete(String name);
+
+  /// No description provided for @linkedWhyLent.
+  ///
+  /// In en, this message translates to:
+  /// **'This money lent belongs to the ledger entry with {name}. Change it there so what {name} owes stays correct.'**
+  String linkedWhyLent(String name);
+
+  /// No description provided for @linkedWhyLentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'This money lent belongs to the ledger entry with {name}. Delete or change it there so what {name} owes stays correct.'**
+  String linkedWhyLentDelete(String name);
+
+  /// No description provided for @linkedWhyBorrowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This money borrowed belongs to the ledger entry with {name}. Change it there so what you owe stays correct.'**
+  String linkedWhyBorrowed(String name);
+
+  /// No description provided for @linkedWhyBorrowedDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'This money borrowed belongs to the ledger entry with {name}. Delete or change it there so what you owe stays correct.'**
+  String linkedWhyBorrowedDelete(String name);
+
+  /// No description provided for @linkedWhyInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution belongs to {name}. Change it there so the investment stays correct.'**
+  String linkedWhyInvestment(String name);
+
+  /// No description provided for @linkedWhyInvestmentDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution belongs to {name}. Delete or change it there so the investment stays correct.'**
+  String linkedWhyInvestmentDelete(String name);
+
+  /// No description provided for @linkedFieldLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You tried to change: {field}. Note, tags and attachments can be changed here.'**
+  String linkedFieldLine(String field);
+
+  /// No description provided for @linkedRemovedLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment was removed from {name}'**
+  String linkedRemovedLoan(String name);
+
+  /// No description provided for @linkedRemovedLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry was removed from the ledger'**
+  String get linkedRemovedLedger;
+
+  /// No description provided for @linkedRemovedInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'This contribution was removed from {name}'**
+  String linkedRemovedInvestment(String name);
+
+  /// No description provided for @linkedSwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to {source}. Change it there.'**
+  String linkedSwipe(String source);
+
+  /// No description provided for @linkedShowAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get linkedShowAction;
+
+  /// No description provided for @linkedBulkSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} linked transactions are skipped. Change those from their loan or ledger entry.'**
+  String linkedBulkSkipped(String m);
+
+  /// No description provided for @linkedBulkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} deleted. {m} linked transactions skipped.'**
+  String linkedBulkDone(String n, String m);
+
+  /// No description provided for @linkedDeleteN.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {n}'**
+  String linkedDeleteN(String n);
+
+  /// No description provided for @linkedNothingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to delete'**
+  String get linkedNothingTitle;
+
+  /// No description provided for @linkedNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All {m} selected transactions belong to a loan or the ledger. Change them there.'**
+  String linkedNothingBody(String m);
+
+  /// No description provided for @linkedWasLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Was part of a deleted loan'**
+  String get linkedWasLoan;
+
+  /// No description provided for @linkedWasInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Was part of a deleted investment'**
+  String get linkedWasInvestment;
+
+  /// No description provided for @linkedWasLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Was part of a deleted ledger entry'**
+  String get linkedWasLedger;
+
+  /// No description provided for @linkedLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get linkedLocked;
+
+  /// No description provided for @linkedRowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get linkedRowLabel;
+
+  /// No description provided for @wdgAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get wdgAdd;
+
+  /// No description provided for @wdgViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get wdgViewAll;
+
+  /// No description provided for @wdgTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get wdgTryAgain;
+
+  /// No description provided for @wdgCantLoadLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t load right now'**
+  String get wdgCantLoadLong;
+
+  /// No description provided for @wdgCantLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t load'**
+  String get wdgCantLoad;
+
+  /// No description provided for @wdgIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get wdgIncome;
+
+  /// No description provided for @wdgExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get wdgExpense;
+
+  /// No description provided for @wdgToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get wdgToday;
+
+  /// No description provided for @wdgYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get wdgYesterday;
+
+  /// No description provided for @wdgNetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} net'**
+  String wdgNetTitle(String month);
+
+  /// No description provided for @wdgNetWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get wdgNetWeek;
+
+  /// No description provided for @wdgNetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month yet'**
+  String get wdgNetEmpty;
+
+  /// No description provided for @wdgAcctTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account balance'**
+  String get wdgAcctTitle;
+
+  /// No description provided for @wdgAcctRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This account was removed'**
+  String get wdgAcctRemoved;
+
+  /// No description provided for @wdgPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get wdgPickOne;
+
+  /// No description provided for @wdgCreditCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit card'**
+  String get wdgCreditCard;
+
+  /// No description provided for @wdgOwedLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed · limit {amount}'**
+  String wdgOwedLimit(String amount);
+
+  /// No description provided for @wdgSmsToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} to review'**
+  String wdgSmsToReview(String n);
+
+  /// No description provided for @wdgSmsBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank SMS'**
+  String get wdgSmsBank;
+
+  /// No description provided for @wdgSmsCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up'**
+  String get wdgSmsCaughtUp;
+
+  /// No description provided for @wdgSmsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No new bank SMS'**
+  String get wdgSmsNone;
+
+  /// No description provided for @wdgEventsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next 30 days'**
+  String get wdgEventsTitle;
+
+  /// No description provided for @wdgEventsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get wdgEventsShort;
+
+  /// No description provided for @wdgMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} more'**
+  String wdgMore(String n);
+
+  /// No description provided for @wdgEventsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due in the next 30 days'**
+  String get wdgEventsEmpty;
+
+  /// No description provided for @wdgAddReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reminder'**
+  String get wdgAddReminder;
+
+  /// No description provided for @wdgRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get wdgRecentTitle;
+
+  /// No description provided for @wdgRecentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions will show here'**
+  String get wdgRecentEmpty;
+
+  /// No description provided for @wdgAddTxn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get wdgAddTxn;
+
+  /// No description provided for @wdgTrendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trend'**
+  String get wdgTrendTitle;
+
+  /// No description provided for @wdgTrendShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending'**
+  String get wdgTrendShort;
+
+  /// No description provided for @wdgLast7.
+  ///
+  /// In en, this message translates to:
+  /// **'last 7 days'**
+  String get wdgLast7;
+
+  /// No description provided for @wdgLast4w.
+  ///
+  /// In en, this message translates to:
+  /// **'last 4 weeks'**
+  String get wdgLast4w;
+
+  /// No description provided for @wdgLast6m.
+  ///
+  /// In en, this message translates to:
+  /// **'last 6 months'**
+  String get wdgLast6m;
+
+  /// No description provided for @wdgTrendEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a few transactions to see a trend'**
+  String get wdgTrendEmpty;
+
+  /// No description provided for @wdgDonutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} by category'**
+  String wdgDonutTitle(String month);
+
+  /// No description provided for @wdgDonutEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending this month yet'**
+  String get wdgDonutEmpty;
+
+  /// No description provided for @wdgOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get wdgOther;
+
+  /// No description provided for @wdgBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budgets · {month}'**
+  String wdgBudgetTitle(String month);
+
+  /// No description provided for @wdgBudgetEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a budget to track it here'**
+  String get wdgBudgetEmpty;
+
+  /// No description provided for @wdgAddBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get wdgAddBudget;
+
+  /// No description provided for @wdgNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get wdgNotesTitle;
+
+  /// No description provided for @wdgAddNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get wdgAddNote;
+
+  /// No description provided for @wdgViewAllNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'View all notes'**
+  String get wdgViewAllNotes;
+
+  /// No description provided for @wdgNotesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Jot down a list or a split. Kuber can turn lines into transactions.'**
+  String get wdgNotesEmpty;
+
+  /// No description provided for @wdgUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled note'**
+  String get wdgUntitled;
+
+  /// No description provided for @wdgQaAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get wdgQaAdd;
+
+  /// No description provided for @wdgQaVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get wdgQaVoice;
+
+  /// No description provided for @wdgQaRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get wdgQaRecurring;
+
+  /// No description provided for @wdgQaLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan'**
+  String get wdgQaLoan;
+
+  /// No description provided for @wdgQaInvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Invest'**
+  String get wdgQaInvest;
+
+  /// No description provided for @wdgQaLend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend'**
+  String get wdgQaLend;
+
+  /// No description provided for @wdgQaAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get wdgQaAsk;
+
+  /// No description provided for @wdgQaCalc.
+  ///
+  /// In en, this message translates to:
+  /// **'Calc'**
+  String get wdgQaCalc;
+
+  /// No description provided for @wdgQaNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get wdgQaNotes;
+
+  /// No description provided for @wdgQaSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS'**
+  String get wdgQaSms;
+
+  /// No description provided for @wdgSetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get wdgSetAdd;
+
+  /// No description provided for @wdgSetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get wdgSetSave;
+
+  /// No description provided for @wdgSetColours.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours'**
+  String get wdgSetColours;
+
+  /// No description provided for @wdgModeApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App accent'**
+  String get wdgModeApp;
+
+  /// No description provided for @wdgModeWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallpaper colours'**
+  String get wdgModeWall;
+
+  /// No description provided for @wdgModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get wdgModeLight;
+
+  /// No description provided for @wdgModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get wdgModeDark;
+
+  /// No description provided for @wdgSetBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Background'**
+  String get wdgSetBackground;
+
+  /// No description provided for @wdgSetHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide amounts'**
+  String get wdgSetHide;
+
+  /// No description provided for @wdgSetHideSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows {mask} instead'**
+  String wdgSetHideSub(String mask);
+
+  /// No description provided for @wdgSetPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get wdgSetPeriod;
+
+  /// No description provided for @wdgPeriodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get wdgPeriodMonth;
+
+  /// No description provided for @wdgPeriodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get wdgPeriodWeek;
+
+  /// No description provided for @wdgSetAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get wdgSetAccount;
+
+  /// No description provided for @wdgSetNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'No accounts yet'**
+  String get wdgSetNoAccounts;
+
+  /// No description provided for @wdgSetButtons.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get wdgSetButtons;
+
+  /// No description provided for @wdgSetButtonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of 8'**
+  String wdgSetButtonsCount(String n);
+
+  /// No description provided for @wdgSetStartOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Start on'**
+  String get wdgSetStartOn;
+
+  /// No description provided for @wdgSetButtonsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The 4×1 size shows the first four; larger sizes show up to eight.'**
+  String get wdgSetButtonsHint;
+
+  /// No description provided for @wdgBtnAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get wdgBtnAdd;
+
+  /// No description provided for @wdgBtnVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice add'**
+  String get wdgBtnVoice;
+
+  /// No description provided for @wdgBtnRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring'**
+  String get wdgBtnRecurring;
+
+  /// No description provided for @wdgBtnLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add loan'**
+  String get wdgBtnLoan;
+
+  /// No description provided for @wdgBtnInvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Add investment'**
+  String get wdgBtnInvest;
+
+  /// No description provided for @wdgBtnLend.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend / borrow'**
+  String get wdgBtnLend;
+
+  /// No description provided for @wdgBtnAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Kuber'**
+  String get wdgBtnAsk;
+
+  /// No description provided for @wdgBtnCalc.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get wdgBtnCalc;
+
+  /// No description provided for @wdgBtnNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get wdgBtnNotes;
+
+  /// No description provided for @wdgBtnSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS import'**
+  String get wdgBtnSms;
+
+  /// No description provided for @wdgNameNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net'**
+  String get wdgNameNet;
+
+  /// No description provided for @wdgNameAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account balance'**
+  String get wdgNameAccount;
+
+  /// No description provided for @wdgNameSms.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS import badge'**
+  String get wdgNameSms;
+
+  /// No description provided for @wdgNameEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming events'**
+  String get wdgNameEvents;
+
+  /// No description provided for @wdgNameRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent transactions'**
+  String get wdgNameRecent;
+
+  /// No description provided for @wdgNameQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get wdgNameQuick;
+
+  /// No description provided for @wdgNameTrends.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends'**
+  String get wdgNameTrends;
+
+  /// No description provided for @wdgNameDonut.
+  ///
+  /// In en, this message translates to:
+  /// **'Category donut'**
+  String get wdgNameDonut;
+
+  /// No description provided for @wdgNameBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget status'**
+  String get wdgNameBudget;
+
+  /// No description provided for @wdgNameNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get wdgNameNotes;
+
+  /// No description provided for @csvImpCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving from another app?'**
+  String get csvImpCardTitle;
+
+  /// No description provided for @csvImpCardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Now with account_type, so card and wallet accounts come in right'**
+  String get csvImpCardDesc;
+
+  /// No description provided for @csvImpSeeColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'See the columns'**
+  String get csvImpSeeColumns;
+
+  /// No description provided for @csvImpColsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Template columns'**
+  String get csvImpColsTitle;
+
+  /// No description provided for @csvImpRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get csvImpRequired;
+
+  /// No description provided for @csvImpOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get csvImpOptional;
+
+  /// No description provided for @csvImpOptionalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional · new'**
+  String get csvImpOptionalNew;
+
+  /// No description provided for @csvImpTransfersTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfers'**
+  String get csvImpTransfersTag;
+
+  /// No description provided for @csvImpColsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'account_type sets the type of a new account. Leave it empty and Kuber guesses from the name (for example \"Card\" means credit card); guesses are marked in the preview.'**
+  String get csvImpColsNote;
+
+  /// No description provided for @csvImpExDate.
+  ///
+  /// In en, this message translates to:
+  /// **'2026-11-28 or 28/11/2026'**
+  String get csvImpExDate;
+
+  /// No description provided for @csvImpExType.
+  ///
+  /// In en, this message translates to:
+  /// **'expense, income or transfer'**
+  String get csvImpExType;
+
+  /// No description provided for @csvImpExTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags split by |'**
+  String get csvImpExTags;
+
+  /// No description provided for @csvImpExIds.
+  ///
+  /// In en, this message translates to:
+  /// **'Used by Kuber exports'**
+  String get csvImpExIds;
+
+  /// No description provided for @csvImpPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from CSV'**
+  String get csvImpPageTitle;
+
+  /// No description provided for @csvImpPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import preview'**
+  String get csvImpPreviewTitle;
+
+  /// No description provided for @csvImpNothingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} · nothing saved yet'**
+  String csvImpNothingSaved(String size);
+
+  /// No description provided for @csvImpGuessOne.
+  ///
+  /// In en, this message translates to:
+  /// **'1 account type was guessed from the name. Check it before you import.'**
+  String get csvImpGuessOne;
+
+  /// No description provided for @csvImpGuessMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} account types were guessed from the name. Check them before you import.'**
+  String csvImpGuessMany(String n);
+
+  /// No description provided for @csvImpSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get csvImpSummary;
+
+  /// No description provided for @csvImpRowsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows found'**
+  String get csvImpRowsFound;
+
+  /// No description provided for @csvImpDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get csvImpDateRange;
+
+  /// No description provided for @csvImpNExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} expenses'**
+  String csvImpNExpenses(String n);
+
+  /// No description provided for @csvImpNIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} income'**
+  String csvImpNIncome(String n);
+
+  /// No description provided for @csvImpNTransfers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} transfers'**
+  String csvImpNTransfers(String n);
+
+  /// No description provided for @csvImpDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicates'**
+  String get csvImpDuplicates;
+
+  /// No description provided for @csvImpCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get csvImpCategories;
+
+  /// No description provided for @csvImpTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get csvImpTags;
+
+  /// No description provided for @csvImpNExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} existing'**
+  String csvImpNExisting(String n);
+
+  /// No description provided for @csvImpNNew.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} new'**
+  String csvImpNNew(String n);
+
+  /// No description provided for @csvImpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get csvImpNone;
+
+  /// No description provided for @csvImpSkipDup.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip possible duplicates'**
+  String get csvImpSkipDup;
+
+  /// No description provided for @csvImpSkipDupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Same date, amount and account as a saved one'**
+  String get csvImpSkipDupSub;
+
+  /// No description provided for @csvImpAccountsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts in the file · {n}'**
+  String csvImpAccountsHeader(String n);
+
+  /// No description provided for @csvImpAccountsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one to change its type or use an account you already have.'**
+  String get csvImpAccountsHint;
+
+  /// No description provided for @csvImpNewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New account'**
+  String get csvImpNewAccount;
+
+  /// No description provided for @csvImpMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches {account}'**
+  String csvImpMatches(String account);
+
+  /// No description provided for @csvImpAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row · {state}} other{{rows} rows · {state}}}'**
+  String csvImpAccountSub(String rows, String state, int count);
+
+  /// No description provided for @csvImpGuessedPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Guessed, check it'**
+  String get csvImpGuessedPill;
+
+  /// No description provided for @csvImpExistingPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing'**
+  String get csvImpExistingPill;
+
+  /// No description provided for @csvImpNewCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'New categories · {n}'**
+  String csvImpNewCategories(String n);
+
+  /// No description provided for @csvImpImportN.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Import 1 row} other{Import {n} rows}}'**
+  String csvImpImportN(String n, int count);
+
+  /// No description provided for @csvImpFromFile.
+  ///
+  /// In en, this message translates to:
+  /// **'From the file'**
+  String get csvImpFromFile;
+
+  /// No description provided for @csvImpType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get csvImpType;
+
+  /// No description provided for @csvImpAddAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as'**
+  String get csvImpAddAs;
+
+  /// No description provided for @csvImpANew.
+  ///
+  /// In en, this message translates to:
+  /// **'A new account'**
+  String get csvImpANew;
+
+  /// No description provided for @csvImpKuberCreates.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuber creates \"{name}\"'**
+  String csvImpKuberCreates(String name);
+
+  /// No description provided for @csvImpAnExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'An account I already have'**
+  String get csvImpAnExisting;
+
+  /// No description provided for @csvImpPickBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one below'**
+  String get csvImpPickBelow;
+
+  /// No description provided for @csvImpRowsGoBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows go into the account below'**
+  String get csvImpRowsGoBelow;
+
+  /// No description provided for @csvImpYourAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Your accounts'**
+  String get csvImpYourAccounts;
+
+  /// No description provided for @csvImpGuessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guessed from \"{word}\" in the name. The file has no account_type column.'**
+  String csvImpGuessNote(String word);
+
+  /// No description provided for @csvImpGuessNoteBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Guessed from \"{word}\" in the name. The account_type value was not recognised.'**
+  String csvImpGuessNoteBad(String word);
+
+  /// No description provided for @csvImpGuessNoteBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing in the name says more, so Kuber guessed a bank account.'**
+  String get csvImpGuessNoteBank;
+
+  /// No description provided for @csvImpNRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row} other{{n} rows}}'**
+  String csvImpNRows(String n, int count);
+
+  /// No description provided for @csvImpImporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing'**
+  String get csvImpImporting;
+
+  /// No description provided for @csvImpNOfTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {total}'**
+  String csvImpNOfTotal(String n, String total);
+
+  /// No description provided for @csvImpSecondsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'About {s} seconds left'**
+  String csvImpSecondsLeft(String s);
+
+  /// No description provided for @csvImpFewSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'A few seconds left'**
+  String get csvImpFewSeconds;
+
+  /// No description provided for @csvImpImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported'**
+  String get csvImpImported;
+
+  /// No description provided for @csvImpSkippedDup.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped as duplicates'**
+  String get csvImpSkippedDup;
+
+  /// No description provided for @csvImpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get csvImpFailed;
+
+  /// No description provided for @csvImpFailedSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed so far'**
+  String get csvImpFailedSoFar;
+
+  /// No description provided for @csvImpKeepOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Kuber open until this finishes. If you leave, the import pauses and continues when you come back.'**
+  String get csvImpKeepOpen;
+
+  /// No description provided for @csvImpStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop import'**
+  String get csvImpStop;
+
+  /// No description provided for @csvImpStopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the import?'**
+  String get csvImpStopTitle;
+
+  /// No description provided for @csvImpStopBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row is already imported and stays. The other {m} are not imported.} other{{n} rows are already imported and stay. The other {m} are not imported.}}'**
+  String csvImpStopBody(String n, String m, int count);
+
+  /// No description provided for @csvImpStopBodyAtomic.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping cancels the whole import. Nothing is erased and nothing is imported.'**
+  String get csvImpStopBodyAtomic;
+
+  /// No description provided for @csvImpKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get csvImpKeepGoing;
+
+  /// No description provided for @csvImpStopBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get csvImpStopBtn;
+
+  /// No description provided for @csvImpResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import result'**
+  String get csvImpResultTitle;
+
+  /// No description provided for @csvImpFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get csvImpFinished;
+
+  /// No description provided for @csvImpAllImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Every row was imported.'**
+  String get csvImpAllImported;
+
+  /// No description provided for @csvImpSomeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row could not be imported. Download it, fix it and import only that row.} other{{n} rows could not be imported. Download them, fix them and import only those.}}'**
+  String csvImpSomeFailed(String n, int count);
+
+  /// No description provided for @csvImpOneFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'1 row could not be imported. Download it, fix it and import only that one.'**
+  String get csvImpOneFailed;
+
+  /// No description provided for @csvImpNothingImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was imported'**
+  String get csvImpNothingImported;
+
+  /// No description provided for @csvImpAllFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every row had a problem. Fix them in the file and try again.'**
+  String get csvImpAllFailedBody;
+
+  /// No description provided for @csvImpStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Import stopped'**
+  String get csvImpStopped;
+
+  /// No description provided for @csvImpStoppedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row was imported before you stopped. {m} were not imported.} other{{n} rows were imported before you stopped. {m} were not imported.}}'**
+  String csvImpStoppedBody(String n, String m, int count);
+
+  /// No description provided for @csvImpWhyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Why rows failed'**
+  String get csvImpWhyFailed;
+
+  /// No description provided for @csvImpGDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: date not recognised} other{{n} rows: date not recognised}}'**
+  String csvImpGDate(String n, int count);
+
+  /// No description provided for @csvImpGAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: amount missing or not a number} other{{n} rows: amount missing or not a number}}'**
+  String csvImpGAmount(String n, int count);
+
+  /// No description provided for @csvImpGType.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: type is not expense, income or transfer} other{{n} rows: type is not expense, income or transfer}}'**
+  String csvImpGType(String n, int count);
+
+  /// No description provided for @csvImpGTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: transfer is missing an account} other{{n} rows: transfer is missing an account}}'**
+  String csvImpGTransfer(String n, int count);
+
+  /// No description provided for @csvImpGAccountType.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: account type not recognised} other{{n} rows: account type not recognised}}'**
+  String csvImpGAccountType(String n, int count);
+
+  /// No description provided for @csvImpGLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row: file uses a different column layout} other{{n} rows: file uses a different column layout}}'**
+  String csvImpGLayout(String n, int count);
+
+  /// No description provided for @csvImpHDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a date like 2026-11-28 or 28/11/2026'**
+  String get csvImpHDate;
+
+  /// No description provided for @csvImpHAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use digits only, like 1240.50'**
+  String get csvImpHAmount;
+
+  /// No description provided for @csvImpHType.
+  ///
+  /// In en, this message translates to:
+  /// **'Use one of: expense, income, transfer'**
+  String get csvImpHType;
+
+  /// No description provided for @csvImpHTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in from_account and to_account'**
+  String get csvImpHTransfer;
+
+  /// No description provided for @csvImpHAccountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Use bank, cash, wallet, credit_card or overdraft'**
+  String get csvImpHAccountType;
+
+  /// No description provided for @csvImpHLayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Columns found: {cols}'**
+  String csvImpHLayout(String cols);
+
+  /// No description provided for @csvImpDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed rows'**
+  String get csvImpDownloadFailed;
+
+  /// No description provided for @csvImpDownloadFailedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves a CSV with the original columns and a failure_reason column. Fix them and import that file; only those rows come in.'**
+  String get csvImpDownloadFailedSub;
+
+  /// No description provided for @csvImpSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved kuber_failed_rows.csv'**
+  String get csvImpSaved;
+
+  /// No description provided for @csvImpGoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to History'**
+  String get csvImpGoHistory;
+
+  /// No description provided for @csvImpChooseAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another file'**
+  String get csvImpChooseAnother;
+
+  /// No description provided for @csvImpFailedOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get csvImpFailedOverline;
+
+  /// No description provided for @csvImpGuessedOverline.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported, type guessed'**
+  String get csvImpGuessedOverline;
+
+  /// No description provided for @csvImpRowN.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {n}'**
+  String csvImpRowN(String n);
+
+  /// No description provided for @csvImpAndMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {n} more'**
+  String csvImpAndMore(String n);
+
+  /// No description provided for @csvImpNotCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a CSV file'**
+  String get csvImpNotCsv;
+
+  /// No description provided for @csvImpNotCsvBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{file}\" is not a CSV file. Export your data as CSV (comma separated) and pick that file.'**
+  String csvImpNotCsvBody(String file);
+
+  /// No description provided for @csvImpEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This file has no rows'**
+  String get csvImpEmptyTitle;
+
+  /// No description provided for @csvImpEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{file}\" has the column names but no transactions under them.'**
+  String csvImpEmptyBody(String file);
+
+  /// No description provided for @csvImpMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A required column is missing'**
+  String get csvImpMissingTitle;
+
+  /// No description provided for @csvImpMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{file}\" has no {column} column. Kuber needs date, amount and type; the rest are optional.'**
+  String csvImpMissingBody(String file, String column);
+
+  /// No description provided for @csvImpFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Found'**
+  String get csvImpFound;
+
+  /// No description provided for @csvImpMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing'**
+  String get csvImpMissing;
+
+  /// No description provided for @scVoiceAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice add'**
+  String get scVoiceAddTitle;
+
+  /// No description provided for @scVoiceAddSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Say it, Kuber fills in the rest'**
+  String get scVoiceAddSub;
+
+  /// No description provided for @scNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get scNew;
+
+  /// No description provided for @scAlwaysHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Always here'**
+  String get scAlwaysHere;
+
+  /// No description provided for @scAlwaysHereSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Always here, can\'t be removed'**
+  String get scAlwaysHereSub;
+
+  /// No description provided for @scYourActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your actions · {n} of 8'**
+  String scYourActions(String n);
+
+  /// No description provided for @scAddMenuHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long press + to open this menu. Drag to reorder.'**
+  String get scAddMenuHint;
+
+  /// No description provided for @csvImpRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String csvImpRange(String from, String to);
+
+  /// No description provided for @wdgNameAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Kuber bar'**
+  String get wdgNameAsk;
+
+  /// No description provided for @wdgNameVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice add'**
+  String get wdgNameVoice;
+
+  /// No description provided for @wdgNameQadd.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick add'**
+  String get wdgNameQadd;
+
+  /// No description provided for @wdgNameToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s spending'**
+  String get wdgNameToday;
+
+  /// No description provided for @wdgNameLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent and borrowed'**
+  String get wdgNameLedger;
+
+  /// No description provided for @wdgNameCal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending calendar'**
+  String get wdgNameCal;
+
+  /// No description provided for @wdgAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Kuber about your money'**
+  String get wdgAskHint;
+
+  /// No description provided for @wdgTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent today'**
+  String get wdgTodayTitle;
+
+  /// No description provided for @wdgTodayNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet today'**
+  String get wdgTodayNothing;
+
+  /// No description provided for @wdgTodayWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {amount}'**
+  String wdgTodayWeek(String amount);
+
+  /// No description provided for @wdgTodayLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left this week'**
+  String wdgTodayLeft(String amount);
+
+  /// No description provided for @wdgLedgerGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You get back'**
+  String get wdgLedgerGet;
+
+  /// No description provided for @wdgLedgerOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe'**
+  String get wdgLedgerOwe;
+
+  /// No description provided for @wdgLedgerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {name}'**
+  String wdgLedgerNext(String name);
+
+  /// No description provided for @wdgLedgerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Track money you lend or borrow'**
+  String get wdgLedgerEmpty;
+
+  /// No description provided for @wdgCalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get wdgCalLess;
+
+  /// No description provided for @wdgCalMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get wdgCalMore;
+
+  /// No description provided for @wdgCalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Days fill in as you spend'**
+  String get wdgCalEmpty;
+
+  /// No description provided for @wdgDescAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like a search bar; opens Ask Kuber with the keyboard up'**
+  String get wdgDescAsk;
+
+  /// No description provided for @wdgDescVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts voice add straight away'**
+  String get wdgDescVoice;
+
+  /// No description provided for @wdgDescQadd.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Add transaction'**
+  String get wdgDescQadd;
+
+  /// No description provided for @wdgDescToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent today and this week, plus budget left'**
+  String get wdgDescToday;
+
+  /// No description provided for @wdgDescLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get back, what you owe, and the next due'**
+  String get wdgDescLedger;
+
+  /// No description provided for @wdgDescCal.
+  ///
+  /// In en, this message translates to:
+  /// **'This month as a grid of days, coloured by spending'**
+  String get wdgDescCal;
+
+  /// No description provided for @wdgGalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen widgets'**
+  String get wdgGalTitle;
+
+  /// No description provided for @wdgGalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} widgets, all free. Long press a widget on your home screen to resize it or change its settings.'**
+  String wdgGalSub(String n);
+
+  /// No description provided for @wdgGalAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get wdgGalAll;
+
+  /// No description provided for @wdgGalGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get wdgGalGlance;
+
+  /// No description provided for @wdgGalLists.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists'**
+  String get wdgGalLists;
+
+  /// No description provided for @wdgGalCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get wdgGalCharts;
+
+  /// No description provided for @wdgGalShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get wdgGalShortcuts;
+
+  /// No description provided for @wdgGalNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get wdgGalNew;
+
+  /// No description provided for @wdgGalSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes'**
+  String get wdgGalSizes;
+
+  /// No description provided for @wdgGalAddHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get wdgGalAddHome;
+
+  /// No description provided for @wdgGalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings on placement: colours, background and hide amounts.'**
+  String get wdgGalNote;
+
+  /// No description provided for @wdgGalFallbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add from your home screen'**
+  String get wdgGalFallbackTitle;
+
+  /// No description provided for @wdgGalFallbackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your launcher doesn\'t support adding widgets directly. Long press an empty spot on your home screen, tap Widgets, and find Kuber in the list.'**
+  String get wdgGalFallbackBody;
+
+  /// No description provided for @wdgDescNet.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s net, income and expense'**
+  String get wdgDescNet;
+
+  /// No description provided for @wdgDescAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'One account\'s balance'**
+  String get wdgDescAccount;
+
+  /// No description provided for @wdgDescSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank messages waiting to review'**
+  String get wdgDescSms;
+
+  /// No description provided for @wdgDescEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'EMIs, SIPs, reminders and more in the next 30 days'**
+  String get wdgDescEvents;
+
+  /// No description provided for @wdgDescRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest transactions'**
+  String get wdgDescRecent;
+
+  /// No description provided for @wdgDescQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 8 buttons you pick'**
+  String get wdgDescQuick;
+
+  /// No description provided for @wdgDescTrends.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trend with 7D, 4W and 6M'**
+  String get wdgDescTrends;
+
+  /// No description provided for @wdgDescDonut.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s spending by category'**
+  String get wdgDescDonut;
+
+  /// No description provided for @wdgDescBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Top budgets and how close they are to the limit'**
+  String get wdgDescBudget;
+
+  /// No description provided for @wdgDescNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent notes with Add note'**
+  String get wdgDescNotes;
+
+  /// No description provided for @proCardExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Pro features'**
+  String get proCardExplore;
+
+  /// No description provided for @shakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake to add'**
+  String get shakeTitle;
+
+  /// No description provided for @shakeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake your phone to add a transaction'**
+  String get shakeSub;
+
+  /// No description provided for @shakeKw.
+  ///
+  /// In en, this message translates to:
+  /// **'shake add transaction motion sensor gesture'**
+  String get shakeKw;
+
+  /// No description provided for @shakePermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion sensor'**
+  String get shakePermTitle;
+
+  /// No description provided for @shakePermDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.'**
+  String get shakePermDesc;
+
+  /// No description provided for @shakeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'ON'**
+  String get shakeOn;
+
+  /// No description provided for @shakeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get shakeOff;
+
+  /// No description provided for @addSetFieldsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields Kuber fills in'**
+  String get addSetFieldsLabel;
 }
 
 class _AppLocalizationsDelegate

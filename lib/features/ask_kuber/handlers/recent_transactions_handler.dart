@@ -1,3 +1,5 @@
+import '../../transactions/data/transaction.dart';
+import '../../transactions/helpers/transaction_display.dart';
 import '../models/handler_result.dart';
 import '../models/query_context.dart';
 import '../models/thinking_info.dart';
@@ -38,7 +40,7 @@ class RecentTransactionsHandler extends QueryHandler {
     }
 
     final lines = top
-        .map((t) => '• ${t.name} - ${ctx.money(t.amount)} on ${ctx.fmtDate(t.createdAt)}')
+        .map((t) => '• ${_name(ctx, t)} - ${ctx.money(t.amount)} on ${ctx.fmtDate(t.createdAt)}')
         .join('\n');
     return HandlerResult(
       text: 'Your 3 most recent transactions:\n$lines',
@@ -53,4 +55,11 @@ class RecentTransactionsHandler extends QueryHandler {
       ),
     );
   }
+}
+
+String _name(QueryContext ctx, Transaction t) {
+  final catId = int.tryParse(t.categoryId);
+  final cat = ctx.categories.where((c) => c.id == catId).firstOrNull;
+  return txnDisplayName(t,
+      categoryName: cat?.name, expenseLabel: 'Expense', incomeLabel: 'Income');
 }

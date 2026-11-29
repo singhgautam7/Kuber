@@ -110,8 +110,12 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
     await add(adjustment);
   }
 
-  Future<int> updateTransaction(Transaction t) async {
-    final id = await ref.read(transactionRepositoryProvider).save(t);
+  /// [owner]: the owning feature (loan / ledger / investment) changing its
+  /// own linked row. Everyone else gets LinkedTransactionLockedException on a
+  /// locked-field change.
+  Future<int> updateTransaction(Transaction t, {bool owner = false}) async {
+    final repo = ref.read(transactionRepositoryProvider);
+    final id = owner ? await repo.save(t, owner: true) : await repo.save(t);
     ref.invalidateSelf();
     _invalidateDependencies();
     if (t.type == 'expense') {
@@ -123,7 +127,7 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
     return id;
   }
 
-  Future<void> delete(int id) async {
+  Future<void> delete(int id, {bool owner = false}) async {
     final repo = ref.read(transactionRepositoryProvider);
     final attachments = ref.read(attachmentServiceProvider);
     final t = await repo.getById(id);
@@ -134,8 +138,12 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
       if (pair != null) await attachments.deleteAllForTransaction(pair.id);
       await repo.deleteTransferPair(t.transferId!);
     } else {
+      // Guard first: a refused delete must not lose the attachments.
+      if (t != null && !owner && await repo.isLockedLinked(t)) {
+        throw LinkedTransactionLockedException(id, 'delete');
+      }
       if (t != null) await attachments.deleteAllForTransaction(t.id);
-      await repo.delete(id);
+      owner ? await repo.delete(id, owner: true) : await repo.delete(id);
     }
     ref.invalidateSelf();
     _invalidateDependencies();
@@ -150,7 +158,9 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
   /// Deletes many transactions at once. Expands transfer pairs, clears
   /// attachments, deletes everything in a single transaction, and invalidates
   /// dependent providers exactly once — instead of N reloads for N rows.
-  Future<void> deleteMany(Iterable<int> ids) async {
+  /// Linked rows whose source exists are skipped and counted.
+  Future<({int deleted, int skippedLinked})> deleteMany(Iterable<int> ids,
+      {bool owner = false}) async {
     final repo = ref.read(transactionRepositoryProvider);
     final attachments = ref.read(attachmentServiceProvider);
 
@@ -170,12 +180,16 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
       }
     }
 
-    if (toDelete.isEmpty) return;
+    if (toDelete.isEmpty) return (deleted: 0, skippedLinked: 0);
 
-    for (final id in toDelete) {
-      await attachments.deleteAllForTransaction(id);
+    final list = toDelete.toList();
+    final skipped = owner
+        ? await repo.deleteByIds(list, owner: true)
+        : await repo.deleteByIds(list);
+    final skippedSet = skipped.toSet();
+    for (final id in list) {
+      if (!skippedSet.contains(id)) await attachments.deleteAllForTransaction(id);
     }
-    await repo.deleteByIds(toDelete.toList());
 
     ref.invalidateSelf();
     _invalidateDependencies();
@@ -184,6 +198,7 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
     for (final cat in affectedExpenseCategories) {
       budgetService.checkAlerts(cat).catchError((_) {});
     }
+    return (deleted: list.length - skipped.length, skippedLinked: skipped.length);
   }
 
   Future<void> restore(Transaction t) async {
@@ -204,10 +219,12 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
     required double amount,
     required DateTime createdAt,
     String? notes,
+    List<int> tagIds = const [],
   }) async {
     final ids = await ref
         .read(transactionRepositoryProvider)
         .saveTransfer(
+          tagIds: tagIds,
           fromAccountId: fromAccountId,
           toAccountId: toAccountId,
           amount: amount,
@@ -226,10 +243,12 @@ class TransactionListNotifier extends AsyncNotifier<List<Transaction>> {
     required double amount,
     required DateTime createdAt,
     String? notes,
+    List<int>? tagIds,
   }) async {
     final ids = await ref
         .read(transactionRepositoryProvider)
         .updateTransfer(
+          tagIds: tagIds,
           id: id,
           fromAccountId: fromAccountId,
           toAccountId: toAccountId,

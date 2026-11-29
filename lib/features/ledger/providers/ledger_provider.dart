@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:isar_community/isar.dart';
 import 'package:uuid/uuid.dart';
@@ -101,13 +102,19 @@ class LedgerListNotifier extends AsyncNotifier<List<Ledger>> {
 
     // Update the initial transaction
     final allTxns = await ref.read(transactionListProvider.future);
-    final initialTxn = allTxns.firstWhere(
+    // Only the opening "Lent to" / "Borrowed from" row. If it was deleted
+    // there is nothing to update: never rewrite a payment row instead (it
+    // used to fall back to any linked row, or throw when there was none).
+    final initialTxn = allTxns.firstWhereOrNull(
       (t) =>
           t.linkedRuleId == ledger.uid &&
           (t.name.toLowerCase().startsWith('lent to') ||
               t.name.toLowerCase().startsWith('borrowed from')),
-      orElse: () => allTxns.firstWhere((t) => t.linkedRuleId == ledger.uid),
     );
+    if (initialTxn == null) {
+      ref.invalidateSelf();
+      return;
+    }
 
     final txnName = ledger.type == 'lent'
         ? 'Lent to ${personName.trim()}'
@@ -123,7 +130,7 @@ class LedgerListNotifier extends AsyncNotifier<List<Ledger>> {
 
     await ref
         .read(transactionListProvider.notifier)
-        .updateTransaction(initialTxn);
+        .updateTransaction(initialTxn, owner: true);
     ref.invalidateSelf();
   }
 

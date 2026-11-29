@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../shared/widgets/kuber_path.dart';
+import '../../../shared/widgets/kuber_marquee.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -665,14 +666,23 @@ class _Comparison extends StatelessWidget {
           const SizedBox(width: 6),
         ],
         Expanded(
-          child: Text(
-            text,
-            maxLines: twoLine ? 2 : 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.bodyMedium!.copyWith(
-              color: cs.onSurfaceVariant,
-            ),
-          ),
+          // One line: a slow ticker when it doesn't fit, so "last month" is
+          // never cut off (owner, 29 Nov). Two lines (large font): wraps.
+          child: twoLine
+              ? Text(
+                  text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
+                )
+              : KuberMarquee(
+                  text,
+                  style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
         ),
       ],
     );

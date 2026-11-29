@@ -61,21 +61,19 @@ void main() {
     expect(find.text(l.themeExpressiveTitle), findsOneWidget);
     expect(find.text(l.themePureBlackTitle), findsOneWidget);
     expect(find.text('Works in dark mode'), findsNothing);
-    expect(find.text(l.themePureBlackHelperSystem), findsNothing);
     expect(switchOf(t, l.themePureBlackTitle).onChanged, isNull);
     expect(find.text('True black (AMOLED)'), findsNothing);
     expect(find.textContaining('· true black'), findsNothing);
   });
 
-  testWidgets('System: enabled, "Applies when your phone is in dark mode"', (t) async {
+  testWidgets('System: enabled, no helper line', (t) async {
     await pump(t, ThemeMode.system);
-    expect(find.text(l.themePureBlackHelperSystem), findsOneWidget);
+    expect(find.text('Applies when your phone is in dark mode'), findsNothing);
     expect(switchOf(t, l.themePureBlackTitle).onChanged, isNotNull);
   });
 
   testWidgets('Dark: no helper; both switches save', (t) async {
     final c = await pump(t, ThemeMode.dark);
-    expect(find.text(l.themePureBlackHelperSystem), findsNothing);
     await t.tap(find.text(l.themePureBlackTitle));
     switchOf(t, l.themePureBlackTitle).onChanged!(true);
     switchOf(t, l.themeExpressiveTitle).onChanged!(false);

@@ -2,6 +2,7 @@
 // EMI; Active rows with progress; Closed collapsed; Add loan.
 
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/list_motion.dart';
 import '../../../core/motion/motion.dart';
 import '../../../shared/widgets/animated_amount.dart';
@@ -225,7 +226,8 @@ class _LoanRow extends ConsumerWidget {
                 ? '${fmt.formatCurrency((st.nextAmount ?? loan.emiAmount).round())} ${l.msLoansEmi} · ${l.msWhenFlagToday}'
                 : l.msLoansRowSub(fmt.formatCurrency((st.nextAmount ?? loan.emiAmount).round()),
                     fmtDayShort(dayOf(st.nextDay!)));
-    return Pressable(kind: PressKind.card, child: InkWell(
+    return KuberInkWell(
+      press: PressKind.card,
       onTap: () => showLoanSheet(context, ref, loan),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -263,6 +265,6 @@ class _LoanRow extends ConsumerWidget {
           ],
         ]),
       ),
-    ));
+    );
   }
 }

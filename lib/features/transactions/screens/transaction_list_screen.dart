@@ -30,10 +30,15 @@ import '../../history/providers/history_view_provider.dart';
 import '../../history/widgets/history_filter_widget.dart';
 import '../../history/providers/selection_provider.dart';
 import '../../tutorial/models/tutorial_step_keys.dart';
+import '../widgets/linked/linked_source.dart';
 import '../widgets/transaction_row.dart';
 
 class HistoryScreen extends ConsumerStatefulWidget {
-  const HistoryScreen({super.key});
+  /// `history?date=yyyy-MM-dd` (Today's spending and Spending calendar
+  /// widgets): opens filtered to that day, like other "view transactions" links.
+  final DateTime? date;
+
+  const HistoryScreen({super.key, this.date});
 
   @override
   ConsumerState<HistoryScreen> createState() => _HistoryScreenState();
@@ -61,6 +66,25 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
   void initState() {
     super.initState();
     _scrollController.addListener(_onScroll);
+    _applyDateLink();
+  }
+
+  @override
+  void didUpdateWidget(HistoryScreen old) {
+    super.didUpdateWidget(old);
+    if (widget.date != old.date) _applyDateLink();
+  }
+
+  void _applyDateLink() {
+    final d = widget.date;
+    if (d == null) return;
+    // After this frame: a provider can't change while the tree builds.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final n = ref.read(historyFilterProvider.notifier)..clearAll();
+      final day = DateTime(d.year, d.month, d.day);
+      n.setFilters(from: day, to: day); // `to` is inclusive of the whole day
+    });
   }
 
   void _onScroll() {
@@ -574,18 +598,29 @@ class _SelectionHeader extends ConsumerWidget {
           icon: Icons.delete_outline_rounded,
           kind: AppIconButtonKind.danger,
           semanticLabel: context.l10n.deleteLabel,
-          onPressed: () => _confirmDeleteSelection(context, ref, selectedIds),
+          onPressed: () => confirmDeleteSelection(context, ref, selectedIds),
         ),
       ],
     );
   }
 }
 
-void _confirmDeleteSelection(
+/// Bulk delete (v7.1.0 Part D): rows owned by a loan, ledger entry or
+/// investment are skipped and counted. Nothing linked: the plain dialog below.
+@visibleForTesting
+void confirmDeleteSelection(
   BuildContext context,
   WidgetRef ref,
   Set<int> selectedIds,
 ) {
+  final lookup = ref.read(linkedLookupProvider);
+  final all = ref.read(transactionListProvider).valueOrNull ?? const <Transaction>[];
+  final selected = all.where((t) => selectedIds.contains(t.id)).toList();
+  final skipped = selected.where(lookup.isLocked).length;
+  if (skipped > 0) {
+    _confirmDeleteWithLinked(context, ref, selected, all, skipped);
+    return;
+  }
   {
     showDialog(
       animationStyle: kuberDialogStyle(context),
@@ -623,6 +658,85 @@ void _confirmDeleteSelection(
       ),
     );
   }
+}
+
+void _confirmDeleteWithLinked(
+  BuildContext context,
+  WidgetRef ref,
+  List<Transaction> selected,
+  List<Transaction> all,
+  int skipped,
+) {
+  final l = context.l10n;
+  final deletable = selected.length - skipped;
+  if (deletable == 0) {
+    showDialog<void>(
+      animationStyle: kuberDialogStyle(context),
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l.linkedNothingTitle),
+        content: Text(l.linkedNothingBody('$skipped')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: Text(l.okLabel),
+          ),
+        ],
+      ),
+    );
+    return;
+  }
+  showDialog<void>(
+    animationStyle: kuberDialogStyle(context),
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(l.deleteTransactionsConfirm('$deletable')),
+      content: Text(l.linkedBulkSkipped('$skipped')),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext),
+          child: Text(l.cancelLabel),
+        ),
+        FilledButton(
+          style: FilledButton.styleFrom(
+            backgroundColor: Theme.of(context).colorScheme.error,
+          ),
+          onPressed: () async {
+            Navigator.pop(dialogContext);
+            final notifier = ref.read(transactionListProvider.notifier);
+            // Undo restores what is gone afterwards (a transfer goes with its
+            // other leg).
+            final transferIds = {
+              for (final t in selected)
+                if (t.isTransfer && t.transferId != null) t.transferId,
+            };
+            final candidates = [
+              for (final t in all)
+                if (selected.any((s) => s.id == t.id) ||
+                    (t.isTransfer && transferIds.contains(t.transferId)))
+                  t,
+            ];
+            final r = await notifier.deleteMany(selected.map((t) => t.id));
+            ref.read(transactionSelectionProvider.notifier).clear();
+            final lookup = ref.read(linkedLookupProvider);
+            final removed = candidates.where((t) => !lookup.isLocked(t)).toList();
+            if (!context.mounted) return;
+            showKuberSnackBar(
+              context,
+              context.l10n.linkedBulkDone('${r.deleted}', '${r.skippedLinked}'),
+              actionLabel: context.l10n.undoLabel,
+              onAction: () {
+                for (final t in removed) {
+                  notifier.restore(t);
+                }
+              },
+            );
+          },
+          child: Text(l.linkedDeleteN('$deletable')),
+        ),
+      ],
+    ),
+  );
 }
 
 /// Skeleton shown while [historyViewProvider] first loads: a summary bar

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ import '../../pro/services/billing_diagnostics.dart';
 import '../providers/dev_mode_provider.dart';
 import '../services/dev_notification_tools.dart';
 import '../../../core/database/isar_service.dart';
+import '../../transactions/services/linked_mismatch_check.dart';
 
 class DevToolsScreen extends ConsumerWidget {
   const DevToolsScreen({super.key});
@@ -213,6 +215,34 @@ class DevToolsScreen extends ConsumerWidget {
                 'Browse Isar collections (read-only)',
                 () => context.push('/more/dev-tools/db-explorer'),
               ),
+              if (kDebugMode)
+                row(
+                  Icons.link_rounded,
+                  'Check linked transactions',
+                  'Read-only: linked rows that disagree with their source',
+                  () async {
+                    final found =
+                        await checkLinkedTransactions(ref.read(isarProvider));
+                    if (!context.mounted) return;
+                    await showDialog<void>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: Text('${found.length} mismatches'),
+                        content: SingleChildScrollView(
+                          child: Text(found.isEmpty
+                              ? 'All linked transactions agree with their source.'
+                              : found.join('\n')),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx),
+                            child: const Text('Close'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
             ]),
             // QA/debug only: force entitlement states to exercise the Pro gates
             // without a real Play Billing purchase. Const false in Play builds,

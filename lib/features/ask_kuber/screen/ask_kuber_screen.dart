@@ -45,7 +45,10 @@ class AskKuberScreen extends ConsumerStatefulWidget {
   /// Placed in the input without sending (Home v2 Ask Kuber suggestion).
   final String? draftQuery;
 
-  const AskKuberScreen({super.key, this.initialQuery, this.draftQuery});
+  /// Opens with the keyboard up (the Ask Kuber home screen widget).
+  final bool focusInput;
+
+  const AskKuberScreen({super.key, this.initialQuery, this.draftQuery, this.focusInput = false});
 
   @override
   ConsumerState<AskKuberScreen> createState() => _AskKuberScreenState();
@@ -455,6 +458,7 @@ class _AskKuberScreenState extends ConsumerState<AskKuberScreen>
             controller: _controller,
             isProcessing: _isProcessing,
             onSend: _send,
+            autofocus: widget.focusInput,
           ),
         ],
       ),

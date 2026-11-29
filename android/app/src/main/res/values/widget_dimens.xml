@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ takes the radii from the system (values-v31). -->
+    <dimen name="w_radius_bg">16dp</dimen>
+    <dimen name="w_radius_inner">8dp</dimen>
+</resources>

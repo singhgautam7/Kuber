@@ -22,6 +22,10 @@ class KuberChip extends StatelessWidget {
   /// Let the label ellipsize inside a flexible row.
   final bool shrink;
 
+  /// Label lines before the ellipsis (with [shrink]); more than 1 lets a long
+  /// label wrap at large font sizes instead of being cut off.
+  final int maxLines;
+
   /// Tighter side padding (12 instead of 16) for small quick filters
   /// (History Exp / Inc, amount presets).
   final bool compact;
@@ -46,6 +50,7 @@ class KuberChip extends StatelessWidget {
     this.onTap,
     this.onDeleted,
     this.shrink = false,
+    this.maxLines = 1,
     this.compact = false,
     this.emphasis = false,
     this.dimmed = false,
@@ -80,6 +85,7 @@ class KuberChip extends StatelessWidget {
       rest: 500,
       active: 650,
       style: style,
+      maxLines: maxLines,
     );
     final curve = KuberMotion.spatialCurve(level, KuberMotion.standardCurve);
     final off = level == MotionLevel.off;
@@ -91,6 +97,8 @@ class KuberChip extends StatelessWidget {
           padding: EdgeInsets.only(
             left: animCheck ? pad - 8 * k : (lead != null ? 8 : pad),
             right: hasTrail ? 8 : pad,
+            top: maxLines > 1 ? 6 : 0,
+            bottom: maxLines > 1 ? 6 : 0,
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

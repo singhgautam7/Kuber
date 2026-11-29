@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- List row: tinted tile with glyph, title, optional subtitle, optional amount. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_r"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="40dp"
+    android:orientation="horizontal"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+    <FrameLayout android:layout_width="32dp" android:layout_height="32dp">
+        <ImageView android:id="@+id/w_r_bg" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" android:scaleType="fitXY" android:src="@drawable/w_inner" />
+        <ImageView android:id="@+id/w_r_icon" android:layout_width="18dp" android:layout_height="18dp"
+            android:layout_gravity="center" android:importantForAccessibility="no" />
+    </FrameLayout>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <TextView android:id="@+id/w_r_title" style="@style/W.Title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" />
+        <TextView android:id="@+id/w_r_sub" style="@style/W.Body" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" />
+    </LinearLayout>
+    <TextView android:id="@+id/w_r_amt" style="@style/W.Title" android:layout_width="wrap_content"
+        android:layout_height="wrap_content" android:layout_marginStart="8dp" android:maxLines="1" />
+</LinearLayout>

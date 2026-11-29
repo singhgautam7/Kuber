@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Wallpaper colours, dark (Android 12+). -->
+    <color name="wdyn_surface">@android:color/system_neutral1_900</color>
+    <color name="wdyn_container">@android:color/system_neutral1_800</color>
+    <color name="wdyn_on_surface">@android:color/system_neutral1_100</color>
+    <color name="wdyn_on_variant">@android:color/system_neutral2_200</color>
+    <color name="wdyn_primary">@android:color/system_accent1_200</color>
+    <color name="wdyn_on_primary">@android:color/system_accent1_800</color>
+    <color name="wdyn_primary_container">@android:color/system_accent1_700</color>
+    <color name="wdyn_on_primary_container">@android:color/system_accent1_100</color>
+    <color name="wdyn_secondary_container">@android:color/system_accent2_700</color>
+    <color name="wdyn_on_secondary_container">@android:color/system_accent2_100</color>
+    <color name="wdyn_outline_variant">@android:color/system_neutral2_700</color>
+    <color name="wdyn_income">@android:color/system_accent3_200</color>
+    <color name="wdyn_expense">#FFB4AB</color>
+    <color name="wdyn_warning">@color/wd_warning</color>
+</resources>

@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- QuickActionsExtendedWidgetProvider. Sizes from the v7.1.0 handoff table: min 2x1, default 4x2, max 4x2 cells.
+     No updatePeriodMillis: widgets redraw when their data changes and at midnight (WidgetScheduler). -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="302dp"
-    android:minHeight="224dp"
-    android:minResizeWidth="220dp"
-    android:minResizeHeight="146dp"
+    android:minWidth="280dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:maxResizeHeight="110dp"
     android:targetCellWidth="4"
-    android:targetCellHeight="3"
-    android:initialLayout="@layout/widget_quick_actions_extended"
-    android:previewLayout="@layout/widget_quick_actions_extended"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/w_loading"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable"
+    android:configure="com.grs.kuber.widgets.WidgetSettingsActivity"
     android:description="@string/w_desc_quick_actions_extended" />
