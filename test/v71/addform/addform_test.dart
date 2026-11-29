@@ -24,6 +24,7 @@ import 'package:kuber/features/transactions/services/suggestion_service.dart';
 import 'package:kuber/features/transactions/widgets/amount_input.dart';
 import 'package:kuber/features/transactions/widgets/linked/linked_source.dart';
 import 'package:kuber/features/transactions/widgets/transaction_type_selector.dart';
+import 'package:kuber/shared/widgets/kuber_skeleton.dart';
 import 'package:kuber/features/transactions/helpers/transaction_display.dart';
 import 'package:kuber/features/tutorial/models/tutorial_step_keys.dart';
 import 'package:kuber/features/tutorial/providers/tutorial_sandbox_provider.dart';
@@ -359,6 +360,43 @@ void main() {
       await c.read(addTxnPrefsProvider.notifier).update(const AddTxnPrefs(quickAmountsVisible: false));
       await t.pumpAndSettle();
       expect(find.text('+50'), findsNothing);
+    });
+  });
+
+  group('loading tiles', () {
+    Finder skeletonsIn(GlobalKey k) => inKey(k, find.byType(KuberSkeleton));
+
+    testWidgets('cached lists: no skeleton, every control drawn', (t) async {
+      await pump(t, const AddTransactionScreen());
+      expect(find.byType(KuberSkeleton), findsNothing);
+      expect(find.byType(TransactionTypeSelector), findsOneWidget);
+      expect(find.byType(AmountInput), findsOneWidget);
+      expect(inKey(TutorialStepKeys.accountPicker, find.text('Select')), findsOneWidget);
+    });
+
+    testWidgets('accounts not cached: skeleton, no tap, then the value fades in', (t) async {
+      final accountsState = StateProvider<AsyncValue<List<Account>>>((_) => const AsyncLoading());
+      await pump(t, const AddTransactionScreen(initialAccountId: 2), overrides: [
+        accountListProvider.overrideWith((ref) => ref.watch(accountsState)),
+      ]);
+      // Everything static is there and usable while the accounts load.
+      expect(find.byType(AmountInput), findsOneWidget);
+      expect(skeletonsIn(TutorialStepKeys.accountPicker), findsNWidgets(2));
+      expect(skeletonsIn(TutorialStepKeys.categoryPicker), findsNothing);
+      await t.tap(find.byKey(TutorialStepKeys.accountPicker), warnIfMissed: false);
+      await t.pump();
+      expect(find.byType(BottomSheet), findsNothing);
+
+      final accs = await t.runAsync(() => isar.accounts.where().findAll());
+      container.read(accountsState.notifier).state = AsyncData(accs!);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 40));
+      // Mid-fade: the skeleton is leaving while the value comes in.
+      expect(skeletonsIn(TutorialStepKeys.accountPicker), findsNWidgets(2));
+      expect(inKey(TutorialStepKeys.accountPicker, find.text('HDFC Bank')), findsOneWidget);
+      await t.pump(const Duration(milliseconds: 400));
+      expect(skeletonsIn(TutorialStepKeys.accountPicker), findsNothing);
+      expect(inKey(TutorialStepKeys.accountPicker, find.text('HDFC Bank')), findsOneWidget);
     });
   });
 

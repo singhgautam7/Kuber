@@ -2324,7 +2324,6 @@
   "themeExpressiveSubtitle": "ਪਿਛੋਕੜ ਵਿੱਚ ਥੀਮ ਦੇ ਰੰਗ ਦੀ ਹਲਕੀ ਝਲਕ",
   "themePureBlackTitle": "ਗੂੜ੍ਹਾ ਕਾਲਾ",
   "themePureBlackSubtitle": "ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕਾਲਾ ਪਿਛੋਕੜ। OLED ਸਕ੍ਰੀਨਾਂ ’ਤੇ ਬੈਟਰੀ ਬਚਦੀ ਹੈ।",
-  "themePureBlackHelperSystem": "ਫ਼ੋਨ ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ",
   "themePureBlackDisabledA11y": "ਗੂੜ੍ਹਾ ਕਾਲਾ। ਬੰਦ। ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।",
   "msLoansReopen": "ਲੋਨ ਮੁੜ ਖੋਲ੍ਹੋ",
   "msLoansReopenTitle": "ਕੀ {name} ਮੁੜ ਖੋਲ੍ਹਣਾ ਹੈ?",
@@ -3387,8 +3386,6 @@
   "trialSuggCurrencyBody": "ਆਪਣੇ ਰੁਪਏ ਵਾਲੇ ਖਾਤਿਆਂ ਦੇ ਨਾਲ USD ਜਾਂ AED ਖਾਤਾ ਵੀ ਟ੍ਰੈਕ ਕਰੋ।",
   "trialSuggCurrencyCta": "ਇੱਕ ਜੋੜੋ",
   "trialRem3CardBody": "ਤੁਹਾਡਾ ਟ੍ਰਾਇਲ {date} ਨੂੰ ਖ਼ਤਮ ਹੋਵੇਗਾ। {n} Pro ਫੀਚਰ ਅਜੇ ਅਜ਼ਮਾਉਣੇ ਬਾਕੀ ਹਨ।",
-  "trialRem3Cta": "ਬਾਕੀ ਕੀ ਹੈ ਦੇਖੋ",
-  "trialLastCta": "ਕੀ ਬਦਲੇਗਾ",
   "trialKeepPro": "Pro ਰੱਖੋ",
   "trialEndTitle": "ਤੁਹਾਡਾ Pro ਟ੍ਰਾਇਲ ਖ਼ਤਮ ਹੋ ਗਿਆ",
   "trialEndBody": "14 ਦਿਨਾਂ ਵਿੱਚ ਤੁਸੀਂ Pro ਨਾਲ ਇਹ ਕੀਤਾ।",
@@ -3768,5 +3765,13 @@
   "wdgDescTrends": "7D, 4W ਅਤੇ 6M ਨਾਲ ਖਰਚ ਦਾ ਰੁਝਾਨ",
   "wdgDescDonut": "ਸ਼੍ਰੇਣੀ ਅਨੁਸਾਰ ਇਸ ਮਹੀਨੇ ਦਾ ਖਰਚ",
   "wdgDescBudget": "ਮੁੱਖ ਬਜਟ ਅਤੇ ਸੀਮਾ ਤੋਂ ਦੂਰੀ",
-  "wdgDescNotes": "ਹਾਲੀਆ ਨੋਟ ਅਤੇ ਨੋਟ ਜੋੜੋ"
+  "wdgDescNotes": "ਹਾਲੀਆ ਨੋਟ ਅਤੇ ਨੋਟ ਜੋੜੋ",
+  "proCardExplore": "Pro ਫੀਚਰ ਦੇਖੋ",
+  "shakeTitle": "ਹਿਲਾ ਕੇ ਜੋੜੋ",
+  "shakeSub": "ਲੈਣ-ਦੇਣ ਜੋੜਨ ਲਈ ਫ਼ੋਨ ਹਿਲਾਓ",
+  "shakeKw": "ਹਿਲਾਉਣਾ ਸ਼ੇਕ ਲੈਣ-ਦੇਣ ਜੋੜੋ ਮੋਸ਼ਨ ਸੈਂਸਰ",
+  "shakePermTitle": "ਮੋਸ਼ਨ ਸੈਂਸਰ",
+  "shakePermDesc": "ਕਿਸੇ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ। ਸਿਰਫ਼ ਕੁਬੇਰ ਖੁੱਲ੍ਹਾ ਹੋਣ ਅਤੇ ਹਿਲਾ ਕੇ ਜੋੜੋ ਚਾਲੂ ਹੋਣ ਵੇਲੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਵੀ ਰਿਕਾਰਡ ਜਾਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
+  "shakeOn": "ਚਾਲੂ",
+  "shakeOff": "ਬੰਦ"
 }

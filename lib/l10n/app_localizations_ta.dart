@@ -8078,10 +8078,6 @@ class AppLocalizationsTa extends AppLocalizations {
       'இருண்ட பயன்முறையில் கருப்பு பின்னணி. OLED திரைகளில் பேட்டரியைச் சேமிக்கும்.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'உங்கள் போன் இருண்ட பயன்முறையில் இருக்கும்போது பொருந்தும்';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'முழு கருப்பு. அணைக்கப்பட்டது. இருண்ட பயன்முறையில் வேலை செய்யும்.';
 
@@ -11868,12 +11864,6 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'மீதமுள்ளதைப் பார்';
-
-  @override
-  String get trialLastCta => 'என்ன மாறும்';
-
-  @override
   String get trialKeepPro => 'Pro வைத்திரு';
 
   @override
@@ -13290,4 +13280,29 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'சமீபத்திய குறிப்புகள், குறிப்பு சேர்';
+
+  @override
+  String get proCardExplore => 'Pro அம்சங்களை ஆராயுங்கள்';
+
+  @override
+  String get shakeTitle => 'குலுக்கிச் சேர்';
+
+  @override
+  String get shakeSub => 'பரிவர்த்தனையைச் சேர்க்க உங்கள் ஃபோனைக் குலுக்குங்கள்';
+
+  @override
+  String get shakeKw => 'குலுக்கு ஷேக் பரிவர்த்தனை சேர் இயக்க சென்சார்';
+
+  @override
+  String get shakePermTitle => 'இயக்க சென்சார்';
+
+  @override
+  String get shakePermDesc =>
+      'எந்த அனுமதியும் தேவையில்லை. குபேர் திறந்திருக்கும்போதும் குலுக்கிச் சேர் இயக்கத்தில் இருக்கும்போதும் மட்டுமே பயன்படுகிறது. எதுவும் பதிவு செய்யப்படுவதோ சேமிக்கப்படுவதோ இல்லை.';
+
+  @override
+  String get shakeOn => 'இயக்கம்';
+
+  @override
+  String get shakeOff => 'நிறுத்தம்';
 }

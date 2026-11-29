@@ -68,6 +68,7 @@ final List<SettingsEntry> kSettingsIndex = [
   SettingsEntry('gallery', SettingsArea.look, Icons.widgets_outlined, (l) => l.setHomeScreenWidgets, (l) => l.setKwGallery),
   SettingsEntry('quickActions', SettingsArea.prefs, Icons.bolt_outlined, (l) => l.setQuickActions, (l) => l.setKwQuickActions),
   SettingsEntry('addMenu', SettingsArea.prefs, Icons.add_circle_outline_rounded, (l) => l.setAddMenu, (l) => l.setKwAddMenu),
+  SettingsEntry('shake', SettingsArea.prefs, Icons.vibration_rounded, (l) => l.shakeTitle, (l) => l.shakeKw),
   SettingsEntry('addTransaction', SettingsArea.main, Icons.post_add_rounded, (l) => l.addSetRow, (l) => l.addSetKw),
   SettingsEntry('language', SettingsArea.prefs, Icons.language_rounded, (l) => l.language, (l) => l.setKwLanguage),
   SettingsEntry('currency', SettingsArea.prefs, Icons.currency_rupee_rounded, (l) => l.currencyLabel, (l) => l.setKwCurrency),

@@ -14071,12 +14071,6 @@ abstract class AppLocalizations {
   /// **'Black background in dark mode. Saves battery on OLED screens.'**
   String get themePureBlackSubtitle;
 
-  /// Helper under the row in System mode. The switch is enabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Applies when your phone is in dark mode'**
-  String get themePureBlackHelperSystem;
-
   /// TalkBack label for the disabled switch in Light mode.
   ///
   /// In en, this message translates to:
@@ -19653,25 +19647,25 @@ abstract class AppLocalizations {
   /// No description provided for @balCmpSpendMore.
   ///
   /// In en, this message translates to:
-  /// **'Spending {amount} more than last month'**
+  /// **'Spent {amount} more than last month'**
   String balCmpSpendMore(String amount);
 
   /// No description provided for @balCmpSpendLess.
   ///
   /// In en, this message translates to:
-  /// **'Spending {amount} less than last month'**
+  /// **'Spent {amount} less than last month'**
   String balCmpSpendLess(String amount);
 
   /// No description provided for @balCmpEarnMore.
   ///
   /// In en, this message translates to:
-  /// **'Earnings {amount} more than last month'**
+  /// **'Earned {amount} more than last month'**
   String balCmpEarnMore(String amount);
 
   /// No description provided for @balCmpEarnLess.
   ///
   /// In en, this message translates to:
-  /// **'Earnings {amount} less than last month'**
+  /// **'Earned {amount} less than last month'**
   String balCmpEarnLess(String amount);
 
   /// No description provided for @balCmpSame.
@@ -20465,18 +20459,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your trial ends on {date}. {n} Pro features are still to try.'**
   String trialRem3CardBody(String date, String n);
-
-  /// No description provided for @trialRem3Cta.
-  ///
-  /// In en, this message translates to:
-  /// **'See what\'s left'**
-  String get trialRem3Cta;
-
-  /// No description provided for @trialLastCta.
-  ///
-  /// In en, this message translates to:
-  /// **'What changes'**
-  String get trialLastCta;
 
   /// No description provided for @trialKeepPro.
   ///
@@ -22757,6 +22739,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent notes with Add note'**
   String get wdgDescNotes;
+
+  /// No description provided for @proCardExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore Pro features'**
+  String get proCardExplore;
+
+  /// No description provided for @shakeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake to add'**
+  String get shakeTitle;
+
+  /// No description provided for @shakeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shake your phone to add a transaction'**
+  String get shakeSub;
+
+  /// No description provided for @shakeKw.
+  ///
+  /// In en, this message translates to:
+  /// **'shake add transaction motion sensor gesture'**
+  String get shakeKw;
+
+  /// No description provided for @shakePermTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion sensor'**
+  String get shakePermTitle;
+
+  /// No description provided for @shakePermDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.'**
+  String get shakePermDesc;
+
+  /// No description provided for @shakeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'ON'**
+  String get shakeOn;
+
+  /// No description provided for @shakeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'OFF'**
+  String get shakeOff;
 }
 
 class _AppLocalizationsDelegate

@@ -2324,7 +2324,6 @@
   "themeExpressiveSubtitle": "నేపథ్యానికి థీమ్ రంగు ఛాయ",
   "themePureBlackTitle": "పూర్తి నలుపు",
   "themePureBlackSubtitle": "డార్క్ మోడ్‌లో నల్లని నేపథ్యం. OLED స్క్రీన్‌లలో బ్యాటరీ ఆదా అవుతుంది.",
-  "themePureBlackHelperSystem": "మీ ఫోన్ డార్క్ మోడ్‌లో ఉన్నప్పుడు వర్తిస్తుంది",
   "themePureBlackDisabledA11y": "పూర్తి నలుపు. ఆఫ్. డార్క్ మోడ్‌లో పనిచేస్తుంది.",
   "msLoansReopen": "లోన్‌ను మళ్లీ తెరవండి",
   "msLoansReopenTitle": "{name}ను మళ్లీ తెరవాలా?",
@@ -3387,8 +3386,6 @@
   "trialSuggCurrencyBody": "మీ రూపాయి ఖాతాలతో పాటు USD లేదా AED ఖాతాను కూడా ట్రాక్ చేయండి.",
   "trialSuggCurrencyCta": "ఒకటి జోడించు",
   "trialRem3CardBody": "మీ ట్రయల్ {date}న ముగుస్తుంది. {n} Pro ఫీచర్లు ఇంకా ప్రయత్నించాలి.",
-  "trialRem3Cta": "మిగిలినవి చూడండి",
-  "trialLastCta": "ఏం మారుతుంది",
   "trialKeepPro": "Pro ఉంచుకోండి",
   "trialEndTitle": "మీ Pro ట్రయల్ ముగిసింది",
   "trialEndBody": "14 రోజుల్లో మీరు Proతో చేసింది ఇది.",
@@ -3768,5 +3765,13 @@
   "wdgDescTrends": "7D, 4W, 6M తో ఖర్చు ధోరణి",
   "wdgDescDonut": "వర్గం వారీగా ఈ నెల ఖర్చు",
   "wdgDescBudget": "ప్రధాన బడ్జెట్లు, పరిమితికి దూరం",
-  "wdgDescNotes": "ఇటీవలి నోట్స్, నోట్ జోడించు"
+  "wdgDescNotes": "ఇటీవలి నోట్స్, నోట్ జోడించు",
+  "proCardExplore": "Pro ఫీచర్లను చూడండి",
+  "shakeTitle": "ఊపి జోడించండి",
+  "shakeSub": "లావాదేవీని జోడించడానికి ఫోన్‌ను ఊపండి",
+  "shakeKw": "ఊపడం షేక్ లావాదేవీ జోడించు మోషన్ సెన్సర్",
+  "shakePermTitle": "మోషన్ సెన్సర్",
+  "shakePermDesc": "ఎలాంటి అనుమతి అవసరం లేదు. కుబేర్ తెరిచి ఉన్నప్పుడు, ఊపి జోడించండి ఆన్‌లో ఉన్నప్పుడు మాత్రమే ఉపయోగిస్తారు. ఏదీ రికార్డ్ చేయబడదు లేదా నిల్వ చేయబడదు.",
+  "shakeOn": "ఆన్",
+  "shakeOff": "ఆఫ్"
 }

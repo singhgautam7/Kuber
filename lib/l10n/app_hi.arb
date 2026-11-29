@@ -2324,7 +2324,6 @@
   "themeExpressiveSubtitle": "पृष्ठभूमि में थीम का रंग हल्का दिखे",
   "themePureBlackTitle": "गहरा काला",
   "themePureBlackSubtitle": "डार्क मोड में काली पृष्ठभूमि। OLED स्क्रीन पर बैटरी बचती है।",
-  "themePureBlackHelperSystem": "फ़ोन डार्क मोड में हो तब लागू होता है",
   "themePureBlackDisabledA11y": "गहरा काला। बंद। डार्क मोड में काम करता है।",
   "msLoansReopen": "लोन फिर से खोलें",
   "msLoansReopenTitle": "{name} फिर से खोलें?",
@@ -3387,8 +3386,6 @@
   "trialSuggCurrencyBody": "अपने रुपये वाले खातों के साथ USD या AED खाता भी ट्रैक करें।",
   "trialSuggCurrencyCta": "एक जोड़ें",
   "trialRem3CardBody": "आपका ट्रायल {date} को ख़त्म होगा। {n} Pro फीचर अभी आज़माने बाक़ी हैं।",
-  "trialRem3Cta": "बाक़ी देखें",
-  "trialLastCta": "क्या बदलेगा",
   "trialKeepPro": "Pro रखें",
   "trialEndTitle": "आपका Pro ट्रायल ख़त्म हो गया",
   "trialEndBody": "14 दिनों में आपने Pro से यह किया।",
@@ -3768,5 +3765,13 @@
   "wdgDescTrends": "7D, 4W और 6M के साथ खर्च का रुझान",
   "wdgDescDonut": "श्रेणी के अनुसार इस महीने का खर्च",
   "wdgDescBudget": "शीर्ष बजट और सीमा से दूरी",
-  "wdgDescNotes": "हाल के नोट्स और नोट जोड़ें"
+  "wdgDescNotes": "हाल के नोट्स और नोट जोड़ें",
+  "proCardExplore": "Pro फीचर देखें",
+  "shakeTitle": "हिलाकर जोड़ें",
+  "shakeSub": "लेनदेन जोड़ने के लिए फ़ोन को हिलाएँ",
+  "shakeKw": "हिलाना शेक लेनदेन जोड़ें मोशन सेंसर",
+  "shakePermTitle": "मोशन सेंसर",
+  "shakePermDesc": "किसी अनुमति की ज़रूरत नहीं। केवल तब उपयोग होता है जब कुबेर खुला हो और हिलाकर जोड़ें चालू हो। कुछ भी रिकॉर्ड या सेव नहीं होता।",
+  "shakeOn": "चालू",
+  "shakeOff": "बंद"
 }

@@ -8000,9 +8000,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'ডার্ক মোডে কালো পটভূমি। OLED স্ক্রিনে ব্যাটারি বাঁচে।';
 
   @override
-  String get themePureBlackHelperSystem => 'ফোন ডার্ক মোডে থাকলে প্রযোজ্য';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'গাঢ় কালো। বন্ধ। ডার্ক মোডে কাজ করে।';
 
@@ -11732,12 +11729,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'কী বাকি দেখুন';
-
-  @override
-  String get trialLastCta => 'কী বদলাবে';
-
-  @override
   String get trialKeepPro => 'Pro রাখুন';
 
   @override
@@ -13141,4 +13132,29 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'সাম্প্রতিক নোট ও নোট যোগ';
+
+  @override
+  String get proCardExplore => 'Pro ফিচার দেখুন';
+
+  @override
+  String get shakeTitle => 'ঝাঁকিয়ে যোগ করুন';
+
+  @override
+  String get shakeSub => 'লেনদেন যোগ করতে ফোন ঝাঁকান';
+
+  @override
+  String get shakeKw => 'ঝাঁকানো শেক লেনদেন যোগ মোশন সেন্সর';
+
+  @override
+  String get shakePermTitle => 'মোশন সেন্সর';
+
+  @override
+  String get shakePermDesc =>
+      'কোনো অনুমতি লাগে না। শুধু কুবের খোলা থাকলে এবং ঝাঁকিয়ে যোগ করুন চালু থাকলে ব্যবহৃত হয়। কিছুই রেকর্ড বা সংরক্ষণ করা হয় না।';
+
+  @override
+  String get shakeOn => 'চালু';
+
+  @override
+  String get shakeOff => 'বন্ধ';
 }

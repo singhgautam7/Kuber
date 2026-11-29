@@ -23,7 +23,12 @@
   it there. Amount, date, account and type are changed from that item, so
   the two always match. Note, tags and attachments stay editable.
 - **Voice add** is always in the + long-press menu. If the microphone is off,
-  Kuber asks for it or lets you type instead.
+  Kuber asks for it or lets you type instead. While it listens it shows
+  examples of what to say, and "Learn how to use it" opens the Quick Add
+  guide.
+- **Shake to add** (Settings, Shortcuts, off by default): shake your phone on
+  any screen to open Add transaction, with a short vibration. Android only;
+  it needs no permission and is listed on the Permissions screen.
 - **Data** (backup, import, export) can be added to the bottom bar shortcuts.
   New installs and anyone who never changed their shortcuts get it by default.
 - **Home screen widgets, redesigned:** every widget is resizable, uses your
@@ -39,6 +44,16 @@
 
 - The same tap ripple on every card, row, menu item and chip.
 - Importing a large CSV is much faster and the app stays responsive.
+- Pro trial tips now appear in the Home suggestion card, one at a time, and
+  can be dismissed there. The Kuber Pro button on Home always opens the Pro
+  page; during the trial it has "Explore Pro features".
+- Home balance card: the comparison now reads "Spent ₹X more than last
+  month", and when it is too long for the line it scrolls slowly instead of
+  being cut off.
+- When opened straight from a widget or shortcut, Add transaction shows
+  placeholders in Category and Account for a moment and fades the values in,
+  instead of a loading sign.
+- Theme settings: removed the extra line under Pure black in System mode.
 - Possible duplicates are matched one for one, so two real teas on the same
   day are never both skipped.
 

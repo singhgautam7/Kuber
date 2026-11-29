@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_button.dart';
+import '../../../shared/widgets/kuber_chips.dart';
 import '../services/quick_add_voice_controller.dart';
 import 'quick_add_waveform.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
@@ -19,6 +20,9 @@ class QuickAddVoiceOverlay extends StatelessWidget {
   final VoidCallback onAllowMic;
   final VoidCallback onOpenSettings;
 
+  /// Opens the Quick Add how-to. Null hides the "Learn how to use it" button.
+  final VoidCallback? onLearn;
+
   const QuickAddVoiceOverlay({
     super.key,
     required this.controller,
@@ -28,7 +32,15 @@ class QuickAddVoiceOverlay extends StatelessWidget {
     required this.onRetry,
     required this.onAllowMic,
     required this.onOpenSettings,
+    this.onLearn,
   });
+
+  /// Spoken examples. Each one is checked against the parser in tests.
+  static const examples = <String>[
+    'Spent 250 on groceries',
+    '120 petrol from cash',
+    'Received 50000 salary',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -126,42 +138,87 @@ class QuickAddVoiceOverlay extends StatelessWidget {
   Widget _listening(BuildContext context, ColorScheme cs, bool reducedMotion) {
     return Column(
       children: [
-        const Spacer(),
-        QuickAddWaveform(
-          amplitude: controller.amplitude,
-          color: cs.primary,
-          reducedMotion: reducedMotion,
-        ),
-        const SizedBox(height: KuberSpace.xl),
-        ValueListenableBuilder<String>(
-          valueListenable: controller.transcript,
-          builder: (context, text, _) => Text(
-            text.isEmpty ? 'Listening…' : text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 22,
-              height: 1.35,
-              color: text.isEmpty ? cs.onSurfaceVariant : cs.onSurface,
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  QuickAddWaveform(
+                    amplitude: controller.amplitude,
+                    color: cs.primary,
+                    reducedMotion: reducedMotion,
+                  ),
+                  const SizedBox(height: KuberSpace.xl),
+                  ValueListenableBuilder<String>(
+                    valueListenable: controller.transcript,
+                    builder: (context, text, _) => Text(
+                      text.isEmpty ? 'Listening…' : text,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 22,
+                        height: 1.35,
+                        color: text.isEmpty ? cs.onSurfaceVariant : cs.onSurface,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: KuberSpace.lg),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.lock_outline_rounded,
+                        size: 13,
+                        color: cs.onSurfaceVariant,
+                      ),
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          'On-device · nothing leaves your phone',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: cs.onSurfaceVariant,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: KuberSpace.lg),
+                  ValueListenableBuilder<String>(
+                    valueListenable: controller.transcript,
+                    builder: (context, text, child) => AnimatedOpacity(
+                      opacity: text.isEmpty ? 1 : 0,
+                      duration: reducedMotion
+                          ? KuberMotion.fxInstant
+                          : KuberMotion.fxFast,
+                      child: ExcludeSemantics(excluding: text.isNotEmpty, child: child),
+                    ),
+                    child: Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: KuberSpace.sm,
+                      runSpacing: KuberSpace.sm,
+                      children: [
+                        for (final e in examples)
+                          KuberChip(label: '“$e”', showCheck: false, shrink: true, maxLines: 2),
+                      ],
+                    ),
+                  ),
+                  if (onLearn != null) ...[
+                    const SizedBox(height: KuberSpace.md),
+                    AppButton(
+                      label: 'Learn how to use it',
+                      type: AppButtonType.normal,
+                      icon: Icons.help_outline_rounded,
+                      height: 40,
+                      onPressed: onLearn,
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
         ),
-        const SizedBox(height: KuberSpace.lg),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(
-              Icons.lock_outline_rounded,
-              size: 13,
-              color: cs.onSurfaceVariant,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              'On-device · nothing leaves your phone',
-              style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant),
-            ),
-          ],
-        ),
-        const Spacer(),
+        const SizedBox(height: KuberSpace.md),
         Row(
           children: [
             Expanded(

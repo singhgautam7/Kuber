@@ -2324,7 +2324,6 @@
   "themeExpressiveSubtitle": "পটভূমিতে থিমের রঙের হালকা আভা",
   "themePureBlackTitle": "গাঢ় কালো",
   "themePureBlackSubtitle": "ডার্ক মোডে কালো পটভূমি। OLED স্ক্রিনে ব্যাটারি বাঁচে।",
-  "themePureBlackHelperSystem": "ফোন ডার্ক মোডে থাকলে প্রযোজ্য",
   "themePureBlackDisabledA11y": "গাঢ় কালো। বন্ধ। ডার্ক মোডে কাজ করে।",
   "msLoansReopen": "লোন আবার চালু করুন",
   "msLoansReopenTitle": "{name} আবার চালু করবেন?",
@@ -3387,8 +3386,6 @@
   "trialSuggCurrencyBody": "আপনার টাকার অ্যাকাউন্টের পাশে USD বা AED অ্যাকাউন্টও ট্র্যাক করুন।",
   "trialSuggCurrencyCta": "একটি যোগ করুন",
   "trialRem3CardBody": "আপনার ট্রায়াল {date}-এ শেষ হবে। {n}টি Pro ফিচার এখনও চেষ্টা করা বাকি।",
-  "trialRem3Cta": "কী বাকি দেখুন",
-  "trialLastCta": "কী বদলাবে",
   "trialKeepPro": "Pro রাখুন",
   "trialEndTitle": "আপনার Pro ট্রায়াল শেষ হয়েছে",
   "trialEndBody": "১৪ দিনে আপনি Pro দিয়ে এটা করেছেন।",
@@ -3768,5 +3765,13 @@
   "wdgDescTrends": "7D, 4W ও 6M সহ খরচের ধারা",
   "wdgDescDonut": "বিভাগ অনুযায়ী এই মাসের খরচ",
   "wdgDescBudget": "শীর্ষ বাজেট ও সীমা থেকে দূরত্ব",
-  "wdgDescNotes": "সাম্প্রতিক নোট ও নোট যোগ"
+  "wdgDescNotes": "সাম্প্রতিক নোট ও নোট যোগ",
+  "proCardExplore": "Pro ফিচার দেখুন",
+  "shakeTitle": "ঝাঁকিয়ে যোগ করুন",
+  "shakeSub": "লেনদেন যোগ করতে ফোন ঝাঁকান",
+  "shakeKw": "ঝাঁকানো শেক লেনদেন যোগ মোশন সেন্সর",
+  "shakePermTitle": "মোশন সেন্সর",
+  "shakePermDesc": "কোনো অনুমতি লাগে না। শুধু কুবের খোলা থাকলে এবং ঝাঁকিয়ে যোগ করুন চালু থাকলে ব্যবহৃত হয়। কিছুই রেকর্ড বা সংরক্ষণ করা হয় না।",
+  "shakeOn": "চালু",
+  "shakeOff": "বন্ধ"
 }

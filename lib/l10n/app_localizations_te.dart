@@ -8027,10 +8027,6 @@ class AppLocalizationsTe extends AppLocalizations {
       'డార్క్ మోడ్‌లో నల్లని నేపథ్యం. OLED స్క్రీన్‌లలో బ్యాటరీ ఆదా అవుతుంది.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'మీ ఫోన్ డార్క్ మోడ్‌లో ఉన్నప్పుడు వర్తిస్తుంది';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'పూర్తి నలుపు. ఆఫ్. డార్క్ మోడ్‌లో పనిచేస్తుంది.';
 
@@ -11789,12 +11785,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'మిగిలినవి చూడండి';
-
-  @override
-  String get trialLastCta => 'ఏం మారుతుంది';
-
-  @override
   String get trialKeepPro => 'Pro ఉంచుకోండి';
 
   @override
@@ -13202,4 +13192,29 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'ఇటీవలి నోట్స్, నోట్ జోడించు';
+
+  @override
+  String get proCardExplore => 'Pro ఫీచర్లను చూడండి';
+
+  @override
+  String get shakeTitle => 'ఊపి జోడించండి';
+
+  @override
+  String get shakeSub => 'లావాదేవీని జోడించడానికి ఫోన్‌ను ఊపండి';
+
+  @override
+  String get shakeKw => 'ఊపడం షేక్ లావాదేవీ జోడించు మోషన్ సెన్సర్';
+
+  @override
+  String get shakePermTitle => 'మోషన్ సెన్సర్';
+
+  @override
+  String get shakePermDesc =>
+      'ఎలాంటి అనుమతి అవసరం లేదు. కుబేర్ తెరిచి ఉన్నప్పుడు, ఊపి జోడించండి ఆన్‌లో ఉన్నప్పుడు మాత్రమే ఉపయోగిస్తారు. ఏదీ రికార్డ్ చేయబడదు లేదా నిల్వ చేయబడదు.';
+
+  @override
+  String get shakeOn => 'ఆన్';
+
+  @override
+  String get shakeOff => 'ఆఫ్';
 }

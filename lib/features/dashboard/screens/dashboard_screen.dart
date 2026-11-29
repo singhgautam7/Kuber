@@ -18,7 +18,6 @@ import '../../tutorial/models/tutorial_step_keys.dart';
 import '../../widget_editor/models/home_widget_config.dart';
 import '../../widget_editor/providers/widget_editor_provider.dart';
 import '../../charts/widgets/income_expense_home_section.dart';
-import '../../pro/trial/widgets/pro_suggestion_slot.dart';
 import '../../pro/trial/widgets/trial_sheet.dart';
 import '../widgets/balance_hero_card.dart';
 import '../widgets/home_header.dart';
@@ -161,7 +160,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
     'budget_snapshot',
     'smart_insights',
     'sms_import_widget',
-    'balance_hero_slot',
   };
 
   /// Map a widget id from the catalog to its actual implementation. Hidden
@@ -174,9 +172,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         key: TutorialStepKeys.dashboardBalanceCard,
         child: const _BalanceHeroSection(),
       ),
-      // Trial claim / suggestion / reminder card under the balance card
-      // (v7.0.0-b). Collapses to nothing outside a trial and for Pro users.
-      'balance_hero_slot' => const ProSuggestionSlot(place: ProSuggestionPlace.home),
       'quick_add' => QuickAddWidget(key: TutorialStepKeys.quickAddFab),
       'spending_stats' => const RepaintBoundary(child: SpendingStatsCard()),
       'home_accounts' => const RepaintBoundary(child: HomeAccountsCard()),
@@ -286,10 +281,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         return <Widget>[
           // Each widget owns its own bottom spacing (see _buildHomeWidget) so a
           // widget that self-hides in an empty state leaves no gap.
-          for (final c in visible) ...[
-            _buildHomeWidget(c.id),
-            if (c.id == 'balance_hero') _buildHomeWidget('balance_hero_slot'),
-          ],
+          for (final c in visible) _buildHomeWidget(c.id),
           const EditWidgetsButton(scope: WidgetEditorScope.home),
           if (isV2) const _HomeV2WaitingLine(),
         ];

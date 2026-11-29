@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../../../core/models/info_config.dart';
+import '../../../shared/widgets/kuber_info_bottom_sheet.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../core/services/shortcut_pin_service.dart';
@@ -290,6 +291,12 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
             onRetry: _startVoice,
             onAllowMic: _startVoice,
             onOpenSettings: openAppSettings,
+            // Close Voice add (mic off), then show the Quick Add how-to.
+            onLearn: () {
+              _voice.cancel();
+              _restorePreVoiceText();
+              KuberInfoBottomSheet.show(context, _infoConfig());
+            },
           ),
         ],
       ),

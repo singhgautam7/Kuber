@@ -2,8 +2,10 @@ import 'package:kuber/core/utils/locale_font.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../../../core/services/shake_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/breakpoints.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -418,6 +420,22 @@ class PermissionsScreen extends ConsumerWidget {
                           statusTextOverride: 'ALWAYS GRANTED',
                           lang: lang,
                         ),
+                        if (shakeSupported)
+                          _PermissionCard(
+                            icon: Icons.vibration_rounded,
+                            title: context.l10n.shakePermTitle,
+                            description: context.l10n.shakePermDesc,
+                            status: AppPermissionStatus.notRequired,
+                            badge: ref.watch(shakeToAddProvider)
+                                ? context.l10n.shakeOn
+                                : context.l10n.shakeOff,
+                            badgeTone: ref.watch(shakeToAddProvider)
+                                ? KuberTone.income
+                                : KuberTone.neutral,
+                            lang: lang,
+                            onTap: () => context.push(
+                                '/more/settings/preferences?row=shake'),
+                          ),
                       ],
                     ),
                     const SizedBox(height: KuberSpace.xl),
@@ -456,6 +474,8 @@ class _PermissionCard extends StatelessWidget {
   final String? statusTextOverride;
   final String lang;
   final VoidCallback? onTap;
+  final String? badge;
+  final KuberTone? badgeTone;
 
   const _PermissionCard({
     required this.icon,
@@ -465,6 +485,8 @@ class _PermissionCard extends StatelessWidget {
     required this.lang,
     this.statusTextOverride,
     this.onTap,
+    this.badge,
+    this.badgeTone,
   });
 
   @override
@@ -481,10 +503,11 @@ class _PermissionCard extends StatelessWidget {
     return KuberListRow(
       leading: KuberIconTile(icon: icon),
       title: title,
-      titleTrailing: KuberPill(label: badgeText, tone: tone),
+      titleTrailing:
+          KuberPill(label: badge ?? badgeText, tone: badgeTone ?? tone),
       subtitle: description,
       subtitleLines: 6,
-      onTap: status == AppPermissionStatus.denied ? onTap : null,
+      onTap: badge != null || status == AppPermissionStatus.denied ? onTap : null,
     );
   }
 }

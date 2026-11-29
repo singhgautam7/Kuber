@@ -7999,10 +7999,6 @@ class AppLocalizationsMr extends AppLocalizations {
       'डार्क मोडमध्ये काळी पार्श्वभूमी. OLED स्क्रीनवर बॅटरी वाचते.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'फोन डार्क मोडमध्ये असताना लागू होते';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'गडद काळा. बंद. डार्क मोडमध्ये चालते.';
 
@@ -11738,12 +11734,6 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'काय बाकी ते पहा';
-
-  @override
-  String get trialLastCta => 'काय बदलेल';
-
-  @override
   String get trialKeepPro => 'Pro ठेवा';
 
   @override
@@ -13148,4 +13138,29 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'अलीकडील नोट्स आणि नोट जोडा';
+
+  @override
+  String get proCardExplore => 'Pro फीचर्स पाहा';
+
+  @override
+  String get shakeTitle => 'हलवून जोडा';
+
+  @override
+  String get shakeSub => 'व्यवहार जोडण्यासाठी फोन हलवा';
+
+  @override
+  String get shakeKw => 'हलवणे शेक व्यवहार जोडा मोशन सेन्सर';
+
+  @override
+  String get shakePermTitle => 'मोशन सेन्सर';
+
+  @override
+  String get shakePermDesc =>
+      'कोणत्याही परवानगीची गरज नाही. फक्त कुबेर उघडे असताना आणि हलवून जोडा चालू असताना वापरले जाते. काहीही रेकॉर्ड किंवा साठवले जात नाही.';
+
+  @override
+  String get shakeOn => 'चालू';
+
+  @override
+  String get shakeOff => 'बंद';
 }

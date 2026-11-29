@@ -5687,10 +5687,6 @@
   "@themePureBlackSubtitle": {
     "description": "Switch subtitle. Always shown."
   },
-  "themePureBlackHelperSystem": "Applies when your phone is in dark mode",
-  "@themePureBlackHelperSystem": {
-    "description": "Helper under the row in System mode. The switch is enabled."
-  },
   "themePureBlackDisabledA11y": "Pure black. Off. Works in dark mode.",
   "@themePureBlackDisabledA11y": {
     "description": "TalkBack label for the disabled switch in Light mode."
@@ -7714,7 +7710,7 @@
       }
     }
   },
-  "balCmpSpendMore": "Spending {amount} more than last month",
+  "balCmpSpendMore": "Spent {amount} more than last month",
   "@balCmpSpendMore": {
     "placeholders": {
       "amount": {
@@ -7722,7 +7718,7 @@
       }
     }
   },
-  "balCmpSpendLess": "Spending {amount} less than last month",
+  "balCmpSpendLess": "Spent {amount} less than last month",
   "@balCmpSpendLess": {
     "placeholders": {
       "amount": {
@@ -7730,7 +7726,7 @@
       }
     }
   },
-  "balCmpEarnMore": "Earnings {amount} more than last month",
+  "balCmpEarnMore": "Earned {amount} more than last month",
   "@balCmpEarnMore": {
     "placeholders": {
       "amount": {
@@ -7738,7 +7734,7 @@
       }
     }
   },
-  "balCmpEarnLess": "Earnings {amount} less than last month",
+  "balCmpEarnLess": "Earned {amount} less than last month",
   "@balCmpEarnLess": {
     "placeholders": {
       "amount": {
@@ -8060,8 +8056,6 @@
       }
     }
   },
-  "trialRem3Cta": "See what's left",
-  "trialLastCta": "What changes",
   "trialKeepPro": "Keep Pro",
   "trialEndTitle": "Your Pro trial has ended",
   "trialEndBody": "Here's what you did with Pro in 14 days.",
@@ -9085,5 +9079,13 @@
   "wdgDescTrends": "Spending trend with 7D, 4W and 6M",
   "wdgDescDonut": "This month's spending by category",
   "wdgDescBudget": "Top budgets and how close they are to the limit",
-  "wdgDescNotes": "Recent notes with Add note"
+  "wdgDescNotes": "Recent notes with Add note",
+  "proCardExplore": "Explore Pro features",
+  "shakeTitle": "Shake to add",
+  "shakeSub": "Shake your phone to add a transaction",
+  "shakeKw": "shake add transaction motion sensor gesture",
+  "shakePermTitle": "Motion sensor",
+  "shakePermDesc": "No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.",
+  "shakeOn": "ON",
+  "shakeOff": "OFF"
 }

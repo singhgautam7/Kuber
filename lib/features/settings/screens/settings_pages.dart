@@ -34,6 +34,7 @@ import '../../widget_editor/models/home_widget_config.dart';
 import '../../widget_editor/providers/widget_editor_provider.dart';
 import '../providers/settings_provider.dart';
 import '../../../core/motion/motion.dart';
+import '../../../core/services/shake_service.dart';
 import '../widgets/currency_selector_sheet.dart';
 import '../widgets/floating_header_sheet.dart';
 import '../widgets/motion_sheet.dart';
@@ -544,6 +545,17 @@ class AppPreferencesScreen extends ConsumerWidget {
               onTap: () => context.push('/settings/add-menu'),
               trailing: _trailing(context),
             )),
+            if (shakeSupported)
+              SettingsAnchor('shake', child: SettingsTile(
+                icon: Icons.vibration_rounded,
+                label: l.shakeTitle,
+                subtitle: l.shakeSub,
+                trailing: Switch(
+                  value: ref.watch(shakeToAddProvider),
+                  onChanged: (v) => ref.read(shakeToAddProvider.notifier).set(v),
+                  activeTrackColor: cs.primary,
+                ),
+              )),
           ],
         ),
         Padding(

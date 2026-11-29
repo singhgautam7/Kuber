@@ -59,6 +59,7 @@ class MotionBoot {
   /// same boot read, so Add transaction opens without touching storage.
   final AddTxnPrefs addTxn;
   final bool voiceAddBadgeSeen;
+  final bool shakeToAdd;
   const MotionBoot({
     this.pref = MotionPreference.auto,
     this.device = DeviceClass.unknown,
@@ -66,6 +67,7 @@ class MotionBoot {
     this.floatingHeader = FloatingHeaderMode.always,
     this.addTxn = const AddTxnPrefs(),
     this.voiceAddBadgeSeen = false,
+    this.shakeToAdd = false,
   });
 
   factory MotionBoot.fromPrefs(SharedPreferences p) => MotionBoot(
@@ -76,6 +78,7 @@ class MotionBoot {
             _at(FloatingHeaderMode.values, p.getInt(PrefsKeys.floatingHeader)),
         addTxn: AddTxnPrefs.fromPrefs(p),
         voiceAddBadgeSeen: p.getBool(PrefsKeys.voiceAddBadgeSeen) ?? false,
+        shakeToAdd: p.getBool(PrefsKeys.shakeToAdd) ?? false,
       );
 }
 

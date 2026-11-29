@@ -2324,7 +2324,6 @@
   "themeExpressiveSubtitle": "पार्श्वभूमीला थीमच्या रंगाची छटा",
   "themePureBlackTitle": "गडद काळा",
   "themePureBlackSubtitle": "डार्क मोडमध्ये काळी पार्श्वभूमी. OLED स्क्रीनवर बॅटरी वाचते.",
-  "themePureBlackHelperSystem": "फोन डार्क मोडमध्ये असताना लागू होते",
   "themePureBlackDisabledA11y": "गडद काळा. बंद. डार्क मोडमध्ये चालते.",
   "msLoansReopen": "कर्ज पुन्हा सुरू करा",
   "msLoansReopenTitle": "{name} पुन्हा सुरू करायचे?",
@@ -3387,8 +3386,6 @@
   "trialSuggCurrencyBody": "तुमच्या रुपयातील खात्यांसोबत USD किंवा AED खातेही ट्रॅक करा.",
   "trialSuggCurrencyCta": "एक जोडा",
   "trialRem3CardBody": "तुमचा ट्रायल {date} ला संपेल. {n} Pro फीचर्स अजून वापरायचे आहेत.",
-  "trialRem3Cta": "काय बाकी ते पहा",
-  "trialLastCta": "काय बदलेल",
   "trialKeepPro": "Pro ठेवा",
   "trialEndTitle": "तुमचा Pro ट्रायल संपला",
   "trialEndBody": "14 दिवसांत तुम्ही Pro ने हे केले.",
@@ -3768,5 +3765,13 @@
   "wdgDescTrends": "7D, 4W आणि 6M सह खर्चाचा कल",
   "wdgDescDonut": "श्रेणीनुसार या महिन्याचा खर्च",
   "wdgDescBudget": "मुख्य बजेट आणि मर्यादेपासून अंतर",
-  "wdgDescNotes": "अलीकडील नोट्स आणि नोट जोडा"
+  "wdgDescNotes": "अलीकडील नोट्स आणि नोट जोडा",
+  "proCardExplore": "Pro फीचर्स पाहा",
+  "shakeTitle": "हलवून जोडा",
+  "shakeSub": "व्यवहार जोडण्यासाठी फोन हलवा",
+  "shakeKw": "हलवणे शेक व्यवहार जोडा मोशन सेन्सर",
+  "shakePermTitle": "मोशन सेन्सर",
+  "shakePermDesc": "कोणत्याही परवानगीची गरज नाही. फक्त कुबेर उघडे असताना आणि हलवून जोडा चालू असताना वापरले जाते. काहीही रेकॉर्ड किंवा साठवले जात नाही.",
+  "shakeOn": "चालू",
+  "shakeOff": "बंद"
 }

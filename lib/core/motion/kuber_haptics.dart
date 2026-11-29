@@ -56,4 +56,8 @@ abstract final class KuberHaptics {
   static void reject() {
     if (_allow()) HapticFeedback.heavyImpact();
   }
+
+  /// Shake to add: the vibration is the feature's answer to the shake, so it
+  /// plays even with the Haptics switch off (that switch is for UI taps).
+  static void shake() => HapticFeedback.mediumImpact();
 }

@@ -180,6 +180,17 @@ class TrialSuggestionsNotifier extends Notifier<TrialSuggestionState> {
     _save();
   }
 
+  /// Undo of [dismiss] (the Home card's snackbar).
+  void restore(ProTrialFeature f) {
+    state = state.copyWith(dismissed: {...state.dismissed}..remove(f));
+    _save();
+  }
+
+  void restoreReminder(bool last) {
+    state = state.copyWith(reminderDismissed: {...state.reminderDismissed}..remove(last ? 'last' : 'r3'));
+    _save();
+  }
+
   void dismissReminder(bool last) {
     state = state.copyWith(reminderDismissed: {...state.reminderDismissed, last ? 'last' : 'r3'});
     _save();

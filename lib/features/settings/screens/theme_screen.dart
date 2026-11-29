@@ -194,24 +194,6 @@ class ThemeScreen extends ConsumerWidget {
                 },
               ),
             )),
-            // System only: when Pure black applies. (Light shows no helper,
-            // the dimmed row says it; user review.)
-            if (mode == ThemeMode.system)
-              Padding(
-                padding: const EdgeInsets.only(left: KuberSpace.lg, top: KuberSpace.sm),
-                child: Row(
-                  spacing: 6,
-                  children: [
-                    Icon(Icons.info_outline_rounded, size: 14, color: cs.onSurfaceVariant),
-                    Expanded(
-                      child: Text(
-                        l.themePureBlackHelperSystem,
-                        style: theme.textTheme.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             const SizedBox(height: KuberSpace.lg),
             _TwoColumnGrid(
               children: [

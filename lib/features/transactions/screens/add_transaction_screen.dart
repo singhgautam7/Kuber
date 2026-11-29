@@ -620,6 +620,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     AsyncValue<List<Account>> accounts,
   ) {
     final accs = accounts.valueOrNull ?? [];
+    final accountsLoading = accounts.valueOrNull == null && accounts.isLoading;
     final fromAccount = _selectedFromAccountId != null
         ? accs.where((a) => a.id == _selectedFromAccountId).firstOrNull
         : null;
@@ -699,6 +700,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 TransferAccountTile(
                   label: context.l10n.fromAccount,
                   account: fromAccount,
+                  loading: accountsLoading,
                   onTap: () => _showTransferAccountPicker(
                     isFrom: true,
                     excludeId: _selectedToAccountId,
@@ -707,6 +709,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 TransferAccountTile(
                   label: context.l10n.toAccount,
                   account: toAccount,
+                  loading: accountsLoading,
                   onTap: () => _showTransferAccountPicker(
                     isFrom: false,
                     excludeId: _selectedFromAccountId,
@@ -814,57 +817,49 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     return Row(
       children: [
         Expanded(
-          child: categoryMap.when(
-            loading: () =>
-                _buildSelectorTilePlaceholder(context.l10n.categoryUpper),
-            error: (_, _) =>
-                _buildSelectorTilePlaceholder(context.l10n.categoryUpper),
-            data: (catMap) {
-              final cat = _selectedCategoryId != null
-                  ? catMap[_selectedCategoryId]
-                  : null;
-              return SelectorTile(
-                key: TutorialStepKeys.categoryPicker,
-                label: context.l10n.categoryUpper,
-                icon: cat != null
-                    ? IconMapper.fromString(cat.icon)
-                    : Icons.category_outlined,
-                value: cat?.name ?? context.l10n.selectLabel,
-                isPlaceholder: cat == null,
-                iconColor: cat != null
-                    ? Color(cat.colorValue)
-                    : cs.onSurfaceVariant,
-                onTap: () => _showCategoryPicker(),
-              );
-            },
-          ),
+          child: Builder(builder: (context) {
+            // Cached in practice (Home watches it); a cold open from a widget
+            // or shortcut shows a skeleton that fades to the value.
+            final catMap = categoryMap.valueOrNull;
+            final cat = _selectedCategoryId == null ? null : catMap?[_selectedCategoryId!];
+            return SelectorTile(
+              key: TutorialStepKeys.categoryPicker,
+              label: context.l10n.categoryUpper,
+              loading: catMap == null && categoryMap.isLoading,
+              icon: cat != null
+                  ? IconMapper.fromString(cat.icon)
+                  : Icons.category_outlined,
+              value: cat?.name ?? context.l10n.selectLabel,
+              isPlaceholder: cat == null,
+              iconColor: cat != null
+                  ? Color(cat.colorValue)
+                  : cs.onSurfaceVariant,
+              onTap: () => _showCategoryPicker(),
+            );
+          }),
         ),
         const SizedBox(width: KuberSpace.md),
         Expanded(
-          child: accounts.when(
-            loading: () =>
-                _buildSelectorTilePlaceholder(context.l10n.fromAccount),
-            error: (_, _) =>
-                _buildSelectorTilePlaceholder(context.l10n.fromAccount),
-            data: (accs) {
-              final acc = _selectedAccountId != null
-                  ? accs.where((a) => a.id == _selectedAccountId).firstOrNull
-                  : null;
-              return SelectorTile(
-                key: TutorialStepKeys.accountPicker,
-                label: context.l10n.fromAccount,
-                icon: acc != null
-                    ? resolveAccountIcon(acc)
-                    : Icons.account_balance_wallet_outlined,
-                value: acc?.name ?? context.l10n.selectLabel,
-                isPlaceholder: acc == null,
-                iconColor: acc != null
-                    ? resolveAccountColor(acc)
-                    : cs.onSurfaceVariant,
-                onTap: () => _showAccountPicker(),
-              );
-            },
-          ),
+          child: Builder(builder: (context) {
+            final accs = accounts.valueOrNull;
+            final acc = _selectedAccountId != null
+                ? accs?.where((a) => a.id == _selectedAccountId).firstOrNull
+                : null;
+            return SelectorTile(
+              key: TutorialStepKeys.accountPicker,
+              label: context.l10n.fromAccount,
+              loading: accs == null && accounts.isLoading,
+              icon: acc != null
+                  ? resolveAccountIcon(acc)
+                  : Icons.account_balance_wallet_outlined,
+              value: acc?.name ?? context.l10n.selectLabel,
+              isPlaceholder: acc == null,
+              iconColor: acc != null
+                  ? resolveAccountColor(acc)
+                  : cs.onSurfaceVariant,
+              onTap: () => _showAccountPicker(),
+            );
+          }),
         ),
       ],
     );
@@ -888,18 +883,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       type: AppButtonType.primary,
       fullWidth: true,
       onPressed: _save,
-    );
-  }
-
-  Widget _buildSelectorTilePlaceholder(String label) {
-    final cs = Theme.of(context).colorScheme;
-    return SelectorTile(
-      label: label,
-      icon: Icons.hourglass_empty,
-      value: '...',
-      isPlaceholder: true,
-      iconColor: cs.onSurfaceVariant,
-      onTap: () {},
     );
   }
 

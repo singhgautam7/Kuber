@@ -8033,10 +8033,6 @@ class AppLocalizationsKn extends AppLocalizations {
       'ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿ ಕಪ್ಪು ಹಿನ್ನೆಲೆ. OLED ಪರದೆಗಳಲ್ಲಿ ಬ್ಯಾಟರಿ ಉಳಿಯುತ್ತದೆ.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'ನಿಮ್ಮ ಫೋನ್ ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿದ್ದಾಗ ಅನ್ವಯಿಸುತ್ತದೆ';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'ಪೂರ್ಣ ಕಪ್ಪು. ಆಫ್. ಡಾರ್ಕ್ ಮೋಡ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ.';
 
@@ -11798,12 +11794,6 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'ಉಳಿದಿರುವುದನ್ನು ನೋಡಿ';
-
-  @override
-  String get trialLastCta => 'ಏನು ಬದಲಾಗುತ್ತದೆ';
-
-  @override
   String get trialKeepPro => 'Pro ಇಟ್ಟುಕೊಳ್ಳಿ';
 
   @override
@@ -13212,4 +13202,29 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'ಇತ್ತೀಚಿನ ಟಿಪ್ಪಣಿಗಳು, ಟಿಪ್ಪಣಿ ಸೇರಿಸಿ';
+
+  @override
+  String get proCardExplore => 'Pro ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ನೋಡಿ';
+
+  @override
+  String get shakeTitle => 'ಅಲುಗಾಡಿಸಿ ಸೇರಿಸಿ';
+
+  @override
+  String get shakeSub => 'ವಹಿವಾಟು ಸೇರಿಸಲು ಫೋನ್ ಅಲುಗಾಡಿಸಿ';
+
+  @override
+  String get shakeKw => 'ಅಲುಗಾಟ ಶೇಕ್ ವಹಿವಾಟು ಸೇರಿಸಿ ಮೋಷನ್ ಸೆನ್ಸರ್';
+
+  @override
+  String get shakePermTitle => 'ಮೋಷನ್ ಸೆನ್ಸರ್';
+
+  @override
+  String get shakePermDesc =>
+      'ಯಾವುದೇ ಅನುಮತಿ ಬೇಡ. ಕುಬೇರ ತೆರೆದಿರುವಾಗ ಮತ್ತು ಅಲುಗಾಡಿಸಿ ಸೇರಿಸಿ ಆನ್ ಆಗಿರುವಾಗ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ. ಏನನ್ನೂ ರೆಕಾರ್ಡ್ ಅಥವಾ ಸಂಗ್ರಹಿಸಲಾಗುವುದಿಲ್ಲ.';
+
+  @override
+  String get shakeOn => 'ಆನ್';
+
+  @override
+  String get shakeOff => 'ಆಫ್';
 }

@@ -8056,10 +8056,6 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഡാർക്ക് മോഡിൽ കറുത്ത പശ്ചാത്തലം. OLED സ്ക്രീനുകളിൽ ബാറ്ററി ലാഭിക്കും.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'ഫോൺ ഡാർക്ക് മോഡിലായിരിക്കുമ്പോൾ ബാധകം';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'പൂർണ്ണ കറുപ്പ്. ഓഫ്. ഡാർക്ക് മോഡിൽ പ്രവർത്തിക്കും.';
 
@@ -11833,12 +11829,6 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'ബാക്കിയുള്ളവ കാണൂ';
-
-  @override
-  String get trialLastCta => 'എന്ത് മാറും';
-
-  @override
   String get trialKeepPro => 'Pro നിലനിർത്തൂ';
 
   @override
@@ -13250,4 +13240,29 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'സമീപകാല കുറിപ്പുകൾ, കുറിപ്പ് ചേർക്കുക';
+
+  @override
+  String get proCardExplore => 'Pro ഫീച്ചറുകൾ കാണുക';
+
+  @override
+  String get shakeTitle => 'കുലുക്കി ചേർക്കുക';
+
+  @override
+  String get shakeSub => 'ഇടപാട് ചേർക്കാൻ ഫോൺ കുലുക്കുക';
+
+  @override
+  String get shakeKw => 'കുലുക്കം ഷേക്ക് ഇടപാട് ചേർക്കുക മോഷൻ സെൻസർ';
+
+  @override
+  String get shakePermTitle => 'മോഷൻ സെൻസർ';
+
+  @override
+  String get shakePermDesc =>
+      'അനുമതി ആവശ്യമില്ല. കുബേർ തുറന്നിരിക്കുമ്പോഴും കുലുക്കി ചേർക്കുക ഓണായിരിക്കുമ്പോഴും മാത്രം ഉപയോഗിക്കുന്നു. ഒന്നും റെക്കോർഡ് ചെയ്യുകയോ സൂക്ഷിക്കുകയോ ചെയ്യുന്നില്ല.';
+
+  @override
+  String get shakeOn => 'ഓൺ';
+
+  @override
+  String get shakeOff => 'ഓഫ്';
 }

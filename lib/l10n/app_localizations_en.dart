@@ -7984,10 +7984,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Black background in dark mode. Saves battery on OLED screens.';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'Applies when your phone is in dark mode';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'Pure black. Off. Works in dark mode.';
 
@@ -11269,22 +11265,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String balCmpSpendMore(String amount) {
-    return 'Spending $amount more than last month';
+    return 'Spent $amount more than last month';
   }
 
   @override
   String balCmpSpendLess(String amount) {
-    return 'Spending $amount less than last month';
+    return 'Spent $amount less than last month';
   }
 
   @override
   String balCmpEarnMore(String amount) {
-    return 'Earnings $amount more than last month';
+    return 'Earned $amount more than last month';
   }
 
   @override
   String balCmpEarnLess(String amount) {
-    return 'Earnings $amount less than last month';
+    return 'Earned $amount less than last month';
   }
 
   @override
@@ -11743,12 +11739,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String trialRem3CardBody(String date, String n) {
     return 'Your trial ends on $date. $n Pro features are still to try.';
   }
-
-  @override
-  String get trialRem3Cta => 'See what\'s left';
-
-  @override
-  String get trialLastCta => 'What changes';
 
   @override
   String get trialKeepPro => 'Keep Pro';
@@ -13160,4 +13150,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'Recent notes with Add note';
+
+  @override
+  String get proCardExplore => 'Explore Pro features';
+
+  @override
+  String get shakeTitle => 'Shake to add';
+
+  @override
+  String get shakeSub => 'Shake your phone to add a transaction';
+
+  @override
+  String get shakeKw => 'shake add transaction motion sensor gesture';
+
+  @override
+  String get shakePermTitle => 'Motion sensor';
+
+  @override
+  String get shakePermDesc =>
+      'No permission needed. Used for Shake to add, only while Kuber is open and the setting is on. Nothing is recorded or stored.';
+
+  @override
+  String get shakeOn => 'ON';
+
+  @override
+  String get shakeOff => 'OFF';
 }

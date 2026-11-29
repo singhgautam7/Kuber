@@ -203,4 +203,6 @@ class PrefsKeys {
 
   // v7.1.0: the one-time "New" badge on Voice add in the + menu.
   static const voiceAddBadgeSeen = 'kuber_voice_add_badge_seen';
+  // Shake to add transaction (Android, default off). Read once at boot.
+  static const shakeToAdd = 'kuber_shake_to_add';
 }

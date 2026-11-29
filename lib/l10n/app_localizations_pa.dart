@@ -7986,10 +7986,6 @@ class AppLocalizationsPa extends AppLocalizations {
       'ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕਾਲਾ ਪਿਛੋਕੜ। OLED ਸਕ੍ਰੀਨਾਂ ’ਤੇ ਬੈਟਰੀ ਬਚਦੀ ਹੈ।';
 
   @override
-  String get themePureBlackHelperSystem =>
-      'ਫ਼ੋਨ ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਲਾਗੂ ਹੁੰਦਾ ਹੈ';
-
-  @override
   String get themePureBlackDisabledA11y =>
       'ਗੂੜ੍ਹਾ ਕਾਲਾ। ਬੰਦ। ਡਾਰਕ ਮੋਡ ਵਿੱਚ ਕੰਮ ਕਰਦਾ ਹੈ।';
 
@@ -11723,12 +11719,6 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get trialRem3Cta => 'ਬਾਕੀ ਕੀ ਹੈ ਦੇਖੋ';
-
-  @override
-  String get trialLastCta => 'ਕੀ ਬਦਲੇਗਾ';
-
-  @override
   String get trialKeepPro => 'Pro ਰੱਖੋ';
 
   @override
@@ -13132,4 +13122,29 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get wdgDescNotes => 'ਹਾਲੀਆ ਨੋਟ ਅਤੇ ਨੋਟ ਜੋੜੋ';
+
+  @override
+  String get proCardExplore => 'Pro ਫੀਚਰ ਦੇਖੋ';
+
+  @override
+  String get shakeTitle => 'ਹਿਲਾ ਕੇ ਜੋੜੋ';
+
+  @override
+  String get shakeSub => 'ਲੈਣ-ਦੇਣ ਜੋੜਨ ਲਈ ਫ਼ੋਨ ਹਿਲਾਓ';
+
+  @override
+  String get shakeKw => 'ਹਿਲਾਉਣਾ ਸ਼ੇਕ ਲੈਣ-ਦੇਣ ਜੋੜੋ ਮੋਸ਼ਨ ਸੈਂਸਰ';
+
+  @override
+  String get shakePermTitle => 'ਮੋਸ਼ਨ ਸੈਂਸਰ';
+
+  @override
+  String get shakePermDesc =>
+      'ਕਿਸੇ ਇਜਾਜ਼ਤ ਦੀ ਲੋੜ ਨਹੀਂ। ਸਿਰਫ਼ ਕੁਬੇਰ ਖੁੱਲ੍ਹਾ ਹੋਣ ਅਤੇ ਹਿਲਾ ਕੇ ਜੋੜੋ ਚਾਲੂ ਹੋਣ ਵੇਲੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ। ਕੁਝ ਵੀ ਰਿਕਾਰਡ ਜਾਂ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ।';
+
+  @override
+  String get shakeOn => 'ਚਾਲੂ';
+
+  @override
+  String get shakeOff => 'ਬੰਦ';
 }
