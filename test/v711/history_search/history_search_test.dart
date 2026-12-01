@@ -112,6 +112,32 @@ void main() {
     expect(c.read(historyFilterProvider).searchQuery, 'tea');
   });
 
+  testWidgets('system back collapses the open search (keyboard closed)',
+      (t) async {
+    final c = await _pump(t);
+    // Typing, keyboard closed (field still focused).
+    await t.tap(find.byKey(const ValueKey('search_icon')));
+    await _settle(t);
+    await t.enterText(find.byType(EditableText), 'fo');
+    await t.binding.handlePopRoute();
+    await _settle(t);
+    expect(find.byType(KuberSearchPill), findsNothing);
+    expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
+
+    // Applied query, not editing (submitted, keyboard gone): still collapses.
+    await t.tap(find.byKey(const ValueKey('search_icon')));
+    await _settle(t);
+    await t.enterText(find.byType(EditableText), 'tea');
+    await t.testTextInput.receiveAction(TextInputAction.search);
+    await _settle(t);
+    expect(c.read(historyFilterProvider).searchQuery, 'tea');
+    expect(find.byType(KuberSearchPill), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await _settle(t);
+    expect(find.byType(KuberSearchPill), findsNothing);
+    expect(c.read(historyFilterProvider).searchQuery, isNull);
+  });
+
   testWidgets('back cancels; filter button returns with its badge', (t) async {
     final c = await _pump(t);
     c.read(historyFilterProvider.notifier).setType('expense');

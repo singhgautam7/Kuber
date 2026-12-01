@@ -28,6 +28,8 @@
 - Search in bottom sheets (category, account, tag, currency, language, icon
   and people pickers, and the currency converter) uses the same search field
   as More search.
+- Buttons morph into a squircle while pressed at every motion level, not
+  only Expressive.
 - Every card, row and button now gives the same tap feedback as History,
   including Accounts, SMS import, Advanced Analytics, custom dashboards and
   More search.
@@ -44,6 +46,8 @@
 - Search text in History was not centred in its field.
 - Searching in the category, account and tag pickers no longer hides the
   search field behind the keyboard.
+- On History, back now closes an open search (after closing the keyboard)
+  instead of leaving the page.
 
 ## 7.1.0+72
 

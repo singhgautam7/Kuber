@@ -75,45 +75,36 @@ void main() {
       expect([taps, longs], [1, 1]);
     });
 
-    testWidgets('button corners morph only at Expressive', (t) async {
-      Future<double> radiusAt(MotionLevel l) async {
-        double r = -1;
+    testWidgets('button corners morph at every level; Off has no animation',
+        (t) async {
+      for (final l in levels) {
+        double held = -1;
         await t.pumpWidget(host(
             l,
             Pressable(
               kind: PressKind.button,
               restRadius: 20,
-              builder: (c, radius, p) {
-                r = radius;
+              builder: (c, r, p) {
+                held = r;
                 return const SizedBox(width: 120, height: 40);
               },
             )));
         final g = await t.startGesture(t.getCenter(find.byType(Pressable)));
+        await t.pump();
+        if (l == MotionLevel.off) {
+          // Pressed shape at once, nothing ticking.
+          expect(held, closeTo(8, 0.01), reason: l.name);
+          expect(t.binding.hasScheduledFrame, isFalse, reason: 'Off: no animation');
+        }
         await t.pumpAndSettle();
+        expect(held, closeTo(8, 0.01), reason: l.name);
         await g.up();
+        await t.pump();
         await t.pumpAndSettle();
-        return r;
+        expect(held, closeTo(20, 0.01), reason: '${l.name}: back at rest');
+        expect(t.binding.hasScheduledFrame, isFalse, reason: 'no ticker at rest');
+        await t.pumpWidget(const SizedBox());
       }
-
-      // After release the radius is back at rest; press it and read mid-way.
-      expect(await radiusAt(MotionLevel.subtle), 20);
-      expect(await radiusAt(MotionLevel.off), 20);
-      double held = 0;
-      await t.pumpWidget(host(
-          MotionLevel.expressive,
-          Pressable(
-            kind: PressKind.button,
-            restRadius: 20,
-            builder: (c, r, p) {
-              held = r;
-              return const SizedBox(width: 120, height: 40);
-            },
-          )));
-      final g = await t.startGesture(t.getCenter(find.byType(Pressable)));
-      await t.pumpAndSettle();
-      expect(held, closeTo(8, 0.01));
-      await g.up();
-      await t.pumpAndSettle();
     });
   });
 

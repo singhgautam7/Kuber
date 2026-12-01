@@ -101,13 +101,12 @@ class _HistoryFilterWidgetState extends ConsumerState<HistoryFilterWidget> {
     final level = KuberMotion.levelOf(context);
     final off = level == MotionLevel.off;
     final expressive = level == MotionLevel.expressive;
+    // Back: the keyboard (if up) closes first, by the system; then back
+    // collapses the open search like the pill's own back arrow.
     return PopScope(
-      canPop: !_isSearching,
+      canPop: !showPill,
       onPopInvokedWithResult: (didPop, result) {
-        if (didPop) return;
-        if (_isSearching) {
-          _onSearchCancel();
-        }
+        if (!didPop && showPill) _onSearchCancel();
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(

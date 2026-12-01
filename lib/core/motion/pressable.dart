@@ -41,7 +41,9 @@ class Pressable extends StatefulWidget {
   final Widget? child;
 
   /// Gets the animated corner radius (dp). Only buttons / icon buttons / fab /
-  /// chips morph, and only at Expressive; otherwise it stays [restRadius].
+  /// chips morph (cards and rows stay [restRadius]). The morph runs at every
+  /// motion level: a spring at Expressive and Subtle, an instant change at
+  /// Off (no animation, the pressed shape still shows).
   final Widget Function(BuildContext context, double radius, double pressed)?
       builder;
   final VoidCallback? onTap;
@@ -126,8 +128,12 @@ class _PressableState extends State<Pressable>
   void _press(PointerDownEvent e) {
     if (!widget.enabled) return;
     final l = KuberMotion.levelOf(context);
-    if (l == MotionLevel.off) return;
+    if (l == MotionLevel.off && !_morphs) return;
     _down = e.position;
+    if (l == MotionLevel.off) {
+      _ctrl.value = 1; // pressed shape, no animation
+      return;
+    }
     _ctrl.springTo(1, KuberMotion.spatial(l, KuberMotion.springFast));
   }
 
@@ -135,6 +141,10 @@ class _PressableState extends State<Pressable>
     if (_down == null) return;
     _down = null;
     final l = KuberMotion.levelOf(context);
+    if (l == MotionLevel.off) {
+      _ctrl.value = 0;
+      return;
+    }
     final up = _morphs ? KuberMotion.springFast : KuberMotion.springDefault;
     _ctrl.springTo(0, KuberMotion.spatial(l, up));
   }
@@ -149,7 +159,7 @@ class _PressableState extends State<Pressable>
   Widget build(BuildContext context) {
     final level = KuberMotion.levelOf(context);
     final scale = _scale(level);
-    final morph = _morphs && level == MotionLevel.expressive;
+    final morph = _morphs;
     final rest = _rest, pressed = _pressed;
 
     Widget body = AnimatedBuilder(
