@@ -188,6 +188,8 @@ class _CategoryPickerSheetState extends ConsumerState<CategoryPickerSheet> {
 
           return Column(
             mainAxisSize: MainAxisSize.min,
+            // Full width, like the old sliver list: group headers sit left.
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // Grouped categories
               for (final group in sortedGroups) ...[
