@@ -6,11 +6,16 @@ import 'app_icon_button.dart';
 /// M3 search bar: a 48dp full-radius pill with a leading back button, the
 /// field and an animated clear button. Shared by the header search
 /// (`KuberAppBar`) and the More search screen.
+///
+/// Sheet mode: pass `onClose: null` for a search field inside a bottom sheet.
+/// The leading slot becomes a static search icon in the same 48dp slot (text
+/// stays at the same x), and there is no `PopScope` (the system back closes
+/// the sheet as usual; [interceptBack] is ignored).
 class KuberSearchPill extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
   final ValueChanged<String> onChanged;
-  final VoidCallback onClose;
+  final VoidCallback? onClose;
   final bool autofocus;
   final TextInputAction textInputAction;
 
@@ -24,18 +29,22 @@ class KuberSearchPill extends StatelessWidget {
   /// Keyboard search action; null keeps the default (just closes the keyboard).
   final ValueChanged<String>? onSubmitted;
 
+  /// Optional: e.g. sheets that unfocus the field on a tap outside.
+  final TapRegionCallback? onTapOutside;
+
   const KuberSearchPill({
     super.key,
     required this.controller,
     required this.hint,
     required this.onChanged,
-    required this.onClose,
+    this.onClose,
     this.autofocus = true,
     this.textInputAction = TextInputAction.search,
     this.interceptBack = true,
     this.backLabel = 'Close search',
     this.focusNode,
     this.onSubmitted,
+    this.onTapOutside,
   });
 
   @override
@@ -50,17 +59,25 @@ class KuberSearchPill extends StatelessWidget {
       ),
       child: Row(
         children: [
-          AppIconButton(
-            icon: Icons.arrow_back_rounded,
-            kind: AppIconButtonKind.plain,
-            semanticLabel: backLabel,
-            onPressed: onClose,
-          ),
+          if (onClose == null)
+            SizedBox(
+              width: 48,
+              height: 48,
+              child: Icon(Icons.search_rounded, color: cs.onSurfaceVariant),
+            )
+          else
+            AppIconButton(
+              icon: Icons.arrow_back_rounded,
+              kind: AppIconButtonKind.plain,
+              semanticLabel: backLabel,
+              onPressed: onClose,
+            ),
           Expanded(
             child: TextField(
               controller: controller,
               focusNode: focusNode,
               onSubmitted: onSubmitted,
+              onTapOutside: onTapOutside,
               autofocus: autofocus,
               textAlignVertical: TextAlignVertical.center,
               textInputAction: textInputAction,
@@ -105,11 +122,11 @@ class KuberSearchPill extends StatelessWidget {
         ],
       ),
     );
-    if (!interceptBack) return pill;
+    if (onClose == null || !interceptBack) return pill;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) onClose();
+        if (!didPop) onClose!();
       },
       child: pill,
     );

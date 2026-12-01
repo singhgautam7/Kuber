@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import '../../core/motion/motion.dart';
 import 'kuber_shape_loader.dart';
 import 'dart:io';
@@ -11,7 +12,6 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/icon_mapper.dart';
-import 'app_icon_button.dart';
 import 'kuber_bottom_sheet.dart';
 import 'kuber_ink_well.dart';
 
@@ -188,57 +188,22 @@ class _IconPickerBodyState extends State<IconPickerBody> {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     // Board 3.16: plain icon squares, 6 across; bank logos keep their
     // label (4 across) because the marks are hard to tell apart.
     final hasBanks = widget.iconKeys.any((k) => k.startsWith(_bankPrefix));
     final wide = MediaQuery.of(context).size.width >= 600;
     final columns = hasBanks ? (wide ? 5 : 4) : (wide ? 8 : 6);
 
-    const pill = OutlineInputBorder(
-      borderRadius: KuberShape.fullR,
-      borderSide: BorderSide.none,
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TextField(
+        KuberSearchPill(
           controller: _searchCtrl,
           focusNode: _searchFocus,
+          hint: 'Search icons',
           autofocus: false,
           onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
           onChanged: _onSearch,
-          textAlignVertical: TextAlignVertical.center,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge!.copyWith(color: cs.onSurface),
-          decoration: InputDecoration(
-            hintText: 'Search icons',
-            hintStyle: Theme.of(
-              context,
-            ).textTheme.bodyLarge!.copyWith(color: cs.onSurfaceVariant),
-            prefixIcon: Icon(Icons.search_rounded, color: cs.onSurfaceVariant),
-            suffixIcon: _searchCtrl.text.isNotEmpty
-                ? AppIconButton(
-                    icon: Icons.close_rounded,
-                    kind: AppIconButtonKind.plain,
-                    semanticLabel: 'Clear search',
-                    onPressed: () {
-                      _searchCtrl.clear();
-                      _onSearch('');
-                    },
-                  )
-                : null,
-            filled: true,
-            fillColor: cs.surfaceContainerHigh,
-            contentPadding: const EdgeInsets.symmetric(vertical: 14),
-            border: pill,
-            enabledBorder: pill,
-            focusedBorder: OutlineInputBorder(
-              borderRadius: KuberShape.fullR,
-              borderSide: BorderSide(color: cs.primary, width: 2),
-            ),
-          ),
         ),
         const SizedBox(height: KuberSpace.md),
         // A bounded, LAZILY-built scroll area: only the icon cells actually on

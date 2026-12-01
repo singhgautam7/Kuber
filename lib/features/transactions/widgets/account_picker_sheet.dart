@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -184,31 +185,11 @@ class _AccountPickerSheetState extends ConsumerState<AccountPickerSheet> {
       description: context.l10n.chooseAccountSubtitle,
       // Not autofocused (matches the category picker) so the keyboard doesn't
       // pop up with the sheet. List is small, so no debounce is needed.
-      pinned: TextField(
+      pinned: KuberSearchPill(
         controller: _searchController,
+        hint: context.l10n.searchAccountsHint,
         autofocus: false,
         onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
-        style: textTheme.bodyMedium?.copyWith(color: cs.onSurface),
-        decoration: InputDecoration(
-          hintText: context.l10n.searchAccountsHint,
-          hintStyle: textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
-          prefixIcon: Icon(Icons.search, color: cs.onSurfaceVariant),
-          filled: true,
-          fillColor: cs.surfaceContainerHigh,
-          contentPadding: const EdgeInsets.symmetric(vertical: 14),
-          border: const OutlineInputBorder(
-            borderRadius: KuberShape.fullR,
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: const OutlineInputBorder(
-            borderRadius: KuberShape.fullR,
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: KuberShape.fullR,
-            borderSide: BorderSide(color: cs.primary, width: 2),
-          ),
-        ),
         onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
       ),
       actions: AddNewButton(

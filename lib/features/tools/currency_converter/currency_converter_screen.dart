@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:kuber/core/utils/locale_font.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:flutter/material.dart';
@@ -302,6 +303,13 @@ class _CurrencyPickerSheet extends StatefulWidget {
 
 class _CurrencyPickerSheetState extends State<_CurrencyPickerSheet> {
   String _query = '';
+  final _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   static final _nameMap = {for (final c in kCurrencies) c.code: c.name};
 
@@ -394,40 +402,11 @@ class _CurrencyPickerSheetState extends State<_CurrencyPickerSheet> {
                   KuberSpace.lg,
                   0,
                 ),
-                child: TextField(
+                child: KuberSearchPill(
+                  controller: _searchCtrl,
+                  hint: 'Search currencies...',
                   autofocus: false,
                   onChanged: (v) => setState(() => _query = v),
-                  style: localeFont(fontSize: 14, color: cs.onSurface),
-                  decoration: InputDecoration(
-                    hintText: 'Search currencies...',
-                    hintStyle: localeFont(
-                      fontSize: 14,
-                      color: cs.onSurfaceVariant,
-                    ),
-                    prefixIcon: Icon(
-                      Icons.search_rounded,
-                      color: cs.onSurfaceVariant,
-                      size: 20,
-                    ),
-                    filled: true,
-                    fillColor: cs.surfaceContainerHigh,
-                    contentPadding: const EdgeInsets.symmetric(
-                      vertical: KuberSpace.md,
-                      horizontal: KuberSpace.lg,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(KuberShape.large),
-                      borderSide: BorderSide(color: cs.outlineVariant),
-                    ),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(KuberShape.large),
-                      borderSide: BorderSide(color: cs.outlineVariant),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(KuberShape.large),
-                      borderSide: BorderSide(color: cs.primary),
-                    ),
-                  ),
                 ),
               ),
               const SizedBox(height: KuberSpace.sm),

@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,6 +69,7 @@ class _FieldPickerSheetState extends ConsumerState<FieldPickerSheet> {
   _AmountMode _amountMode = _AmountMode.over;
   final _a = TextEditingController();
   final _b = TextEditingController();
+  final _searchCtrl = TextEditingController();
   final _words = TextEditingController();
   int _year = DateTime.now().year;
   DateTimeRange? _range;
@@ -83,6 +85,7 @@ class _FieldPickerSheetState extends ConsumerState<FieldPickerSheet> {
     _a.dispose();
     _b.dispose();
     _words.dispose();
+    _searchCtrl.dispose();
     super.dispose();
   }
 
@@ -389,13 +392,12 @@ class _FieldPickerSheetState extends ConsumerState<FieldPickerSheet> {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      TextField(
+      KuberSearchPill(
         key: const ValueKey('ahf-search'),
+        controller: _searchCtrl,
+        hint: hint,
+        autofocus: false,
         onChanged: (v) => setState(() => _search = v),
-        decoration: InputDecoration(
-          hintText: hint,
-          prefixIcon: const Icon(Icons.search_rounded),
-        ),
       ),
       const SizedBox(height: KuberSpace.sm),
       if (noneRow && q.isEmpty)

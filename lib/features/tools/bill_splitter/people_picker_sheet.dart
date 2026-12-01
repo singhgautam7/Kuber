@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:kuber/core/utils/locale_font.dart';
 import 'widgets/bs_squircle_shape.dart';
 import 'package:flutter/material.dart';
@@ -177,40 +178,11 @@ class _PeoplePickerSheetState extends ConsumerState<_PeoplePickerSheet> {
             // Search field
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: TextField(
+              child: KuberSearchPill(
                 controller: _searchCtrl,
+                hint: 'Search or type a new name…',
+                autofocus: false,
                 onChanged: (v) => setState(() => _query = v),
-                style: localeFont(fontSize: 14, color: cs.onSurface),
-                decoration: InputDecoration(
-                  hintText: 'Search or type a new name…',
-                  hintStyle: localeFont(
-                    fontSize: 14,
-                    color: cs.onSurfaceVariant,
-                  ),
-                  prefixIcon: Icon(
-                    Icons.search_rounded,
-                    size: 18,
-                    color: cs.onSurfaceVariant,
-                  ),
-                  filled: true,
-                  fillColor: cs.surfaceContainerHigh,
-                  contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 10,
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(KuberShape.large),
-                    borderSide: BorderSide(color: cs.outlineVariant),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(KuberShape.large),
-                    borderSide: BorderSide(color: cs.outlineVariant),
-                  ),
-                  focusedBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(KuberShape.large),
-                    borderSide: BorderSide(color: cs.primary, width: 2),
-                  ),
-                ),
               ),
             ),
 

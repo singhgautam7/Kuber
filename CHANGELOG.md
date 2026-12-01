@@ -25,6 +25,9 @@
   Upcoming events home screen widget says "View all" too.
 - History search uses the same search field as More search, with a tick
   button to search. The field and the button change over smoothly.
+- Search in bottom sheets (category, account, tag, currency, language, icon
+  and people pickers, and the currency converter) uses the same search field
+  as More search.
 - Every card, row and button now gives the same tap feedback as History,
   including Accounts, SMS import, Advanced Analytics, custom dashboards and
   More search.

@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:kuber/core/utils/locale_font.dart';
 import '../../../core/motion/pressable.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
@@ -83,7 +84,6 @@ class _TagSelectorBottomSheetState
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final tagsAsync = ref.watch(tagListProvider);
 
     return KuberBottomSheet(
@@ -98,20 +98,11 @@ class _TagSelectorBottomSheetState
         },
       ),
       bodyPadding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
-      pinned: TextField(
+      pinned: KuberSearchPill(
         controller: _searchController,
+        hint: context.l10n.searchOrCreateTagHint,
+        autofocus: false,
         onChanged: (val) => setState(() => _searchQuery = val),
-        decoration: InputDecoration(
-          hintText: context.l10n.searchOrCreateTagHint,
-          prefixIcon: Icon(Icons.search_rounded, color: cs.primary),
-          filled: true,
-          fillColor: cs.surfaceContainerHigh,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(KuberShape.large),
-            borderSide: BorderSide.none,
-          ),
-          contentPadding: const EdgeInsets.symmetric(vertical: 0),
-        ),
       ),
       child: tagsAsync.when(
         loading: () => const Center(child: KuberShapeLoader(size: 40)),
