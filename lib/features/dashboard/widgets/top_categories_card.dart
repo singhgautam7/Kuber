@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/chart_motion.dart';
+import '../../../shared/widgets/kuber_bar_style.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../categories/providers/category_provider.dart';
 
@@ -112,9 +113,7 @@ class TopCategoriesCard extends ConsumerWidget {
                                 toY: entry.value.value,
                                 color: harmonized,
                                 width: 24,
-                                borderRadius: const BorderRadius.vertical(
-                                  top: Radius.circular(KuberShape.extraSmall),
-                                ),
+                                borderRadius: KuberBarStyle.rod(24),
                               ),
                             ],
                           );

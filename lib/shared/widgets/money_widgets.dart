@@ -17,6 +17,7 @@ import 'kuber_app_bar.dart';
 import 'kuber_bottom_sheet.dart';
 import 'kuber_list.dart';
 import 'sheet_button_section.dart';
+import 'kuber_ink_well.dart';
 
 /// Interest colour: the EMI calculator's (colorScheme.error).
 Color interestColor(BuildContext context) => Theme.of(context).colorScheme.error;
@@ -140,7 +141,7 @@ class SourceLinkButton extends StatelessWidget {
         color: Color.lerp(Colors.transparent, cs.primary.withValues(alpha: 0.12), pressed.clamp(0, 1)),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 40),
@@ -246,9 +247,9 @@ class KvGrid extends StatelessWidget {
                                 style: tt.bodySmall!.copyWith(color: cs.onSurfaceVariant)),
                           ),
                           if (items[j].onInfo != null)
-                            InkResponse(
+                            KuberInkWell(
                               onTap: items[j].onInfo,
-                              radius: 20,
+                              borderRadius: KuberShape.fullR,
                               child: Padding(
                                 padding: const EdgeInsets.only(left: 4),
                                 child: Icon(Icons.info_outline_rounded,

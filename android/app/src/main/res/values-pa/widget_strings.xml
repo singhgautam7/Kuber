@@ -48,7 +48,7 @@
     <string name="wdg_sms_bank">ਬੈਂਕ SMS</string>
     <string name="wdg_sms_caught_up">ਸਭ ਹੋ ਗਿਆ</string>
     <string name="wdg_sms_none">ਕੋਈ ਨਵਾਂ ਬੈਂਕ SMS ਨਹੀਂ</string>
-    <string name="wdg_events_title">ਅਗਲੇ 30 ਦਿਨ</string>
+    <string name="wdg_events_title">ਸਭ ਵੇਖੋ</string>
     <string name="wdg_events_short">ਬਕਾਇਆ</string>
     <string name="wdg_more">+{n} ਹੋਰ</string>
     <string name="wdg_events_empty">ਅਗਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਕੁਝ ਬਕਾਇਆ ਨਹੀਂ</string>

@@ -1,4 +1,5 @@
 import 'package:kuber/core/utils/locale_font.dart';
+import '../../../core/motion/pressable.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:kuber/shared/widgets/kuber_chips.dart';
@@ -9,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../data/tag.dart';
 import '../providers/tag_providers.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class TagSelectorBottomSheet extends ConsumerStatefulWidget {
   final List<Tag> initialSelectedTags;
@@ -247,10 +249,12 @@ class _TagActionTile extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 20),
-      child: InkWell(
+      child: KuberInkWell(
+        material: true,
         onTap: onTap,
-        borderRadius: BorderRadius.circular(KuberShape.medium),
-        child: Container(
+        borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+        press: PressKind.card,
+        child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             color: cs.primary.withValues(alpha: 0.05),

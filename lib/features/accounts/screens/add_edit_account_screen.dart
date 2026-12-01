@@ -21,6 +21,7 @@ class AddEditAccountScreen extends ConsumerWidget {
               ? context.l10n.addAccount
               : context.l10n.editAccount,
         ),
+        // tap-exempt: dismiss
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           behavior: HitTestBehavior.opaque,

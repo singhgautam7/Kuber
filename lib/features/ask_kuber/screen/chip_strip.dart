@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../models/chip_action.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// Horizontally-scrolling strip of follow-up chips that sits directly above the
 /// input and reflects the latest Kuber response. Two variants: ask chips
@@ -97,25 +99,26 @@ class _AskChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
-      child: Material(
-        // M3 suggestion chip (board 3.8b): r8, outline.
-        color: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: KuberShape.mediumR,
-          side: BorderSide(color: cs.outline),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          splashColor: cs.primary.withValues(alpha: 0.12),
-          highlightColor: cs.primary.withValues(alpha: 0.08),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
-            child: Text(
-              label,
-              style: Theme.of(
-                context,
-              ).textTheme.labelLarge!.copyWith(color: cs.onSurfaceVariant),
+      child: Pressable(
+        kind: PressKind.chip,
+        child: Material(
+          // M3 suggestion chip (board 3.8b): r8, outline.
+          color: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: KuberShape.mediumR,
+            side: BorderSide(color: cs.outline),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: KuberInkWell(
+            borderRadius: KuberShape.mediumR,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+              child: Text(
+                label,
+                style: Theme.of(context).textTheme.labelLarge!
+                    .copyWith(color: cs.onSurfaceVariant),
+              ),
             ),
           ),
         ),
@@ -152,23 +155,25 @@ class _FilledChip extends StatelessWidget {
     final iconWidget = Icon(icon, size: 16, color: cs.onPrimary);
     return Padding(
       padding: const EdgeInsets.only(right: 8),
-      child: Material(
-        color: cs.primary,
-        shape: const RoundedRectangleBorder(borderRadius: KuberShape.mediumR),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          splashColor: cs.onPrimary.withValues(alpha: 0.18),
-          highlightColor: cs.onPrimary.withValues(alpha: 0.10),
-          child: Padding(
-            padding: iconLeading
-                ? const EdgeInsets.fromLTRB(8, 6, 12, 6)
-                : const EdgeInsets.fromLTRB(12, 6, 8, 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: iconLeading
-                  ? [iconWidget, const SizedBox(width: 6), text]
-                  : [text, const SizedBox(width: 6), iconWidget],
+      child: Pressable(
+        kind: PressKind.chip,
+        child: Material(
+          color: cs.primary,
+          shape: const RoundedRectangleBorder(borderRadius: KuberShape.mediumR),
+          clipBehavior: Clip.antiAlias,
+          child: KuberInkWell(
+            borderRadius: KuberShape.mediumR,
+            onTap: onTap,
+            child: Padding(
+              padding: iconLeading
+                  ? const EdgeInsets.fromLTRB(8, 6, 12, 6)
+                  : const EdgeInsets.fromLTRB(12, 6, 8, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: iconLeading
+                    ? [iconWidget, const SizedBox(width: 6), text]
+                    : [text, const SizedBox(width: 6), iconWidget],
+              ),
             ),
           ),
         ),

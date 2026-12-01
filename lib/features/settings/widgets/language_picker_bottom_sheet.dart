@@ -8,7 +8,7 @@ import '../../../core/utils/locale_font.dart';
 import '../../../core/utils/supported_locales.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
-import '../../../shared/widgets/kuber_list.dart' show kuberPressedLayer;
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 Future<void> showLanguagePicker({
   required BuildContext context,
@@ -97,9 +97,8 @@ class _RadioLanguageRow extends StatelessWidget {
         color: selected ? cs.secondaryContainer : Colors.transparent,
         borderRadius: BorderRadius.circular(KuberShape.large),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
-          overlayColor: kuberPressedLayer(cs),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: KuberSpace.listItem1),
             child: Padding(
@@ -281,7 +280,7 @@ class _LanguageRow extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(KuberShape.medium),
         child: Padding(

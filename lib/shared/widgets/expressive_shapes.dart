@@ -11,9 +11,6 @@ abstract final class ExpressiveShapes {
   static const double joint = 6;
   static const double jointActive = 8;
 
-  /// Corner where a column stands on the X axis.
-  static const double axis = 4;
-
   /// One segment of a horizontal split bar. [startJoint] / [endJoint] say
   /// whether that side touches the other segment (joint corners) or is an
   /// outer end (fully round: radius = height / 2).
@@ -30,20 +27,19 @@ abstract final class ExpressiveShapes {
     return RSuperellipse.fromRectAndCorners(r, topLeft: s, bottomLeft: s, topRight: e, bottomRight: e);
   }
 
-  /// One segment of a vertical column. The top is fully round unless
-  /// [topJoint] (a segment sits above it) or [topRadius] overrides it (the
-  /// selected column uses 10 dp). The bottom sits on the axis ([axis]
-  /// corners) unless [bottomJoint].
+  /// One segment of a vertical column. Outer top and bottom share one radius
+  /// ([KuberBarStyle.radius], passed as [topRadius] and [axisRadius]); a
+  /// joint (segment above / below) uses [jointRadius] instead.
   static RSuperellipse columnSegment(
     Rect r, {
     required bool topJoint,
     required bool bottomJoint,
     double jointRadius = joint,
-    double? topRadius,
-    double axisRadius = axis,
+    required double topRadius,
+    required double axisRadius,
   }) {
     final j = Radius.circular(_clamp(jointRadius, r));
-    final top = topJoint ? j : Radius.circular(_clamp(topRadius ?? r.width / 2, r));
+    final top = topJoint ? j : Radius.circular(_clamp(topRadius, r));
     final bottom = bottomJoint ? j : Radius.circular(_clamp(axisRadius, r));
     return RSuperellipse.fromRectAndCorners(r,
         topLeft: top, topRight: top, bottomLeft: bottom, bottomRight: bottom);

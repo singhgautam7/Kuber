@@ -9,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
+import '../../../shared/widgets/kuber_bar_style.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../settings/providers/settings_provider.dart' show formatterProvider;
 import '../providers/chart_data_provider.dart';
 
@@ -171,7 +173,10 @@ class _PeriodChipRow extends ConsumerWidget {
       child: Row(
         children: ChartPeriod.values.map((p) {
           final isSelected = p == selected;
-          return GestureDetector(
+          return Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: KuberInkWell(
+            borderRadius: BorderRadius.circular(KuberShape.full),
             onTap: () {
               ref.read(selectedChartPeriodProvider.notifier).state = p;
               ref.read(selectedChartBarIndexProvider.notifier).state = null;
@@ -188,7 +193,6 @@ class _PeriodChipRow extends ConsumerWidget {
             },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
-              margin: const EdgeInsets.only(right: 8),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
               decoration: BoxDecoration(
                 color: isSelected ? cs.primary : cs.surfaceContainerHigh,
@@ -207,6 +211,7 @@ class _PeriodChipRow extends ConsumerWidget {
                   color: isSelected ? cs.onPrimary : cs.onSurfaceVariant,
                 ),
               ),
+            ),
             ),
           );
         }).toList(),
@@ -378,9 +383,7 @@ class _ScrollableBarChartState extends ConsumerState<_ScrollableBarChart> {
                           color: context.kuberMoney.expense.withValues(
                             alpha: dimOpacity,
                           ),
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(KuberShape.extraSmall),
-                          ),
+                          borderRadius: KuberBarStyle.rod(_barWidth),
                         ),
                         BarChartRodData(
                           toY: b.income,
@@ -388,9 +391,7 @@ class _ScrollableBarChartState extends ConsumerState<_ScrollableBarChart> {
                           color: context.kuberMoney.income.withValues(
                             alpha: dimOpacity,
                           ),
-                          borderRadius: const BorderRadius.vertical(
-                            top: Radius.circular(KuberShape.extraSmall),
-                          ),
+                          borderRadius: KuberBarStyle.rod(_barWidth),
                         ),
                       ],
                       barsSpace: 4,

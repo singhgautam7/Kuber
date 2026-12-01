@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../features/widget_editor/models/home_widget_config.dart';
+import 'kuber_ink_well.dart';
 
 /// Outlined "Edit Widgets" button. Place at the bottom of the Home or
 /// Analytics scrollable list — not sticky.
@@ -88,7 +89,7 @@ class _SettingsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return InkWell(
+    return KuberInkWell(
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(

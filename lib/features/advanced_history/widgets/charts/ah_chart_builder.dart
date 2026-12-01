@@ -15,6 +15,7 @@ import '../../services/ah_results.dart';
 import '../../query/query_labels.dart';
 import '../common/ah_common.dart';
 import '../dashboard/ah_sheets.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// Opens the chart builder. [editIndex] edits that chart (Update / Remove).
 /// [onRemove] runs the card's exit animation before removing.
@@ -376,7 +377,7 @@ class _TypeCard extends StatelessWidget {
         borderRadius: KuberShape.largeR,
         side: BorderSide(color: selected ? cs.secondary : cs.outlineVariant),
       ),
-      child: InkWell(
+      child: KuberInkWell(
         borderRadius: KuberShape.largeR,
         onTap: onTap,
         child: Padding(
@@ -422,7 +423,7 @@ class _SplitRow extends StatelessWidget {
           enabled: !blocked,
           child: Material(
             type: MaterialType.transparency,
-            child: InkWell(
+            child: KuberInkWell(
               borderRadius: KuberShape.mediumR,
               onTap: onTap,
               child: ConstrainedBox(

@@ -13,6 +13,7 @@ import '../providers/kuber_cards_provider.dart';
 import '../widgets/cards_secure_scaffold.dart';
 import '../widgets/kuber_pin_pad.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// First-time setup (see `onboarding-setup.md`). The one sanctioned exception to
 /// the landing-page pattern: centered layout, back-only app bar, an animated
@@ -431,7 +432,7 @@ class _SetupFlowScreenState extends ConsumerState<SetupFlowScreen> {
           const SizedBox(height: KuberSpace.md),
           KuberGroup(
             children: [
-              InkWell(
+              KuberInkWell.row(
                 onTap: () => setState(() => _understood = !_understood),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(

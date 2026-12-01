@@ -268,7 +268,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/advanced-history',
         parentNavigatorKey: rootNavigatorKey,
-        builder: (context, state) => const AdvancedHistoryScreen(),
+        builder: (context, state) => AdvancedHistoryScreen(
+          savedId: int.tryParse(state.uri.queryParameters['saved'] ?? ''),
+        ),
         routes: [
           GoRoute(
             path: 'filter',

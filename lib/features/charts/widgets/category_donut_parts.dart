@@ -135,6 +135,7 @@ class DonutTopRow extends ConsumerWidget {
     final isPrivate = ref.watch(privacyModeProvider);
 
     final tt = Theme.of(context).textTheme;
+    // tap-exempt: chart hit zone
     return InkWell(
       onTap: onTap,
       child: Opacity(

@@ -16,6 +16,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/breakpoints.dart';
 import 'kuber_nav_bar.dart';
 import 'kuber_shape_loader.dart';
+import 'kuber_ink_well.dart';
 
 final currentShellTabIndexProvider = StateProvider<int>((ref) => 0);
 
@@ -633,8 +634,9 @@ class _NavBarItemState extends State<_NavBarItem>
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return KuberInkWell(
+      material: true,
+      borderRadius: KuberShape.largeR,
       onTap: () {
         if (!widget.isSelected) KuberHaptics.tick();
         widget.onTap();

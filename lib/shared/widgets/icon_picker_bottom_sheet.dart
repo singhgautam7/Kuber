@@ -13,6 +13,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/icon_mapper.dart';
 import 'app_icon_button.dart';
 import 'kuber_bottom_sheet.dart';
+import 'kuber_ink_well.dart';
 
 /// Keys with this prefix render as a bundled monochrome bank SVG
 /// (`assets/bank_icons/<name>.svg`), tinted like any other glyph. Used by the
@@ -302,8 +303,9 @@ class _GalleryPickRow extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
+        press: PressKind.card,
         borderRadius: BorderRadius.circular(KuberShape.medium),
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -381,7 +383,7 @@ class _IconCell extends StatelessWidget {
           ),
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: () {
             if (!isSelected) KuberHaptics.tick();
             onTap();

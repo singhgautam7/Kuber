@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_icon_button.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class KuberCalendarWidget extends StatefulWidget {
   final DateTime viewDate;
@@ -57,6 +59,7 @@ class _KuberCalendarWidgetState extends State<KuberCalendarWidget> {
     ).weekday; // 1=Mon, 7=Sun
     final paddingDays = firstDayWeekday - 1;
 
+    // tap-exempt: drag area
     return GestureDetector(
       onHorizontalDragEnd: (details) {
         if (details.primaryVelocity == null) return;
@@ -74,7 +77,9 @@ class _KuberCalendarWidgetState extends State<KuberCalendarWidget> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                GestureDetector(
+                KuberInkWell(
+                  material: true,
+                  borderRadius: KuberShape.mediumR,
                   onTap: widget.onMonthPressed,
                   child: Row(
                     children: [
@@ -178,6 +183,7 @@ class _KuberCalendarWidgetState extends State<KuberCalendarWidget> {
                     date.isBefore(widget.rangeEnd);
                 final isFuture = date.isAfter(DateTime.now());
 
+                // tap-exempt: chart hit zone
                 return GestureDetector(
                   onTap: isFuture ? null : () => widget.onDateTapped(date),
                   child: Opacity(

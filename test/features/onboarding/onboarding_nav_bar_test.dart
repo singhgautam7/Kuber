@@ -4,10 +4,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kuber/features/onboarding/widgets/onboarding_nav_bar.dart';
+import 'package:kuber/shared/widgets/app_button.dart';
+import 'package:kuber/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('Back animates open without a layout overflow', (t) async {
     Widget bar(int page) => MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: OnboardingNavBar(
               currentPage: page,
@@ -37,6 +41,8 @@ void main() {
     t.platformDispatcher.textScaleFactorTestValue = 2;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     await t.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: OnboardingNavBar(
           currentPage: 1,
@@ -49,7 +55,7 @@ void main() {
       ),
     ));
     await t.pump(const Duration(milliseconds: 400));
-    final button = t.getRect(find.byType(FilledButton));
+    final button = t.getRect(find.byType(AppButton).last);
     final label = t.getRect(find.text('Agree and continue'));
     expect(t.takeException(), isNull);
     expect(label.right, lessThanOrEqualTo(button.right));

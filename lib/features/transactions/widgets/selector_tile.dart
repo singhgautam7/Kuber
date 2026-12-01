@@ -5,6 +5,7 @@ import '../../../core/utils/locale_font.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/kuber_skeleton.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class SelectorTile extends StatelessWidget {
   final String label;
@@ -51,7 +52,7 @@ class SelectorTile extends StatelessWidget {
         side: BorderSide(color: hasError ? cs.error : cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: loading ? null : onTap,
         child: Padding(
           padding: const EdgeInsets.all(KuberSpace.md),

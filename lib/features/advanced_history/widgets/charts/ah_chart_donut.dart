@@ -19,6 +19,7 @@ extension _DonutChart on _AhChartViewState {
       child: Stack(
         alignment: Alignment.center,
         children: [
+          // tap-exempt: chart hit zone
           GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTapUp: (d) => _tap(
@@ -157,7 +158,7 @@ class _LegendRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final weight = selected ? FontWeight.w600 : FontWeight.w400;
-    return InkWell(
+    return KuberInkWell(
       onTap: onTap,
       borderRadius: KuberShape.smallR,
       child: Opacity(

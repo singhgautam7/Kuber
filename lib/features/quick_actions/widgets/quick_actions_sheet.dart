@@ -10,6 +10,7 @@ import '../../pro/feature_gates/gate_sheet_advanced_history.dart';
 import '../../pro/home/shortcut_catalog.dart';
 import '../../pro/paywall/pro_state.dart';
 import '../../settings/providers/settings_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Opens the Quick Actions sheet (nav-bar long-press). Uses the shared
 /// [KuberBottomSheet] shell so it matches every other Kuber sheet.
@@ -120,7 +121,7 @@ class _ControlTile extends StatelessWidget {
         ),
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: () => onChanged(!on),
             child: Padding(
               padding: const EdgeInsets.all(KuberSpace.md),
@@ -286,13 +287,15 @@ class _ShortcutCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return GestureDetector(
+    return KuberInkWell(
+      material: true,
+      borderRadius: KuberShape.largeR,
+      press: PressKind.card,
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
+          Ink(
             width: 56,
             height: 56,
             decoration: BoxDecoration(

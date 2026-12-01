@@ -51,6 +51,7 @@ import '../../tags/data/tag.dart';
 import '../../tags/providers/tag_providers.dart';
 import '../../tags/widgets/tag_selector_bottom_sheet.dart';
 import '../../tutorial/models/tutorial_step_keys.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Pin spec for the Add Transaction home-screen shortcut (app-bar overflow >
 /// Add to home screen). Mirrors the static `add_transaction` shortcut.
@@ -719,25 +720,26 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             ),
             Positioned(
               right: 56,
-              child: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    final temp = _selectedFromAccountId;
-                    _selectedFromAccountId = _selectedToAccountId;
-                    _selectedToAccountId = temp;
-                  });
-                },
-                child: Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: cs.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.swap_vert_rounded,
-                    color: cs.onPrimary,
-                    size: 22,
+              child: Material(
+                color: cs.primary,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  onTap: () {
+                    setState(() {
+                      final temp = _selectedFromAccountId;
+                      _selectedFromAccountId = _selectedToAccountId;
+                      _selectedToAccountId = temp;
+                    });
+                  },
+                  child: SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: Icon(
+                      Icons.swap_vert_rounded,
+                      color: cs.onPrimary,
+                      size: 22,
+                    ),
                   ),
                 ),
               ),

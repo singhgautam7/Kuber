@@ -63,6 +63,7 @@ class OnboardingDataTermsPage extends StatelessWidget {
                 const SizedBox(height: 6),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
+                  // tap-exempt: text link
                   child: InkWell(
                     onTap: () => launchUrl(Uri.parse(kPrivacyPolicyUrl), mode: LaunchMode.externalApplication),
                     child: ConstrainedBox(

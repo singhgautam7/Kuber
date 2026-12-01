@@ -1,10 +1,10 @@
-import '../../core/motion/motion.dart';
 import 'dart:math' show max, min;
 
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/locale_font.dart';
+import 'kuber_ink_well.dart';
 
 /// A bordered card of key/value rows that replaces the old card-in-card field
 /// grid in the view bottom sheets. The card has a rounded [cs.outlineVariant] border;
@@ -228,14 +228,9 @@ class _RowWidget extends StatelessWidget {
   Widget _longPressable(ColorScheme cs, InfoTableDataRow r) {
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: r.onTap,
-        onLongPress: r.onLongPress == null
-            ? null
-            : () {
-                KuberHaptics.longPress();
-                r.onLongPress!();
-              },
+        onLongPress: r.onLongPress,
         child: _standard(cs, r),
       ),
     );
@@ -245,14 +240,9 @@ class _RowWidget extends StatelessWidget {
     final accent = r.valueColor ?? cs.primary;
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: r.onTap,
-        onLongPress: r.onLongPress == null
-            ? null
-            : () {
-                KuberHaptics.longPress();
-                r.onLongPress!();
-              },
+        onLongPress: r.onLongPress,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: _minRowHeight),
           child: Padding(

@@ -13,6 +13,7 @@ import '../../providers/ah_providers.dart';
 import '../../services/ah_results.dart';
 import '../common/ah_common.dart';
 import 'ah_sheets.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 const _kCardW = 128.0;
 const _kCardH = 76.0;
@@ -154,7 +155,7 @@ class _EditTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return CustomPaint(
       painter: AhDashedBorder(cs.outline, 16),
-      child: InkWell(
+      child: KuberInkWell(
         borderRadius: BorderRadius.circular(16),
         onTap: onTap,
         child: SizedBox(

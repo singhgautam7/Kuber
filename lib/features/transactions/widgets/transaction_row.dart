@@ -485,6 +485,7 @@ class TransactionRow extends ConsumerWidget {
               color: isSelected ? cs.secondaryContainer : Colors.transparent,
               borderRadius: KuberShape.largeR,
             ),
+            // tap-exempt: reference
             child: InkWell(
               borderRadius: KuberShape.largeR,
               overlayColor: kuberPressedLayer(cs),

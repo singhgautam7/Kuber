@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/motion/pressable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -14,6 +15,7 @@ import '../../categories/data/category.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../more/screens/add_edit_category_screen.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class CategoryPickerSheet extends ConsumerStatefulWidget {
   final int? selectedCategoryId;
@@ -383,14 +385,16 @@ class _CategoryItem extends StatelessWidget {
     final selected = cat.id == selectedCategoryId;
     final tones = categoryTones(context, Color(cat.colorValue));
 
-    return InkWell(
+    return KuberInkWell(
+      material: true,
       onTap: () => onSelected(cat.id),
       borderRadius: KuberShape.mediumR,
+      press: PressKind.card,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const SizedBox(height: KuberSpace.xs),
-          Container(
+          Ink(
             width: 56,
             height: 56,
             decoration: BoxDecoration(

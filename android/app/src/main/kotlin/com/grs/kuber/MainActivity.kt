@@ -54,6 +54,8 @@ class MainActivity : FlutterFragmentActivity() {
     // isolate is idle. Results are posted back to the main looper because
     // MethodChannel.Result must be completed there.
     private val smsExecutor = Executors.newSingleThreadExecutor()
+    // Own thread so a long SMS scan never delays the shake vibration.
+    private val vibrateExecutor = lazy { Executors.newSingleThreadExecutor() }
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingPickResult: MethodChannel.Result? = null
 
@@ -146,6 +148,61 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
+    // Shake vibration: a real Vibrator one-shot (performHapticFeedback is a
+    // ~10 ms keyboard click with a system-chosen strength). Follows the system
+    // touch feedback switch, like the haptics it replaces. Runs on the
+    // background executor (the settings read is ContentResolver I/O).
+    private fun shakeVibrate(ms: Int, amp: Int, fallbackMs: Int): Boolean {
+        if (ms <= 0) return false
+        try {
+            val touchOn = android.provider.Settings.System.getInt(
+                contentResolver, android.provider.Settings.System.HAPTIC_FEEDBACK_ENABLED, 1
+            ) != 0
+            if (!touchOn) return false
+            val v: android.os.Vibrator = if (Build.VERSION.SDK_INT >= 31) {
+                (getSystemService(Context.VIBRATOR_MANAGER_SERVICE)
+                    as android.os.VibratorManager).defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Context.VIBRATOR_SERVICE) as android.os.Vibrator
+            }
+            if (!v.hasVibrator()) return false
+            val ampControl = Build.VERSION.SDK_INT >= 26 && v.hasAmplitudeControl()
+            android.util.Log.d("KuberShake", "amp=$amp ms=$ms ampControl=$ampControl fallbackMs=$fallbackMs")
+            if (Build.VERSION.SDK_INT >= 26) {
+                val effect = if (ampControl) {
+                    android.os.VibrationEffect.createOneShot(ms.toLong(), amp.coerceIn(1, 255))
+                } else {
+                    android.os.VibrationEffect.createOneShot(
+                        fallbackMs.toLong(), android.os.VibrationEffect.DEFAULT_AMPLITUDE
+                    )
+                }
+                if (Build.VERSION.SDK_INT >= 33) {
+                    v.vibrate(
+                        effect,
+                        android.os.VibrationAttributes.createForUsage(
+                            android.os.VibrationAttributes.USAGE_TOUCH
+                        )
+                    )
+                } else {
+                    v.vibrate(
+                        effect,
+                        android.media.AudioAttributes.Builder()
+                            .setUsage(android.media.AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                            .build()
+                    )
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                v.vibrate(ms.toLong())
+            }
+            return true
+        } catch (e: Throwable) {
+            android.util.Log.w("KuberShake", "vibrate failed", e)
+            return false
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         updateShakeListening()
@@ -162,6 +219,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onDestroy() {
         smsExecutor.shutdown()
+        if (vibrateExecutor.isInitialized()) vibrateExecutor.value.shutdown()
         safHandler.shutdown()
         super.onDestroy()
     }
@@ -311,6 +369,15 @@ class MainActivity : FlutterFragmentActivity() {
                     shakeEnabled = call.arguments as? Boolean ?: false
                     updateShakeListening()
                     result.success(null)
+                } else if (call.method == "vibrate") {
+                    val ms = call.argument<Int>("ms") ?: 0
+                    val amp = call.argument<Int>("amp") ?: 0
+                    val fallbackMs = call.argument<Int>("fallbackMs") ?: 0
+                    // Settings read is ContentResolver I/O: off the main thread.
+                    vibrateExecutor.value.execute {
+                        val ok = shakeVibrate(ms, amp, fallbackMs)
+                        mainHandler.post { result.success(ok) }
+                    }
                 } else result.notImplemented()
             }
         }

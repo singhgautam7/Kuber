@@ -14,6 +14,8 @@ import 'data/bill.dart';
 import 'providers/bills_provider.dart';
 import 'providers/bill_net_provider.dart';
 import 'widgets/bs_avatar.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class ViewBillSheet extends ConsumerWidget {
   final Bill bill;
@@ -405,24 +407,25 @@ class ViewBillSheet extends ConsumerWidget {
                   ),
                   const SizedBox(width: 10),
                   // Trash button
-                  GestureDetector(
-                    onTap: () => _confirmDelete(context, ref),
+                  Pressable(
+                    kind: PressKind.iconButton,
                     child: Container(
-                      width: 48,
-                      height: 48,
                       decoration: ShapeDecoration(
                         color: cs.errorContainer,
                         shape: bsSquircle(
                           10,
-                          side: BorderSide(
-                            color: cs.error.withValues(alpha: 0.35),
-                          ),
+                          side: BorderSide(color: cs.error.withValues(alpha: 0.35)),
                         ),
                       ),
-                      child: Icon(
-                        Icons.delete_outline_rounded,
-                        color: cs.error,
-                        size: 20,
+                      child: KuberInkWell(
+                        material: true,
+                        borderRadius: BorderRadius.circular(10),
+                        onTap: () => _confirmDelete(context, ref),
+                        child: SizedBox(
+                          width: 48,
+                          height: 48,
+                          child: Icon(Icons.delete_outline_rounded, color: cs.error, size: 20),
+                        ),
                       ),
                     ),
                   ),
@@ -610,27 +613,29 @@ class _LedgerActionsCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () => onAdd(debt),
+                    Pressable(
+                      kind: PressKind.chip,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 7,
-                        ),
                         decoration: BoxDecoration(
                           color: cs.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(KuberShape.small),
-                          border: Border.all(
-                            color: cs.primary.withValues(alpha: 0.35),
-                          ),
+                          border: Border.all(color: cs.primary.withValues(alpha: 0.35)),
                         ),
-                        child: Text(
-                          'ADD',
-                          style: localeFont(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.5,
-                            color: cs.primary,
+                        child: KuberInkWell(
+                          material: true,
+                          borderRadius: BorderRadius.circular(KuberShape.small),
+                          onTap: () => onAdd(debt),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                            child: Text(
+                              'ADD',
+                              style: localeFont(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                                color: cs.primary,
+                              ),
+                            ),
                           ),
                         ),
                       ),

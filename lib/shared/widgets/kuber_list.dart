@@ -51,6 +51,7 @@ class KuberSectionHeader extends StatelessWidget {
       ],
     );
     if (onTitleTap != null) {
+      // tap-exempt: text link
       head = GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTitleTap,
@@ -84,6 +85,7 @@ class KuberSectionAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // tap-exempt: text link
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,

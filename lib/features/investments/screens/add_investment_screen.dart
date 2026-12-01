@@ -305,6 +305,7 @@ class _AddInvestmentScreenState extends ConsumerState<AddInvestmentScreen> {
         closeIcon: true,
         title: _existing == null ? l.msInvAdd : l.msInvEdit,
       ),
+        // tap-exempt: dismiss
         body: Builder(builder: (context) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,

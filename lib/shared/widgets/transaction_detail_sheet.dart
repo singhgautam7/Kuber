@@ -44,6 +44,7 @@ import '../../features/tags/providers/tag_providers.dart';
 import 'info_table.dart';
 import 'kuber_bottom_sheet.dart';
 import 'sheet_button_section.dart';
+import 'kuber_ink_well.dart';
 
 /// Shows the transaction detail bottom sheet with edit/delete actions.
 void showTransactionDetailSheet(
@@ -720,8 +721,8 @@ class _TransactionDetailSheetState
                     final path = transaction.attachmentPaths[index];
                     final isImage =
                         AttachmentService.getFileType(path) == 'image';
-                    return GestureDetector(
-                      onTap: () => OpenFilex.open(path),
+                    return Pressable(
+                      kind: PressKind.card,
                       child: Container(
                         width: 64,
                         height: 64,
@@ -730,7 +731,10 @@ class _TransactionDetailSheetState
                           borderRadius: KuberShape.mediumR,
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: isImage
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                        isImage
                             ? Image.file(
                                 File(path),
                                 fit: BoxFit.cover,
@@ -748,6 +752,14 @@ class _TransactionDetailSheetState
                                   size: 28,
                                 ),
                               ),
+                            KuberInkWell(
+                              material: true,
+                              borderRadius: KuberShape.mediumR,
+                              onTap: () => OpenFilex.open(path),
+                              child: const SizedBox.expand(),
+                            ),
+                          ],
+                        ),
                       ),
                     );
                   },
@@ -793,7 +805,7 @@ class _LockedAmount extends StatelessWidget {
           color: tint ? cs.primary.withValues(alpha: .12) : Colors.transparent,
           borderRadius: KuberShape.mediumR,
         ),
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
           borderRadius: KuberShape.mediumR,
           child: Column(

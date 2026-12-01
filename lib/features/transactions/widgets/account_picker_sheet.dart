@@ -16,6 +16,7 @@ import '../../accounts/widgets/account_form.dart';
 import '../../settings/providers/settings_provider.dart'
     show currencyProvider, formatterProvider;
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class AccountPickerSheet extends ConsumerStatefulWidget {
   final int? selectedAccountId;
@@ -369,7 +370,7 @@ class _AccountTile extends ConsumerWidget {
     final tones = categoryTones(context, color);
     return Material(
       color: selected ? cs.secondaryContainer : Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 72),

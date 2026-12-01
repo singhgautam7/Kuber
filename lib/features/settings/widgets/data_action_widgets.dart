@@ -6,6 +6,7 @@ import 'package:kuber/shared/widgets/kuber_list.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/loading_widgets.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 // ---------------------------------------------------------------------------
 // Confirmation bottom sheet
@@ -190,7 +191,7 @@ class DataActionRow extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
     final danger = destructive || alert;
-    return InkWell(
+    return KuberInkWell.row(
       onTap: onPressed,
       child: Padding(
         padding: const EdgeInsets.symmetric(

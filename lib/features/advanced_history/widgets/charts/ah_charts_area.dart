@@ -11,6 +11,7 @@ import '../common/ah_common.dart';
 import 'package:kuber/core/motion/motion.dart';
 import 'ah_chart_builder.dart';
 import 'ah_chart_card.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// 0 to 4 chart cards plus the Add button, as one sliver (it sits inside the
 /// page's scroll view). Keeps a stable id per card so reordering slides the
@@ -275,7 +276,7 @@ class _AddButton extends StatelessWidget {
       child: empty
           ? CustomPaint(
               painter: AhDashedBorder(cs.outline, 26),
-              child: InkWell(
+              child: KuberInkWell(
                 borderRadius: BorderRadius.circular(26),
                 onTap: onTap,
                 child: SizedBox(height: h, child: content),

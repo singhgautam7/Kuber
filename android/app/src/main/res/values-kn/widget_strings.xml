@@ -48,7 +48,7 @@
     <string name="wdg_sms_bank">ಬ್ಯಾಂಕ್ SMS</string>
     <string name="wdg_sms_caught_up">ಎಲ್ಲವೂ ಮುಗಿದಿದೆ</string>
     <string name="wdg_sms_none">ಹೊಸ ಬ್ಯಾಂಕ್ SMS ಇಲ್ಲ</string>
-    <string name="wdg_events_title">ಮುಂದಿನ 30 ದಿನಗಳು</string>
+    <string name="wdg_events_title">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</string>
     <string name="wdg_events_short">ಬಾಕಿ</string>
     <string name="wdg_more">+{n} ಇನ್ನಷ್ಟು</string>
     <string name="wdg_events_empty">ಮುಂದಿನ 30 ದಿನಗಳಲ್ಲಿ ಏನೂ ಇಲ್ಲ</string>

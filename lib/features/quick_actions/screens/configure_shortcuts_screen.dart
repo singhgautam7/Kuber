@@ -10,6 +10,7 @@ import '../../../shared/widgets/kuber_segmented_control.dart';
 import '../../pro/home/shortcut_catalog.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../data/add_action_catalog.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// One customizable entry, unified across the shortcut catalog (MANAGE /
 /// TOOLS / KUBER SIGNATURE sections) and the add-action catalog (a single
@@ -446,20 +447,20 @@ class _ArrangeRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: KuberSpace.sm),
-            GestureDetector(
-              onTap: onRemove,
-              behavior: HitTestBehavior.opaque,
-              child: Container(
-                width: 32,
-                height: 32,
-                decoration: BoxDecoration(
-                  color: cs.errorContainer,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.remove_rounded,
-                  size: 18,
-                  color: cs.onErrorContainer,
+            Material(
+              color: cs.errorContainer,
+              shape: const CircleBorder(),
+              clipBehavior: Clip.antiAlias,
+              child: KuberInkWell(
+                onTap: onRemove,
+                child: SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: Icon(
+                    Icons.remove_rounded,
+                    size: 18,
+                    color: cs.onErrorContainer,
+                  ),
                 ),
               ),
             ),

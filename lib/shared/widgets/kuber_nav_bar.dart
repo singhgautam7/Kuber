@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/l10n_ext.dart';
+import 'kuber_ink_well.dart';
 
 // ---------------------------------------------------------------------------
 // Nav item data
@@ -412,11 +413,14 @@ class _PillItemState extends State<_PillItem> {
       button: true,
       selected: widget.selected,
       label: widget.label,
-      child: InkWell(
+      child: Listener(
+        onPointerDown: (_) => setState(() => _pressed = true),
+        onPointerUp: (_) => setState(() => _pressed = false),
+        onPointerCancel: (_) => setState(() => _pressed = false),
+        child: KuberInkWell(
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,
-        onHighlightChanged: (v) => setState(() => _pressed = v),
-        customBorder: const StadiumBorder(),
+        borderRadius: KuberShape.fullR,
         child: SizedBox(
           height: 40,
           // Label width 0 -> auto on springDefault (clamped: it never goes
@@ -467,6 +471,7 @@ class _PillItemState extends State<_PillItem> {
               ),
             ),
           ),
+        ),
         ),
       ),
     );
@@ -573,7 +578,7 @@ class KuberNavRail extends StatelessWidget {
                   color: cs.primaryContainer,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
-                  child: InkWell(
+                  child: KuberInkWell(
                     onTap: () {
                       KuberHaptics.tick();
                       onAddTapped();
@@ -630,7 +635,7 @@ class _RailItem extends StatelessWidget {
         animationDuration: KuberMotion.of(context, KuberMotion.fxFast),
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

@@ -12,6 +12,7 @@ import '../../budgets/providers/budget_provider.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../../core/utils/icon_mapper.dart';
 import '../../../core/utils/color_harmonizer.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class BudgetVsActualCard extends ConsumerWidget {
   const BudgetVsActualCard({super.key});
@@ -136,9 +137,10 @@ class _BudgetVsActualRow extends ConsumerWidget {
       double.infinity,
     );
 
-    return InkWell(
+    return KuberInkWell(
       onTap: () => context.go('/history?categoryId=${budget.categoryId}'),
       borderRadius: BorderRadius.circular(KuberShape.medium),
+      press: PressKind.row,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Column(

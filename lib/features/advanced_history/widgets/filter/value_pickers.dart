@@ -17,6 +17,7 @@ import '../../../tags/providers/tag_providers.dart';
 import '../../query/query_ast.dart';
 import '../../query/query_labels.dart';
 import '../../query/query_parser.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// Icon of a field (field list tile and picker header).
 IconData fieldIcon(QueryField f) => switch (f) {
@@ -366,7 +367,7 @@ class _FieldPickerSheetState extends ConsumerState<FieldPickerSheet> {
     ];
     Widget row(String value, String label, {bool exclusive = false}) {
       final on = _sel.contains(value);
-      return InkWell(
+      return KuberInkWell(
         key: ValueKey('ahf-opt-$value'),
         onTap: () => _toggle(value, exclusive: exclusive),
         child: Container(

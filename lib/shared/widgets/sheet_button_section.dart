@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import 'app_button.dart';
 import 'kuber_bottom_sheet.dart' show sheetReflow;
 import 'kuber_menu.dart';
+import 'kuber_ink_well.dart';
 
 /// A single action in a [SheetButtonSection].
 class SheetAction {
@@ -170,7 +171,7 @@ class _OverflowButton extends StatelessWidget {
           color: cs.surfaceContainerHigh,
           shape: const CircleBorder(),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: () async {
               final i = await showKuberMenu<int>(
                 context: anchor,

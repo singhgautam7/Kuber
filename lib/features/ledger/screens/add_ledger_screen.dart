@@ -132,6 +132,7 @@ class _AddLedgerScreenState extends ConsumerState<AddLedgerScreen> {
         onBack: () => context.pop(),
         title: _isEditing ? context.l10n.editEntry : context.l10n.newEntry,
       ),
+        // tap-exempt: dismiss
         body: Builder(builder: (context) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,

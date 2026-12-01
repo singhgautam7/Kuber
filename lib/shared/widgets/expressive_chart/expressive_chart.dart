@@ -14,6 +14,7 @@ import 'chart_painter.dart';
 import 'chart_physics.dart';
 import 'chart_tooltip.dart';
 
+export '../kuber_bar_style.dart';
 export 'chart_model.dart';
 export 'chart_tooltip.dart' show TooltipPlacement, placeTooltip;
 
@@ -712,6 +713,7 @@ class _ExpressiveChartState extends State<ExpressiveChart>
                       top: ExpressiveChartMetrics.topPad,
                       width: plotW,
                       height: ExpressiveChartMetrics.plotHeight + labelH,
+                      // tap-exempt: chart hit zone
                       child: RawGestureDetector(
                         behavior: HitTestBehavior.translucent,
                         gestures: {

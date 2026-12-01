@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/l10n_ext.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// Expanded state is remembered for the session (not across launches).
 bool _readbackExpanded = false;
@@ -26,7 +27,7 @@ class _ReadbackCardState extends State<ReadbackCard> {
       children: [
         // "In plain words" toggle (design rbT): notes icon, labelLarge,
         // chevron, all onSurfaceVariant.
-        InkWell(
+        KuberInkWell(
           key: const ValueKey('ahf-readback-toggle'),
           borderRadius: KuberShape.fullR,
           onTap: () => setState(() => _readbackExpanded = !_readbackExpanded),

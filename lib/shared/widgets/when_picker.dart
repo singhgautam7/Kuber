@@ -17,6 +17,7 @@ import 'kuber_chips.dart';
 import 'kuber_form_widgets.dart';
 import 'kuber_list.dart';
 import 'money_widgets.dart';
+import 'kuber_ink_well.dart';
 
 enum WhenVariant { full, emi }
 
@@ -425,8 +426,8 @@ class _WeekdayDot extends StatelessWidget {
       child: Material(
       color: selected ? cs.primary : Colors.transparent,
       shape: CircleBorder(side: BorderSide(color: selected ? cs.primary : cs.outlineVariant)),
-      child: InkWell(
-        customBorder: const CircleBorder(),
+      child: KuberInkWell(
+        borderRadius: KuberShape.fullR,
         onTap: () {
           KuberHaptics.tick();
           onTap();

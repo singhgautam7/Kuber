@@ -19,6 +19,7 @@ import '../filter/value_pickers.dart' show fieldIcon;
 import 'bracket_box.dart';
 import 'token_chips.dart';
 import 'token_filter_controller.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// Zero-width sentinel kept at the start of the input. Android IMEs often send
 /// nothing for backspace on an empty field; deleting the sentinel is the
@@ -717,6 +718,7 @@ class _TokenFilterFieldState extends ConsumerState<TokenFilterField> {
         child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // tap-exempt: dismiss
         GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTapUp: _onBoxTap,
@@ -851,7 +853,7 @@ class _SuggestionList extends StatelessWidget {
             color: top ? cs.secondaryContainer : Colors.transparent,
             borderRadius: KuberShape.mediumR,
             clipBehavior: Clip.antiAlias,
-            child: InkWell(
+            child: KuberInkWell(
               key: key,
               onTap: onTap,
               child: Container(

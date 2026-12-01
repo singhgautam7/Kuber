@@ -15,6 +15,8 @@ import '../../accounts/providers/account_provider.dart';
 import '../../settings/providers/settings_provider.dart' show formatterProvider;
 import '../../widgets_gallery/data/widget_catalog.dart';
 import '../widgets/widget_settings_preview.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// The one settings screen for every home-screen widget (v7.1.0 board F17),
 /// shown inside the native `WidgetSettingsActivity` when a widget is placed
@@ -342,47 +344,59 @@ class _ModeCard extends StatelessWidget {
     final w = (MediaQuery.sizeOf(context).width - 2 * KuberSpace.lg - KuberSpace.sm) / 2;
     return SizedBox(
       width: w,
-      child: Material(
-        color: selected ? cs.secondaryContainer : cs.surfaceContainer,
-        shape: RoundedRectangleBorder(
-          borderRadius: KuberShape.cardR,
-          side: BorderSide(color: selected ? cs.primary : cs.outlineVariant, width: selected ? 2 : 1),
-        ),
-        child: InkWell(
-          borderRadius: KuberShape.cardR,
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(KuberSpace.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: sw.surface,
-                    borderRadius: BorderRadius.circular(KuberShape.medium),
-                    border: Border.all(color: cs.outlineVariant),
+      child: Pressable(
+        kind: PressKind.card,
+        child: Material(
+          color: selected ? cs.secondaryContainer : cs.surfaceContainer,
+          shape: RoundedRectangleBorder(
+            borderRadius: KuberShape.cardR,
+            side: BorderSide(
+              color: selected ? cs.primary : cs.outlineVariant,
+              width: selected ? 2 : 1,
+            ),
+          ),
+          child: KuberInkWell(
+            borderRadius: KuberShape.cardR,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(KuberSpace.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: sw.surface,
+                      borderRadius: BorderRadius.circular(KuberShape.medium),
+                      border: Border.all(color: cs.outlineVariant),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (final c in [sw.primary, sw.income, sw.expense])
+                          Container(
+                            width: 12,
+                            height: 12,
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            decoration: BoxDecoration(
+                              color: c,
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (final c in [sw.primary, sw.income, sw.expense])
-                        Container(
-                          width: 12,
-                          height: 12,
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          decoration: BoxDecoration(color: c, shape: BoxShape.circle),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: KuberSpace.sm),
-                Text(label,
+                  const SizedBox(height: KuberSpace.sm),
+                  Text(
+                    label,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        color: selected ? cs.onSecondaryContainer : cs.onSurface)),
-              ],
+                      color: selected ? cs.onSecondaryContainer : cs.onSurface,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

@@ -318,6 +318,7 @@ class _TransactionPreviewVizViewState
             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: KuberSpace.sm),
+          // tap-exempt: text link
           GestureDetector(
             onTap: _openAccountSettings,
             child: Row(

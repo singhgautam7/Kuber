@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../shared/widgets/timed_snackbar.dart';
 import '../providers/dev_mode_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class VersionTapDetector extends ConsumerStatefulWidget {
   final Widget child;
@@ -73,10 +74,6 @@ class _VersionTapDetectorState extends ConsumerState<VersionTapDetector> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _handleTap,
-      child: widget.child,
-    );
+    return KuberInkWell(onTap: _handleTap, child: widget.child);
   }
 }

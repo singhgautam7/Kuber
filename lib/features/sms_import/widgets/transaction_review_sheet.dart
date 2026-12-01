@@ -13,6 +13,7 @@ import '../../../core/utils/icon_mapper.dart';
 import '../../../shared/widgets/app_icon_button.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../shared/widgets/kuber_calculator.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/kuber_segmented_control.dart';
 import '../screens/sms_import_widgets.dart' show SmsTypeGlyph;
@@ -644,7 +645,7 @@ class _PickRow extends StatelessWidget {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final tones = tint == null ? null : categoryTones(context, tint!);
-    return InkWell(
+    return KuberInkWell.row(
       onTap: onTap,
       child: Container(
         constraints: const BoxConstraints(minHeight: 72),

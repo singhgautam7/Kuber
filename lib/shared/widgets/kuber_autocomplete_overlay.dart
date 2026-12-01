@@ -6,6 +6,7 @@ import '../../core/utils/color_harmonizer.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../features/settings/providers/settings_provider.dart'
     show formatterProvider, privacyModeProvider;
+import 'kuber_ink_well.dart';
 
 /// Reusable container overlay for autocomplete dropdowns (e.g. Add Transaction,
 /// Add Ledger). Caps height to 200px (max 3 visible suggestions per single scroll)
@@ -59,7 +60,7 @@ class KuberAutocompleteOverlay<T> extends ConsumerWidget {
                   itemCount: options.length,
                   itemBuilder: (context, index) {
                     final item = options.elementAt(index);
-                    return InkWell(
+                    return KuberInkWell.row(
                       onTap: () => onSelected(item),
                       child: itemBuilder(context, item),
                     );

@@ -160,7 +160,7 @@ class _InsightCard extends StatelessWidget {
                 _HighlightedText(
                   message: message,
                   highlights: isPrivate ? const [] : insight.highlights,
-                  highlightColor: insight.highlightIsWarning
+                  emphasisColor: insight.highlightIsWarning
                       ? context.kuberMoney.expense
                       : cs.primary,
                   baseStyle: tt.bodyMedium?.copyWith(
@@ -207,14 +207,14 @@ class _InsightsEmptyState extends StatelessWidget {
 class _HighlightedText extends StatelessWidget {
   final String message;
   final List<String> highlights;
-  final Color highlightColor;
+  final Color emphasisColor;
   final TextStyle? baseStyle;
   final int maxLines;
 
   const _HighlightedText({
     required this.message,
     required this.highlights,
-    required this.highlightColor,
+    required this.emphasisColor,
     this.baseStyle,
     this.maxLines = 4,
   });
@@ -262,7 +262,7 @@ class _HighlightedText extends StatelessWidget {
       children.add(
         TextSpan(
           text: span.text,
-          style: TextStyle(fontWeight: FontWeight.w700, color: highlightColor),
+          style: TextStyle(fontWeight: FontWeight.w700, color: emphasisColor),
         ),
       );
       cursor = span.end;

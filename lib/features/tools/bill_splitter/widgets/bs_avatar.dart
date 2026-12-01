@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'bs_squircle_shape.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
+import '../../../../core/motion/pressable.dart';
 
 /// The 8-entry deterministic avatar palette from the design spec.
 /// Index is determined by: name.codeUnits.sum % 8
@@ -123,17 +125,24 @@ class BsSquircleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onPressed,
+    return Pressable(
+      kind: PressKind.iconButton,
       child: Container(
-        width: size,
-        height: size,
         decoration: ShapeDecoration(
           color: cs.surfaceContainerHigh,
           shape: bsSquircle(10, side: BorderSide(color: cs.outlineVariant)),
         ),
-        alignment: Alignment.center,
-        child: Icon(icon, color: cs.onSurfaceVariant, size: size * 0.44),
+        child: KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(10),
+          onTap: onPressed,
+          child: Container(
+            width: size,
+            height: size,
+            alignment: Alignment.center,
+            child: Icon(icon, color: cs.onSurfaceVariant, size: size * 0.44),
+          ),
+        ),
       ),
     );
   }

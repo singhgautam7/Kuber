@@ -38,6 +38,27 @@ class ShakeToAddNotifier extends Notifier<bool> {
 final shakeToAddProvider =
     NotifierProvider<ShakeToAddNotifier, bool>(ShakeToAddNotifier.new);
 
+/// Vibration strength of the shake. Seeded once at boot ([MotionBoot]).
+class ShakeVibrationNotifier extends Notifier<ShakeVibration> {
+  @override
+  ShakeVibration build() => ref.watch(bootMotionProvider).shakeVibration;
+
+  Future<void> set(ShakeVibration level) async {
+    if (level == state) return;
+    state = level;
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setInt(PrefsKeys.shakeVibration, level.index);
+    } catch (e) {
+      debugPrint('Kuber: shake vibration not saved: $e');
+    }
+  }
+}
+
+final shakeVibrationProvider =
+    NotifierProvider<ShakeVibrationNotifier, ShakeVibration>(
+        ShakeVibrationNotifier.new);
+
 /// Watch this once in the app root. Does nothing until the on-open batch is
 /// ready, then tells native to listen (or not) and opens Add transaction on a
 /// shake.
@@ -73,6 +94,6 @@ void handleShake(Ref ref) {
       path.startsWith('/tour')) {
     return;
   }
-  KuberHaptics.shake();
+  KuberHaptics.shake(ref.read(shakeVibrationProvider));
   router.push('/add-transaction');
 }

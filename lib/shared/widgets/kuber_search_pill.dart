@@ -18,6 +18,12 @@ class KuberSearchPill extends StatelessWidget {
   final bool interceptBack;
   final String backLabel;
 
+  /// Optional: the caller needs to own focus (History search).
+  final FocusNode? focusNode;
+
+  /// Keyboard search action; null keeps the default (just closes the keyboard).
+  final ValueChanged<String>? onSubmitted;
+
   const KuberSearchPill({
     super.key,
     required this.controller,
@@ -28,6 +34,8 @@ class KuberSearchPill extends StatelessWidget {
     this.textInputAction = TextInputAction.search,
     this.interceptBack = true,
     this.backLabel = 'Close search',
+    this.focusNode,
+    this.onSubmitted,
   });
 
   @override
@@ -51,6 +59,8 @@ class KuberSearchPill extends StatelessWidget {
           Expanded(
             child: TextField(
               controller: controller,
+              focusNode: focusNode,
+              onSubmitted: onSubmitted,
               autofocus: autofocus,
               textAlignVertical: TextAlignVertical.center,
               textInputAction: textInputAction,

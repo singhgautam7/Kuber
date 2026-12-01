@@ -13,6 +13,7 @@ import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/kuber_empty_state.dart';
 import '../data/app_notification.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 String _getGroupTitle(NotificationType type, String lang) {
   switch (type) {
@@ -552,7 +553,7 @@ class _Row extends ConsumerWidget {
               alpha: cs.brightness == Brightness.dark ? 0.06 : 0.04,
             )
           : Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),

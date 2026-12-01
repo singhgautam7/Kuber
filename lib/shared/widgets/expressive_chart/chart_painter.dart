@@ -7,6 +7,7 @@ import 'package:flutter/semantics.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../expressive_shapes.dart';
+import '../kuber_bar_style.dart';
 import 'chart_model.dart';
 
 const double _h = ExpressiveChartMetrics.plotHeight;
@@ -204,15 +205,15 @@ List<_Seg> _barSegments({
   double hOf(double x) => x / yMax * _h;
   final cw = colW + 3 * sel;
   final x0 = cx - cw / 2;
-  final j = ui.lerpDouble(6, 8, sel)!;
-  final top = ui.lerpDouble(cw / 2, 10, sel)!;
+  final j0 = ui.lerpDouble(6, 8, sel)!;
   const minSeg = ExpressiveChartMetrics.minSegment;
 
   if (series.length == 1) {
     if (v[0] <= 0) return const [];
     final h = g * math.max(minSeg, hOf(v[0]));
     return [
-      _Seg(Rect.fromLTWH(x0, _h - h, cw, h), series[0].color, topR: top),
+      _Seg(Rect.fromLTWH(x0, _h - h, cw, h), series[0].color,
+          topR: KuberBarStyle.radius(cw, h)),
     ];
   }
   final a = v[0], b = v[1];
@@ -220,7 +221,7 @@ List<_Seg> _barSegments({
   if (a == b) {
     final hw = (cw - 2) / 2;
     final hh = g * math.max(minSeg, hOf(a));
-    final tp = ui.lerpDouble(hw, 8, sel)!;
+    final tp = KuberBarStyle.radius(hw, hh);
     return [
       _Seg(Rect.fromLTWH(cx - 1 - hw, _h - hh, hw, hh), series[0].color,
           half: -1, halfTop: tp),
@@ -234,6 +235,9 @@ List<_Seg> _barSegments({
   final hHi =
       g * math.max((hLo > 0 ? hLo / math.max(g, 1e-6) + 8 : minSeg), hOf(hi));
   final split = hLo > 0 && hHi > hLo + 1;
+  // One radius for the whole bar; the joint is capped by it.
+  final top = KuberBarStyle.radius(cw, hHi);
+  final j = math.min(j0, top);
   final out = <_Seg>[];
   if (hLo > 0) {
     out.add(_Seg(Rect.fromLTWH(x0, _h - hLo, cw, hLo), series[loI].color,
@@ -589,16 +593,16 @@ class ChartPainter extends CustomPainter {
           bottomJoint: s.bottomJoint,
           jointRadius: s.joint,
           topRadius: s.topR,
-          axisRadius: ExpressiveShapes.axis);
+          axisRadius: s.topR);
     } else {
       double tl, tr, br, bl;
       if (s.half == -1) {
-        tl = s.halfTop; tr = 4; br = 2; bl = 4;
+        tl = s.halfTop; tr = s.halfTop; br = s.halfTop / 2; bl = s.halfTop;
       } else if (s.half == 1) {
-        tl = 4; tr = s.halfTop; br = 4; bl = 2;
+        tl = s.halfTop; tr = s.halfTop; br = s.halfTop; bl = s.halfTop / 2;
       } else {
         final top = s.topJoint ? s.joint : s.topR;
-        final bottom = s.bottomJoint ? s.joint : ExpressiveShapes.axis;
+        final bottom = s.bottomJoint ? s.joint : s.topR;
         tl = tr = top;
         bl = br = bottom;
       }

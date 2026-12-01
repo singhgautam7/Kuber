@@ -178,6 +178,7 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
       // `behavior: opaque` so the detector also catches taps on empty
       // space inside the scroll view, not just on widgets that themselves
       // absorb hits.
+      // tap-exempt: dismiss
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => FocusScope.of(context).unfocus(),

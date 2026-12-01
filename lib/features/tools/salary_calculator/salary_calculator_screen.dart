@@ -14,6 +14,8 @@ import '../widgets/calculator_screen_scaffold.dart';
 import '../widgets/calculator_support.dart';
 import '../widgets/calculator_widgets.dart';
 import '../widgets/tool_accents.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class SalaryCalculatorScreen extends ConsumerStatefulWidget {
   final int? savedId;
@@ -394,41 +396,47 @@ class _Expandable extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        InkWell(
-          onTap: onToggle,
-          borderRadius: BorderRadius.circular(KuberShape.medium),
+        Pressable(
+          kind: PressKind.card,
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: KuberSpace.md,
-              vertical: 11,
-            ),
             decoration: BoxDecoration(
               color: cs.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
               border: Border.all(color: cs.outlineVariant),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: localeFont(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: cs.onSurface,
+            child: KuberInkWell(
+              material: true,
+              borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+              onTap: onToggle,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: KuberSpace.md,
+                  vertical: 11,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        title,
+                        style: localeFont(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: cs.onSurface,
+                        ),
+                      ),
                     ),
-                  ),
+                    AnimatedRotation(
+                      turns: expanded ? 0.25 : 0,
+                      duration: const Duration(milliseconds: 180),
+                      child: Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                        color: cs.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
-                AnimatedRotation(
-                  turns: expanded ? 0.25 : 0,
-                  duration: const Duration(milliseconds: 180),
-                  child: Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
         ),

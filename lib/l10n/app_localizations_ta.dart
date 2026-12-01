@@ -13298,4 +13298,255 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get addSetFieldsLabel => 'Kuber நிரப்பும் புலங்கள்';
+
+  @override
+  String get v711ShakeIntensity => 'அதிர்வின் தீவிரம்';
+
+  @override
+  String get v711ShakeIntensityOff => 'அணை';
+
+  @override
+  String get v711ShakeIntensityLight => 'லேசானது';
+
+  @override
+  String get v711ShakeIntensityMedium => 'நடுத்தரம்';
+
+  @override
+  String get v711ShakeIntensityStrong => 'வலிமையானது';
+
+  @override
+  String v711HomeMore(int count) {
+    return '+ மேலும் $count →';
+  }
+
+  @override
+  String get v711WelcomeBack => 'பின்';
+
+  @override
+  String get v711WelcomeDashLine =>
+      'விளக்கப்படங்களும் டைல்களும், உங்கள் வழியில்.';
+
+  @override
+  String get v711ProTakeMeThere => 'என்னை அங்கு அழைத்துச் செல்';
+
+  @override
+  String get v711ProAnalyticsName => 'மேம்பட்ட பகுப்பாய்வு';
+
+  @override
+  String get v711ProAnalyticsDesc =>
+      'அடிப்படை வரைபடங்களைத் தாண்டிச் செல்லுங்கள். உங்கள் பணம் காலப்போக்கில் எப்படி நகர்கிறது, எங்கே செல்கிறது என்று பாருங்கள்.';
+
+  @override
+  String get v711ProAnalyticsP1 => 'வாரங்கள், மாதங்கள், ஆண்டுகளின் போக்குகள்';
+
+  @override
+  String get v711ProAnalyticsP2 => 'பணப்புழக்கம் மற்றும் முன்கணிப்பு காட்சிகள்';
+
+  @override
+  String get v711ProAnalyticsP3 =>
+      'சேமிப்பு விகிதம் மற்றும் நிதி ஆரோக்கிய மதிப்பெண்';
+
+  @override
+  String get v711ProAnalyticsP4 =>
+      'வழக்கத்துக்கு மாறான செலவுகள் தானாகக் கண்டறியப்படும்';
+
+  @override
+  String get v711ProDashboardName => 'தனிப்பயன் டாஷ்போர்டு';
+
+  @override
+  String get v711ProDashboardDesc =>
+      'உங்கள் பணத்தின் சொந்தக் காட்சிகளை உருவாக்குங்கள். வடிகட்டிகளையும் வரைபடங்களையும் ஒருமுறை தேர்ந்தெடுத்து, சேமித்து எப்போது வேண்டுமானாலும் திறக்கலாம்.';
+
+  @override
+  String get v711ProDashboardP1 =>
+      'கணக்கு, வகை, குறிச்சொல் அல்லது தொகை மூலம் வடிகட்டுங்கள்';
+
+  @override
+  String get v711ProDashboardP2 =>
+      'பார்க்க விரும்பும் வரைபடங்களைத் தேர்ந்தெடுங்கள்';
+
+  @override
+  String get v711ProDashboardP3 =>
+      'டாஷ்போர்டுகளைச் சேமித்து பின்னர் மீண்டும் திறக்கலாம்';
+
+  @override
+  String get v711ProDashboardP4 => 'எல்லாமே உங்கள் போனிலேயே இருக்கும்';
+
+  @override
+  String get v711ProSmsName => 'SMS இறக்குமதி';
+
+  @override
+  String get v711ProSmsDesc =>
+      'வங்கி செய்திகளைப் பரிவர்த்தனைகளாக மாற்றுங்கள். Kuber உங்கள் போனில் SMS படிக்கும், எதுவும் வெளியே செல்லாது.';
+
+  @override
+  String get v711ProSmsP1 => 'வங்கி, கார்டு செய்திகளைத் தானாகக் கண்டறியும்';
+
+  @override
+  String get v711ProSmsP2 => 'சேமிக்கும் முன் ஒவ்வொன்றையும் சரிபாருங்கள்';
+
+  @override
+  String get v711ProSmsP3 =>
+      'எப்போது வேண்டுமானாலும் ஒரு SMS ஒட்டலாம், எப்போதும் இலவசம்';
+
+  @override
+  String get v711ProSmsP4 =>
+      'இலவசம்: வாரத்துக்கு 5 இறக்குமதிகள். Pro: வரம்பற்றது';
+
+  @override
+  String get v711ProRemindersName => 'நினைவூட்டல்கள்';
+
+  @override
+  String get v711ProRemindersDesc =>
+      'எந்தக் கட்டணத்தையும், EMI-யையும் தவறவிடாதீர்கள். நீங்கள் தேர்ந்தெடுத்த நேரத்தில் Kuber நினைவூட்டும்.';
+
+  @override
+  String get v711ProRemindersP1 => 'தேதியையும் நேரத்தையும் தேர்ந்தெடுங்கள்';
+
+  @override
+  String get v711ProRemindersP2 =>
+      'தினமும், வாரந்தோறும், மாதந்தோறும் அல்லது ஆண்டுதோறும் திரும்பச் செய்யுங்கள்';
+
+  @override
+  String get v711ProRemindersP3 =>
+      'எச்சரிக்கைகள் உங்கள் போனிலிருந்தே வரும், கணக்கு தேவையில்லை';
+
+  @override
+  String get v711ProRemindersP4 =>
+      'எப்போது வேண்டுமானாலும் மாற்றலாம் அல்லது நிறுத்தலாம்';
+
+  @override
+  String get v711ProBackupsName => 'தானியங்கி காப்புப்பிரதிகள்';
+
+  @override
+  String get v711ProBackupsDesc =>
+      'Kuber தானாகவே காப்புப்பிரதி எடுக்கட்டும், நீங்கள் நினைவில் வைக்காமலே உங்கள் தரவு பாதுகாப்பாக இருக்கும்.';
+
+  @override
+  String get v711ProBackupsP1 => 'தினமும், வாரந்தோறும் அல்லது மாதந்தோறும்';
+
+  @override
+  String get v711ProBackupsP2 =>
+      'நீங்கள் தேர்ந்தெடுத்த கோப்புறையில் சேமிக்கப்படும்';
+
+  @override
+  String get v711ProBackupsP3 =>
+      'எத்தனை சமீபத்திய நகல்களை வைத்திருக்க வேண்டும் என்று தேர்ந்தெடுங்கள்';
+
+  @override
+  String get v711ProBackupsP4 =>
+      'கைமுறை காப்புப்பிரதிகள் அனைவருக்கும் இலவசமாகவே இருக்கும்';
+
+  @override
+  String get v711ProThemesName => 'தனிப்பயன் தீம்கள்';
+
+  @override
+  String get v711ProThemesDesc =>
+      'Kuber-ஐ உங்களைப் போலவே மாற்றுங்கள். 17 தீம்களில் தேர்ந்தெடுங்கள், ஒவ்வொன்றும் லைட், டார்க் அல்லது ப்யூர் பிளாக்கில்.';
+
+  @override
+  String get v711ProThemesP1 => 'தேர்ந்தெடுக்க 17 தீம்கள்';
+
+  @override
+  String get v711ProThemesP2 => 'ஒவ்வொன்றுக்கும் லைட், டார்க், ப்யூர் பிளாக்';
+
+  @override
+  String get v711ProThemesP3 =>
+      'பயன்படுத்தும் முன் தீமின் முன்னோட்டத்தைப் பாருங்கள்';
+
+  @override
+  String get v711ProThemesP4 => 'Kuber Signature இலவசமாகவே இருக்கும்';
+
+  @override
+  String get v711ProNotesName => 'Kuber குறிப்புகள்';
+
+  @override
+  String get v711ProNotesDesc =>
+      'செலவுகளை எழுதி, ஒரே இடத்தில் விரைவாகக் கணக்கிடுங்கள்.';
+
+  @override
+  String get v711ProNotesP1 => 'கூட்டலை எழுதினால் பதில் தெரியும்';
+
+  @override
+  String get v711ProNotesP2 => 'பட்டியல்கள் மற்றும் எளிய வடிவமைப்பு';
+
+  @override
+  String get v711ProNotesP3 => 'குறிப்புகளை பின் செய்து, தேடி, வடிகட்டுங்கள்';
+
+  @override
+  String get v711ProNotesP4 => 'இலவசம்: 2 குறிப்புகள். Pro: வரம்பற்றது';
+
+  @override
+  String get v711ProAskName => 'Kuber-ஐக் கேளுங்கள்';
+
+  @override
+  String get v711ProAskDesc =>
+      'உங்கள் பணத்தைப் பற்றி எளிய சொற்களில் கேளுங்கள், உங்கள் சொந்தத் தரவிலிருந்து பதில் பெறுங்கள்.';
+
+  @override
+  String get v711ProAskP1 => 'உணவுக்கு எவ்வளவு செலவானது என்று கேளுங்கள்';
+
+  @override
+  String get v711ProAskP2 => 'உரையாடி பரிவர்த்தனையைச் சேர்க்கலாம்';
+
+  @override
+  String get v711ProAskP3 => 'பதில்கள் உங்கள் போனில் உள்ள தரவிலிருந்தே வரும்';
+
+  @override
+  String get v711ProAskP4 => 'இலவசம்: வாரத்துக்கு 5 கேள்விகள். Pro: வரம்பற்றது';
+
+  @override
+  String get v711ProCardsName => 'Kuber கார்டுகள்';
+
+  @override
+  String get v711ProCardsDesc =>
+      'உங்கள் கார்டுகளை என்க்ரிப்ட் செய்யப்பட்ட பெட்டகத்தில், உங்கள் சொந்த PIN-க்குப் பின்னால் பூட்டி வையுங்கள்.';
+
+  @override
+  String get v711ProCardsP1 =>
+      'என்க்ரிப்ட் செய்யப்பட்டு உங்கள் போனில் மட்டுமே சேமிக்கப்படும்';
+
+  @override
+  String get v711ProCardsP2 => 'உங்கள் சொந்த PIN-னால் பூட்டப்பட்டது';
+
+  @override
+  String get v711ProCardsP3 => 'ஒவ்வொரு கார்டும் ஒரே இடத்தில்';
+
+  @override
+  String get v711ProCardsP4 => 'இலவசம்: 2 கார்டுகள். Pro: வரம்பற்றது';
+
+  @override
+  String get v711ProCoreName => 'முக்கிய அம்சங்கள்';
+
+  @override
+  String get v711ProCoreDesc =>
+      'நீங்கள் தினமும் பயன்படுத்துபவை அனைவருக்கும் இலவசம், அப்படியே இருக்கும்.';
+
+  @override
+  String get v711ProCoreP1 => 'பரிவர்த்தனைகள், கணக்குகள், பட்ஜெட்கள்';
+
+  @override
+  String get v711ProCoreP2 => 'வரலாறு, வகைகள், குறிச்சொற்கள்';
+
+  @override
+  String get v711ProCoreP3 =>
+      'அடிப்படை பகுப்பாய்வு, ஏற்றுமதி, கைமுறை காப்புப்பிரதி';
+
+  @override
+  String get v711ProCoreP4 => 'முகப்புத் திரை விட்ஜெட்கள், ஆப் பூட்டு';
+
+  @override
+  String get v711SearchBack => 'பின்';
+
+  @override
+  String get v711SearchSavedCalcs => 'சேமித்த கணக்குகள்';
+
+  @override
+  String get v711SearchBills => 'பில் பிரிப்புகள்';
+
+  @override
+  String get v711SearchNoteText => 'குறிப்பு உரை';
+
+  @override
+  String get v711HistoryCancelSearch => 'தேடலை ரத்து செய்';
 }

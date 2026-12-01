@@ -215,6 +215,7 @@ class _AddEditCardScreenState extends ConsumerState<AddEditCardScreen> {
               ? const Center(child: KuberShapeLoader(size: 40))
               : Builder(builder: (context) {
                   _scrollPadding = kuberFieldScrollPadding(context);
+                  // tap-exempt: dismiss
                   return GestureDetector(
                     onTap: () => FocusScope.of(context).unfocus(),
                     behavior: HitTestBehavior.opaque,

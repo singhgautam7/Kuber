@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/chart_motion.dart';
+import '../../../shared/widgets/kuber_bar_style.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/locale_font.dart';
 
@@ -67,6 +68,7 @@ class _AaChartTapAreaState extends State<AaChartTapArea> {
           onTapOutside: (_) {
             if (_touched != -1) setState(() => _touched = -1);
           },
+          // tap-exempt: chart hit zone
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             // Tap toggles; horizontal drag scrubs the selection across the chart
@@ -193,24 +195,25 @@ class _FixedBar extends StatelessWidget {
   final double width;
   final double maxHeight;
   final Color color;
-  final BorderRadius radius;
 
   const _FixedBar({
     required this.factor,
     required this.width,
     required this.maxHeight,
     required this.color,
-    this.radius = const BorderRadius.vertical(
-      top: Radius.circular(KuberShape.extraSmall),
-    ),
   });
 
   @override
   Widget build(BuildContext context) {
+    final h = (factor.clamp(0.04, 1.0)) * maxHeight;
     return Container(
       width: width,
-      height: (factor.clamp(0.04, 1.0)) * maxHeight,
-      decoration: BoxDecoration(color: color, borderRadius: radius),
+      height: h,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.all(
+            Radius.circular(KuberBarStyle.radius(width, h))),
+      ),
     );
   }
 }
@@ -480,7 +483,6 @@ class DayOfWeekChart extends StatelessWidget {
               color: i == maxIdx
                   ? cs.primary
                   : cs.outline.withValues(alpha: 0.5),
-              radius: BorderRadius.circular(KuberShape.small),
             ),
             labelBuilder: (i) => Text(
               i < labels.length ? labels[i] : '',

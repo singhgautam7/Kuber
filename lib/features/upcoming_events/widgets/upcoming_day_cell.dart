@@ -81,12 +81,14 @@ class UpcomingDayCell extends StatelessWidget {
         height: kDayCellHeight,
         child: Material(
           type: MaterialType.transparency,
+          // tap-exempt: chart hit zone
           child: InkWell(
             onTap: onTap,
             onLongPress: onLongPress,
             borderRadius: BorderRadius.circular(KuberShape.medium),
             // The theme's InkSparkle runs ~600 ms on a shader; a quick ripple
             // suits a grid tapped day after day and keeps raster cheap.
+            // tap-exempt: chart hit zone
             splashFactory: InkRipple.splashFactory,
             overlayColor: WidgetStatePropertyAll(cs.onSurface.withValues(alpha: 0.10)),
             child: Stack(

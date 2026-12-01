@@ -5,7 +5,7 @@ import '../../core/motion/kuber_haptics.dart';
 import '../../core/motion/motion_level.dart';
 import '../../core/motion/spring_curve.dart';
 import '../../core/theme/app_theme.dart';
-import 'kuber_list.dart' show kuberPressedLayer;
+import 'kuber_ink_well.dart';
 
 /// One choice of a [KuberButtonGroup].
 class KuberButtonOption<T> {
@@ -298,9 +298,8 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
                       animationDuration: Duration.zero,
                       borderRadius: BorderRadius.circular(r),
                       clipBehavior: Clip.antiAlias,
-                      child: InkWell(
+                      child: KuberInkWell(
                         onTap: widget.enabled ? () => _select(o.value) : null,
-                        overlayColor: kuberPressedLayer(cs),
                         child: SizedBox(
                           height: widget.height,
                           child: Padding(

@@ -18,6 +18,7 @@ import '../common/ah_common.dart';
 import 'ah_group_detail_sheet.dart';
 import 'ah_share_bar.dart';
 import 'ah_txn_list.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// The results sliver: grouped rows when grouped, else transaction rows.
 class AhResults extends ConsumerWidget {
@@ -178,7 +179,7 @@ class _GroupRow extends ConsumerWidget {
           borderRadius: KuberShape.largeR,
           side: BorderSide(color: cs.outlineVariant),
         ),
-        child: InkWell(
+        child: KuberInkWell(
           borderRadius: KuberShape.largeR,
           onTap: () => showAhGroupDetail(context,
               groupKey: AhGroupKey(row.by, row.key),

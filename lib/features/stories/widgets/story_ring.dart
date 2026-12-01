@@ -12,6 +12,8 @@ import '../models/story_icons.dart';
 import '../models/story_models.dart';
 import '../providers/story_providers.dart';
 import 'story_viewer.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class StoryRingSection extends ConsumerStatefulWidget {
   const StoryRingSection({super.key});
@@ -160,9 +162,11 @@ class _StoryAvatar extends StatelessWidget {
         for (var i = 0; i < s.slides.length; i++) s.seenSlides.contains(i),
     ];
 
-    return GestureDetector(
+    return KuberInkWell(
+      material: true,
+      press: PressKind.chip,
+      borderRadius: BorderRadius.circular(KuberShape.medium),
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: SizedBox(
         // 56 ring, label slot wider so "Monthly" / "Insights" fit.
         width: 72,
@@ -185,11 +189,7 @@ class _StoryAvatar extends StatelessWidget {
                     shape: BoxShape.circle,
                   ),
                   alignment: Alignment.center,
-                  child: Icon(
-                    storyIcon(bubble.icon),
-                    size: 22,
-                    color: iconColor,
-                  ),
+                  child: Icon(storyIcon(bubble.icon), size: 22, color: iconColor),
                 ),
               ),
             ),

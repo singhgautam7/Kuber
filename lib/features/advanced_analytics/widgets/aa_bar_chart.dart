@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/chart_motion.dart';
+import '../../../shared/widgets/kuber_bar_style.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../settings/providers/settings_provider.dart';
@@ -456,17 +457,13 @@ class _AaBarChartState extends ConsumerState<AaBarChart> {
             toY: d.previous!,
             color: shade(previousColor),
             width: _barWidth,
-            borderRadius: const BorderRadius.vertical(
-              top: Radius.circular(KuberShape.extraSmall),
-            ),
+            borderRadius: KuberBarStyle.rod(_barWidth),
           ),
         BarChartRodData(
           toY: d.current,
           color: shade(baseCurrent),
           width: _barWidth,
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(KuberShape.extraSmall),
-          ),
+          borderRadius: KuberBarStyle.rod(_barWidth),
         ),
       ],
     );

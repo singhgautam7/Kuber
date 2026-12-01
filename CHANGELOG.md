@@ -1,5 +1,45 @@
 # Changelog
 
+## 7.1.1+73
+
+### New
+
+- **Pro feature guides:** on the Kuber Pro page, tap any row in "What you get
+  with Pro" to see what that feature does, with a "Take me there" button
+  that opens it. Works on every plan; free users see the feature as it works
+  for them today.
+- **Shake to add vibration strength** (Settings, Shortcuts): choose Off,
+  Light, Medium or Strong. Picking a level lets you feel it. Medium is the
+  new default.
+- **More search finds more:** custom dashboards (tap to open that dashboard),
+  budgets, saved calculations, bill splits, themes, home screen widgets and
+  the text inside your notes.
+- **Custom dashboards** join Signature tools on the welcome pages, with their
+  own little animation.
+
+### Improved
+
+- Shake to add now gives a real vibration you can feel, instead of a faint
+  tap.
+- The Upcoming events card on Home has "View all", like Quick add. The
+  Upcoming events home screen widget says "View all" too.
+- History search uses the same search field as More search, with a tick
+  button to search. The field and the button change over smoothly.
+- Every card, row and button now gives the same tap feedback as History,
+  including Accounts, SMS import, Advanced Analytics, custom dashboards and
+  More search.
+- The buttons at the bottom of About now look like Settings rows.
+- The welcome page buttons now use the same buttons as the rest of the app.
+- Bar charts have the same small rounding at the top and bottom of each bar,
+  and thin bars stay square instead of turning into pills. This includes the
+  Trends home screen widget.
+
+### Fixed
+
+- Shake to add vibration was too weak to notice on many phones.
+- The buttons at the bottom of About showed no tap feedback.
+- Search text in History was not centred in its field.
+
 ## 7.1.0+72
 
 ### New

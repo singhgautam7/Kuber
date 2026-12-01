@@ -13150,4 +13150,243 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get addSetFieldsLabel => 'Kuber যে ঘরগুলো ভরে দেয়';
+
+  @override
+  String get v711ShakeIntensity => 'কম্পনের তীব্রতা';
+
+  @override
+  String get v711ShakeIntensityOff => 'বন্ধ';
+
+  @override
+  String get v711ShakeIntensityLight => 'হালকা';
+
+  @override
+  String get v711ShakeIntensityMedium => 'মাঝারি';
+
+  @override
+  String get v711ShakeIntensityStrong => 'জোরালো';
+
+  @override
+  String v711HomeMore(int count) {
+    return '+ আরও $count →';
+  }
+
+  @override
+  String get v711WelcomeBack => 'পিছনে';
+
+  @override
+  String get v711WelcomeDashLine => 'চার্ট আর টাইল, আপনার মতো করে।';
+
+  @override
+  String get v711ProTakeMeThere => 'আমাকে সেখানে নিয়ে যান';
+
+  @override
+  String get v711ProAnalyticsName => 'অ্যাডভান্সড অ্যানালিটিক্স';
+
+  @override
+  String get v711ProAnalyticsDesc =>
+      'সাধারণ চার্টের বাইরে যান। দেখুন আপনার টাকা সময়ের সঙ্গে কীভাবে চলে এবং কোন দিকে যাচ্ছে।';
+
+  @override
+  String get v711ProAnalyticsP1 => 'সপ্তাহ, মাস ও বছরের ট্রেন্ড';
+
+  @override
+  String get v711ProAnalyticsP2 => 'ক্যাশ ফ্লো ও পূর্বাভাসের ভিউ';
+
+  @override
+  String get v711ProAnalyticsP3 => 'সঞ্চয়ের হার ও আর্থিক স্বাস্থ্য স্কোর';
+
+  @override
+  String get v711ProAnalyticsP4 => 'অস্বাভাবিক খরচ আপনার জন্য ধরা পড়ে';
+
+  @override
+  String get v711ProDashboardName => 'কাস্টম ড্যাশবোর্ড';
+
+  @override
+  String get v711ProDashboardDesc =>
+      'আপনার টাকার নিজস্ব ভিউ তৈরি করুন। একবার ফিল্টার ও চার্ট বেছে নিন, তারপর সেভ করে যখন খুশি খুলুন।';
+
+  @override
+  String get v711ProDashboardP1 =>
+      'অ্যাকাউন্ট, ক্যাটেগরি, ট্যাগ বা পরিমাণ দিয়ে ফিল্টার করুন';
+
+  @override
+  String get v711ProDashboardP2 => 'যে চার্ট দেখতে চান তা বেছে নিন';
+
+  @override
+  String get v711ProDashboardP3 => 'ড্যাশবোর্ড সেভ করুন, পরে আবার খুলুন';
+
+  @override
+  String get v711ProDashboardP4 => 'সবকিছু আপনার ফোনেই থাকে';
+
+  @override
+  String get v711ProSmsName => 'SMS ইমপোর্ট';
+
+  @override
+  String get v711ProSmsDesc =>
+      'ব্যাংকের মেসেজকে লেনদেনে বদলান। Kuber আপনার ফোনে SMS পড়ে এবং কিছুই বাইরে যায় না।';
+
+  @override
+  String get v711ProSmsP1 => 'ব্যাংক ও কার্ডের মেসেজ নিজেই খুঁজে দেয়';
+
+  @override
+  String get v711ProSmsP2 => 'সেভ হওয়ার আগে প্রতিটি দেখে নিন';
+
+  @override
+  String get v711ProSmsP3 =>
+      'যেকোনো সময় একটি SMS পেস্ট করুন, সবসময় বিনামূল্যে';
+
+  @override
+  String get v711ProSmsP4 => 'বিনামূল্যে: সপ্তাহে ৫টি ইমপোর্ট। Pro: সীমাহীন';
+
+  @override
+  String get v711ProRemindersName => 'রিমাইন্ডার';
+
+  @override
+  String get v711ProRemindersDesc =>
+      'কোনো বিল, EMI বা পেমেন্ট মিস করবেন না। আপনার বেছে নেওয়া সময়ে Kuber মনে করিয়ে দেয়।';
+
+  @override
+  String get v711ProRemindersP1 => 'তারিখ ও সময় বেছে নিন';
+
+  @override
+  String get v711ProRemindersP2 =>
+      'প্রতিদিন, সাপ্তাহিক, মাসিক বা বার্ষিক পুনরাবৃত্তি';
+
+  @override
+  String get v711ProRemindersP3 =>
+      'অ্যালার্ট আপনার ফোন থেকেই আসে, অ্যাকাউন্ট লাগে না';
+
+  @override
+  String get v711ProRemindersP4 => 'যেকোনো সময় বদলান বা বন্ধ করুন';
+
+  @override
+  String get v711ProBackupsName => 'অটোমেটিক ব্যাকআপ';
+
+  @override
+  String get v711ProBackupsDesc =>
+      'Kuber নিজেই ব্যাকআপ সেভ করুক, যাতে মনে না রাখলেও আপনার ডেটা নিরাপদ থাকে।';
+
+  @override
+  String get v711ProBackupsP1 => 'প্রতিদিন, সাপ্তাহিক বা মাসিক';
+
+  @override
+  String get v711ProBackupsP2 => 'আপনার বেছে নেওয়া ফোল্ডারে সেভ হয়';
+
+  @override
+  String get v711ProBackupsP3 => 'কতগুলো সাম্প্রতিক কপি রাখবেন তা বেছে নিন';
+
+  @override
+  String get v711ProBackupsP4 =>
+      'ম্যানুয়াল ব্যাকআপ সবার জন্য বিনামূল্যেই থাকে';
+
+  @override
+  String get v711ProThemesName => 'কাস্টম থিম';
+
+  @override
+  String get v711ProThemesDesc =>
+      'Kuber-কে আপনার মতো করে সাজান। ১৭টি থিম থেকে বেছে নিন, প্রতিটি লাইট, ডার্ক বা পিওর ব্ল্যাকে।';
+
+  @override
+  String get v711ProThemesP1 => 'বেছে নেওয়ার জন্য ১৭টি থিম';
+
+  @override
+  String get v711ProThemesP2 => 'প্রতিটির জন্য লাইট, ডার্ক ও পিওর ব্ল্যাক';
+
+  @override
+  String get v711ProThemesP3 => 'প্রয়োগ করার আগে থিমের প্রিভিউ দেখুন';
+
+  @override
+  String get v711ProThemesP4 => 'Kuber Signature বিনামূল্যেই থাকে';
+
+  @override
+  String get v711ProNotesName => 'Kuber নোটস';
+
+  @override
+  String get v711ProNotesDesc => 'খরচ লিখুন এবং একই জায়গায় দ্রুত হিসাব করুন।';
+
+  @override
+  String get v711ProNotesP1 => 'যোগ লিখুন আর উত্তর দেখুন';
+
+  @override
+  String get v711ProNotesP2 => 'তালিকা ও সহজ ফরম্যাটিং';
+
+  @override
+  String get v711ProNotesP3 => 'নোট পিন, সার্চ ও ফিল্টার করুন';
+
+  @override
+  String get v711ProNotesP4 => 'বিনামূল্যে: ২টি নোট। Pro: সীমাহীন';
+
+  @override
+  String get v711ProAskName => 'Kuber-কে জিজ্ঞেস করুন';
+
+  @override
+  String get v711ProAskDesc =>
+      'সহজ কথায় আপনার টাকার বিষয়ে জিজ্ঞেস করুন, আপনার নিজের ডেটা থেকে উত্তর পান।';
+
+  @override
+  String get v711ProAskP1 => 'খাবারে কত খরচ হয়েছে জিজ্ঞেস করুন';
+
+  @override
+  String get v711ProAskP2 => 'চ্যাট করে লেনদেন যোগ করুন';
+
+  @override
+  String get v711ProAskP3 => 'উত্তর আসে আপনার ফোনের ডেটা থেকে';
+
+  @override
+  String get v711ProAskP4 => 'বিনামূল্যে: সপ্তাহে ৫টি প্রশ্ন। Pro: সীমাহীন';
+
+  @override
+  String get v711ProCardsName => 'Kuber কার্ডস';
+
+  @override
+  String get v711ProCardsDesc =>
+      'আপনার কার্ড এনক্রিপ্টেড ভল্টে রাখুন, আপনার নিজের PIN দিয়ে তালাবদ্ধ।';
+
+  @override
+  String get v711ProCardsP1 => 'এনক্রিপ্টেড এবং শুধু আপনার ফোনে সেভ';
+
+  @override
+  String get v711ProCardsP2 => 'আপনার নিজের PIN দিয়ে তালাবদ্ধ';
+
+  @override
+  String get v711ProCardsP3 => 'প্রতিটি কার্ড এক জায়গায়';
+
+  @override
+  String get v711ProCardsP4 => 'বিনামূল্যে: ২টি কার্ড। Pro: সীমাহীন';
+
+  @override
+  String get v711ProCoreName => 'মূল ফিচার';
+
+  @override
+  String get v711ProCoreDesc =>
+      'যা আপনি রোজ ব্যবহার করেন তা সবার জন্য বিনামূল্যে, আর তেমনই থাকবে।';
+
+  @override
+  String get v711ProCoreP1 => 'লেনদেন, অ্যাকাউন্ট ও বাজেট';
+
+  @override
+  String get v711ProCoreP2 => 'হিস্ট্রি, ক্যাটেগরি ও ট্যাগ';
+
+  @override
+  String get v711ProCoreP3 =>
+      'বেসিক অ্যানালিটিক্স, এক্সপোর্ট ও ম্যানুয়াল ব্যাকআপ';
+
+  @override
+  String get v711ProCoreP4 => 'হোম স্ক্রিন উইজেট ও অ্যাপ লক';
+
+  @override
+  String get v711SearchBack => 'পিছনে';
+
+  @override
+  String get v711SearchSavedCalcs => 'সংরক্ষিত হিসাব';
+
+  @override
+  String get v711SearchBills => 'বিল ভাগ';
+
+  @override
+  String get v711SearchNoteText => 'নোটের লেখা';
+
+  @override
+  String get v711HistoryCancelSearch => 'অনুসন্ধান বাতিল করুন';
 }

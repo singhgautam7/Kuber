@@ -106,6 +106,7 @@ class _AvgWeeklyHeatmapState extends ConsumerState<AvgWeeklyHeatmap> {
                 return Expanded(
                   child: Column(
                     children: [
+                      // tap-exempt: chart hit zone
                       GestureDetector(
                         onTap: () {
                           setState(() {

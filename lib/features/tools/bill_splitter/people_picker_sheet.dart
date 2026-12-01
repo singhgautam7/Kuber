@@ -9,6 +9,8 @@ import '../../../shared/widgets/timed_snackbar.dart';
 import 'providers/people_provider.dart';
 import 'providers/bill_net_provider.dart';
 import 'widgets/bs_avatar.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 Future<List<String>?> showPeoplePickerSheet(
   BuildContext context,
@@ -437,8 +439,8 @@ class _PersonTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
 
-    return GestureDetector(
-      onTap: onTap,
+    return Pressable(
+      kind: PressKind.card,
       child: Container(
         decoration: ShapeDecoration(
           color: isSelected
@@ -453,79 +455,88 @@ class _PersonTile extends StatelessWidget {
             ),
           ),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Align(
-              alignment: Alignment.center,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  BsAvatar(name: name, size: 48),
-                  const SizedBox(height: 6),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Text(
-                      isYou ? 'You' : name.split(' ').first,
-                      style: localeFont(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: isSelected ? cs.onSurface : cs.onSurfaceVariant,
+        child: KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Align(
+                  alignment: Alignment.center,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      BsAvatar(name: name, size: 48),
+                      const SizedBox(height: 6),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          isYou ? 'You' : name.split(' ').first,
+                          style: localeFont(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                            color: isSelected
+                                ? cs.onSurface
+                                : cs.onSurfaceVariant,
+                          ),
+                          textAlign: TextAlign.center,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      textAlign: TextAlign.center,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                    ],
+                  ),
+                ),
+                // Checkmark badge
+                if (isSelected)
+                  Positioned(
+                    top: 6,
+                    right: 6,
+                    child: Container(
+                      width: 16,
+                      height: 16,
+                      decoration: BoxDecoration(
+                        color: cs.primary,
+                        borderRadius: BorderRadius.circular(KuberShape.small),
+                      ),
+                      child: Icon(
+                        Icons.check_rounded,
+                        size: 11,
+                        color: cs.onPrimary,
+                      ),
                     ),
                   ),
-                ],
-              ),
+                // ME badge for "You"
+                if (isYou)
+                  Positioned(
+                    top: 6,
+                    left: 6,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 5,
+                        vertical: 1,
+                      ),
+                      decoration: BoxDecoration(
+                        color: cs.surfaceContainer,
+                        borderRadius: BorderRadius.circular(KuberShape.small),
+                      ),
+                      child: Text(
+                        'ME',
+                        style: localeFont(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.6,
+                          color: cs.primary,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-            // Checkmark badge
-            if (isSelected)
-              Positioned(
-                top: 6,
-                right: 6,
-                child: Container(
-                  width: 16,
-                  height: 16,
-                  decoration: BoxDecoration(
-                    color: cs.primary,
-                    borderRadius: BorderRadius.circular(KuberShape.small),
-                  ),
-                  child: Icon(
-                    Icons.check_rounded,
-                    size: 11,
-                    color: cs.onPrimary,
-                  ),
-                ),
-              ),
-            // ME badge for "You"
-            if (isYou)
-              Positioned(
-                top: 6,
-                left: 6,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: 1,
-                  ),
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainer,
-                    borderRadius: BorderRadius.circular(KuberShape.small),
-                  ),
-                  child: Text(
-                    'ME',
-                    style: localeFont(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.6,
-                      color: cs.primary,
-                    ),
-                  ),
-                ),
-              ),
-          ],
+          ),
         ),
       ),
     );
@@ -539,8 +550,8 @@ class _AddPersonTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onTap,
+    return Pressable(
+      kind: PressKind.card,
       child: Container(
         decoration: ShapeDecoration(
           color: Colors.transparent,
@@ -553,32 +564,39 @@ class _AddPersonTile extends StatelessWidget {
             ),
           ),
         ),
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: ShapeDecoration(
-                color: cs.surfaceContainerHigh,
-                shape: bsSquircle(
-                  16,
-                  side: BorderSide(color: cs.outlineVariant),
+        child: KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: ShapeDecoration(
+                    color: cs.surfaceContainerHigh,
+                    shape: bsSquircle(
+                      16,
+                      side: BorderSide(color: cs.outlineVariant),
+                    ),
+                  ),
+                  child: Icon(Icons.add_rounded, size: 20, color: cs.primary),
                 ),
-              ),
-              child: Icon(Icons.add_rounded, size: 20, color: cs.primary),
+                const SizedBox(height: 6),
+                Text(
+                  'Add new',
+                  style: localeFont(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: cs.primary,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 6),
-            Text(
-              'Add new',
-              style: localeFont(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: cs.primary,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

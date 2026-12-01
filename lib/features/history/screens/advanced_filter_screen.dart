@@ -26,6 +26,7 @@ import '../../../shared/widgets/kuber_chips.dart';
 import '../../../shared/widgets/kuber_date_range_selector.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../analytics/providers/analytics_provider.dart' show FilterType;
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class AdvancedFilterScreen extends ConsumerStatefulWidget {
   const AdvancedFilterScreen({super.key});
@@ -576,7 +577,7 @@ class _FilterCard extends StatelessWidget {
           Semantics(
             button: true,
             expanded: open,
-            child: InkWell(
+            child: KuberInkWell(
               onTap: onToggle,
               borderRadius: KuberShape.mediumR,
               child: Padding(
@@ -748,7 +749,7 @@ class _AdvancedHistoryLink extends StatelessWidget {
               style: style.copyWith(color: cs.onSurfaceVariant),
             ),
           ];
-    return InkWell(
+    return KuberInkWell(
       onTap: onTap,
       borderRadius: KuberShape.smallR,
       child: Padding(
@@ -821,12 +822,11 @@ class _AccountPill extends StatelessWidget {
             _ => account.type,
           });
 
-    return GestureDetector(
-      onTap: onTap,
+    return Pressable(
+      kind: PressKind.chip,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? cs.secondaryContainer : Colors.transparent,
           borderRadius: KuberShape.smallR,
@@ -834,7 +834,13 @@ class _AccountPill extends StatelessWidget {
             color: isSelected ? cs.secondaryContainer : cs.outlineVariant,
           ),
         ),
-        child: Row(
+        child: KuberInkWell(
+          material: true,
+          borderRadius: KuberShape.smallR,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
@@ -873,6 +879,8 @@ class _AccountPill extends StatelessWidget {
             ),
           ],
         ),
+          ),
+        ),
       ),
     );
   }
@@ -895,12 +903,11 @@ class _CategoryPill extends StatelessWidget {
     final iconData = IconMapper.fromString(category.icon);
     final iconColor = harmonizeCategory(context, Color(category.colorValue));
 
-    return GestureDetector(
-      onTap: onTap,
+    return Pressable(
+      kind: PressKind.chip,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         constraints: const BoxConstraints(minHeight: 44),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
           color: isSelected ? cs.secondaryContainer : Colors.transparent,
           borderRadius: KuberShape.smallR,
@@ -908,7 +915,13 @@ class _CategoryPill extends StatelessWidget {
             color: isSelected ? cs.secondaryContainer : cs.outlineVariant,
           ),
         ),
-        child: Row(
+        child: KuberInkWell(
+          material: true,
+          borderRadius: KuberShape.smallR,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
@@ -929,6 +942,8 @@ class _CategoryPill extends StatelessWidget {
               ),
             ),
           ],
+        ),
+          ),
         ),
       ),
     );

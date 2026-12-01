@@ -13,6 +13,7 @@ import '../../../categories/data/category.dart';
 import '../../models/ah_view.dart';
 import '../../query/query_ast.dart';
 import 'package:kuber/core/motion/motion.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 // Labels, icons and small widgets shared by the Advanced History dashboard.
 
@@ -398,7 +399,7 @@ class AhPill extends StatelessWidget {
             BoxDecoration(color: color, borderRadius: radius, border: border),
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(
+          child: KuberInkWell(
             borderRadius: radius,
             onTap: onTap == null
                 ? null

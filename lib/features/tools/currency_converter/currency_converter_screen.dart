@@ -16,6 +16,8 @@ import '../../../shared/widgets/timed_snackbar.dart';
 import '../widgets/calculator_widgets.dart';
 import 'providers/exchange_rates_provider.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class CurrencyConverterScreen extends ConsumerStatefulWidget {
   const CurrencyConverterScreen({super.key});
@@ -502,46 +504,53 @@ class _CurrencySelector extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final name = _nameMap[code] ?? code;
-    return GestureDetector(
-      onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ToolInputLabel(label),
-          const SizedBox(height: KuberSpace.sm),
-          Container(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        KuberInkWell(onTap: onTap, child: ToolInputLabel(label)),
+        const SizedBox(height: KuberSpace.sm),
+        Pressable(
+          kind: PressKind.card,
+          child: Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(
-              horizontal: KuberSpace.md,
-              vertical: KuberSpace.md,
-            ),
             decoration: BoxDecoration(
               color: cs.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
               border: Border.all(color: cs.outlineVariant),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  code,
-                  style: localeFont(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: cs.onSurface,
-                  ),
+            child: KuberInkWell(
+              material: true,
+              borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: KuberSpace.md,
+                  vertical: KuberSpace.md,
                 ),
-                Text(
-                  name,
-                  style: localeFont(fontSize: 11, color: cs.onSurfaceVariant),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      code,
+                      style: localeFont(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: cs.onSurface,
+                      ),
+                    ),
+                    Text(
+                      name,
+                      style: localeFont(fontSize: 11, color: cs.onSurfaceVariant),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -16,6 +16,7 @@ import '../../pro/paywall/pro_state.dart';
 import '../providers/settings_provider.dart';
 import '../providers/theme_options_provider.dart';
 import '../widgets/settings_anchor.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// More → Settings → Theme. Copied from Mull `features/settings/theme_screen.dart`:
 /// Light / Dark / System; a true-black row while dark is in effect; a
@@ -344,12 +345,14 @@ class _FamilyCard extends StatelessWidget {
       button: true,
       selected: selected,
       label: '$name theme',
-      child: InkWell(
+      child: KuberInkWell(
+        material: true,
         onTap: onTap,
         borderRadius: KuberShape.cardR,
-        child: Container(
-          padding: const EdgeInsets.all(14),
+        child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 116),
+          child: Ink(
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: cs.surfaceContainer,
             borderRadius: KuberShape.cardR,
@@ -399,6 +402,7 @@ class _FamilyCard extends StatelessWidget {
                 ],
               ),
             ],
+          ),
           ),
         ),
       ),

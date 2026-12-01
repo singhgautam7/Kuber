@@ -9,6 +9,8 @@ import '../../tags/providers/tag_providers.dart';
 import '../data/kuber_note.dart';
 import '../data/notes_repository.dart';
 import '../utils/note_format.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 final _numberRe = RegExp(r'\d(?:[\d,]*\d)?(?:\.\d+)?');
 
@@ -170,7 +172,7 @@ class NoteListCard extends StatelessWidget {
 
     return Material(
       color: selected ? cs.secondaryContainer : Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: onTap,
         onLongPress: onLongPress,
         child: Padding(
@@ -242,46 +244,50 @@ class NoteGridCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final preview = notePlainText(note).trim();
 
-    return Material(
-      color: selected ? cs.secondaryContainer : cs.surfaceContainer,
-      shape: RoundedRectangleBorder(
-        borderRadius: KuberShape.cardR,
-        side: BorderSide(color: cs.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        onLongPress: onLongPress,
-        child: Padding(
-          padding: const EdgeInsets.all(KuberSpace.md),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _NoteTitle(
-                note: note,
-                selectionMode: selectionMode,
-                selected: selected,
-                style: tt.titleSmall!,
-              ),
-              const SizedBox(height: 6),
-              Expanded(
-                child: Text.rich(
-                  _previewSpan(
-                    preview,
-                    tt.bodySmall!.copyWith(
-                      color: selected
-                          ? cs.onSecondaryContainer
-                          : cs.onSurfaceVariant,
-                    ),
-                    cs.primary,
-                  ),
-                  maxLines: 4,
-                  overflow: TextOverflow.ellipsis,
+    return Pressable(
+      kind: PressKind.card,
+      child: Material(
+        color: selected ? cs.secondaryContainer : cs.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: KuberShape.cardR,
+          side: BorderSide(color: cs.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: KuberInkWell(
+          borderRadius: KuberShape.cardR,
+          onTap: onTap,
+          onLongPress: onLongPress,
+          child: Padding(
+            padding: const EdgeInsets.all(KuberSpace.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _NoteTitle(
+                  note: note,
+                  selectionMode: selectionMode,
+                  selected: selected,
+                  style: tt.titleSmall!,
                 ),
-              ),
-              const SizedBox(height: KuberSpace.sm),
-              _NoteMeta(note: note, compact: true),
-            ],
+                const SizedBox(height: 6),
+                Expanded(
+                  child: Text.rich(
+                    _previewSpan(
+                      preview,
+                      tt.bodySmall!.copyWith(
+                        color: selected
+                            ? cs.onSecondaryContainer
+                            : cs.onSurfaceVariant,
+                      ),
+                      cs.primary,
+                    ),
+                    maxLines: 4,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                const SizedBox(height: KuberSpace.sm),
+                _NoteMeta(note: note, compact: true),
+              ],
+            ),
           ),
         ),
       ),

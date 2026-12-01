@@ -7,8 +7,8 @@ import 'package:flutter/material.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/l10n_ext.dart';
-import '../kuber_list.dart' show kuberPressedLayer;
 import 'quick_nav_model.dart';
+import '../kuber_ink_well.dart';
 
 // Row sizes from the design (v7.js trow). Rows are 44 dp; at the largest font
 // the indent step drops from 20 to 16 and rows grow to fit 2 lines.
@@ -325,12 +325,12 @@ class _QnRow extends StatelessWidget {
                   button: true,
                   selected: cur,
                   label: label,
-                  child: InkWell(
-                    onTap: onTap,
-                    borderRadius: BorderRadius.circular(KuberShape.medium),
-                    overlayColor: kuberPressedLayer(cs),
-                    excludeFromSemantics: true,
-                    child: const SizedBox.expand(),
+                  child: ExcludeSemantics(
+                    child: KuberInkWell(
+                      onTap: onTap,
+                      borderRadius: BorderRadius.circular(KuberShape.medium),
+                      child: const SizedBox.expand(),
+                    ),
                   ),
                 ),
               ),
@@ -378,12 +378,12 @@ class _QnRow extends StatelessWidget {
                 child: Semantics(
                   button: true,
                   label: '${open ? l.pathSheetCollapse : l.pathSheetExpand} ${n.node.title}',
-                  child: InkWell(
-                    onTap: onToggle,
-                    borderRadius: BorderRadius.circular(KuberShape.medium),
-                    overlayColor: kuberPressedLayer(cs),
-                    excludeFromSemantics: true,
-                    child: const SizedBox.expand(),
+                  child: ExcludeSemantics(
+                    child: KuberInkWell(
+                      onTap: onToggle,
+                      borderRadius: BorderRadius.circular(KuberShape.medium),
+                      child: const SizedBox.expand(),
+                    ),
                   ),
                 ),
               ),
@@ -426,12 +426,12 @@ class _QnMoreRow extends StatelessWidget {
               child: Semantics(
                 button: true,
                 label: label,
-                child: InkWell(
-                  onTap: onTap,
-                  borderRadius: BorderRadius.circular(KuberShape.medium),
-                  overlayColor: kuberPressedLayer(cs),
-                  excludeFromSemantics: true,
-                  child: const SizedBox.expand(),
+                child: ExcludeSemantics(
+                  child: KuberInkWell(
+                    onTap: onTap,
+                    borderRadius: BorderRadius.circular(KuberShape.medium),
+                    child: const SizedBox.expand(),
+                  ),
                 ),
               ),
             ),

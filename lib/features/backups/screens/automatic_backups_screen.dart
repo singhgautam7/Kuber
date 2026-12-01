@@ -16,6 +16,8 @@ import '../../pro/feature_gates/pro_gate.dart';
 import '../providers/backup_provider.dart';
 import '../utils/backup_uri_formatter.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class AutomaticBackupsScreen extends ConsumerWidget {
   const AutomaticBackupsScreen({super.key});
@@ -431,41 +433,48 @@ class _ConfigGroup extends ConsumerWidget {
           onSelected: (n) => ref.read(backupSettingsProvider.notifier).setRetention(n),
         ),
         _label(cs, context.l10n.backupFolder),
-        GestureDetector(
-          onTap: () => ref.read(backupSettingsProvider.notifier).pickFolder(),
+        Pressable(
+          kind: PressKind.card,
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: cs.surfaceContainer,
               borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
               border: Border.all(color: cs.outlineVariant),
             ),
-            child: Row(
-              children: [
-                Icon(Icons.folder_outlined, size: 24, color: cs.primary),
-                const SizedBox(width: KuberSpace.md),
-                Expanded(
-                  child: Text(
-                    formatBackupFolderUri(settings.folderPath),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: localeFont(
-                      fontSize: 14,
-                      fontWeight: settings.folderPath == null
-                          ? FontWeight.w500
-                          : FontWeight.w600,
-                      color: settings.folderPath == null
-                          ? cs.onSurfaceVariant
-                          : cs.onSurface,
+            child: KuberInkWell(
+              material: true,
+              borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+              onTap: () => ref.read(backupSettingsProvider.notifier).pickFolder(),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                child: Row(
+                  children: [
+                    Icon(Icons.folder_outlined, size: 24, color: cs.primary),
+                    const SizedBox(width: KuberSpace.md),
+                    Expanded(
+                      child: Text(
+                        formatBackupFolderUri(settings.folderPath),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: localeFont(
+                          fontSize: 14,
+                          fontWeight: settings.folderPath == null
+                              ? FontWeight.w500
+                              : FontWeight.w600,
+                          color: settings.folderPath == null
+                              ? cs.onSurfaceVariant
+                              : cs.onSurface,
+                        ),
+                      ),
                     ),
-                  ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
+                      color: cs.onSurfaceVariant,
+                    ),
+                  ],
                 ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: cs.onSurfaceVariant,
-                ),
-              ],
+              ),
             ),
           ),
         ),

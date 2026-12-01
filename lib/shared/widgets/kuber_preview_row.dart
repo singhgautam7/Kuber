@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 
 class KuberPreviewRow extends StatelessWidget {
   final String label;
@@ -28,7 +29,7 @@ class KuberPreviewRow extends StatelessWidget {
       kind: PressKind.card,
       child: Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(KuberShape.medium),
         child: Ink(

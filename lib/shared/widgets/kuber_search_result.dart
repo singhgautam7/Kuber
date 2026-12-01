@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 import 'kuber_list.dart';
 import 'kuber_skeleton.dart';
 
@@ -79,12 +79,9 @@ class KuberSearchResultRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    return Pressable(
-      kind: PressKind.row,
-      enabled: onTap != null,
-      child: InkWell(
+    return KuberInkWell.row(
       onTap: onTap,
-      overlayColor: kuberPressedLayer(cs),
+      enabled: onTap != null,
       child: Container(
         constraints: BoxConstraints(minHeight: matches == null ? 64 : KuberSpace.listItem3),
         padding: const EdgeInsets.symmetric(horizontal: KuberSpace.lg, vertical: 10),
@@ -132,7 +129,7 @@ class KuberSearchResultRow extends StatelessWidget {
           ],
         ),
       ),
-    ));
+    );
   }
 }
 

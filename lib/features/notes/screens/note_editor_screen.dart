@@ -374,6 +374,7 @@ class _NoteEditorScreenState extends ConsumerState<NoteEditorScreen> {
                           // Fill the gap below a short note; tapping it focuses the
                           // editor so the whole area is writable.
                           Expanded(
+                            // tap-exempt: dismiss
                             child: GestureDetector(
                               behavior: HitTestBehavior.opaque,
                               onTap: readOnly ? null : _focusEditorEnd,

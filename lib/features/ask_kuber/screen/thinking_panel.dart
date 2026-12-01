@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/locale_font.dart';
 import '../models/thinking_info.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Splits `**bold**` markers into alternating normal/bold spans.
 List<InlineSpan> markerSpans(String text, TextStyle base, TextStyle bold) {
@@ -44,7 +45,7 @@ class ThinkingMetaRow extends StatelessWidget {
             ).textTheme.labelSmall!.copyWith(color: cs.onSurfaceVariant),
           ),
           // Board 3.8b: a quiet primary text toggle after the time.
-          InkWell(
+          KuberInkWell(
             onTap: onToggle,
             borderRadius: KuberShape.smallR,
             child: Padding(

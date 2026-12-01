@@ -7,9 +7,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/l10n_ext.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
-import '../../../shared/widgets/kuber_list.dart' show kuberPressedLayer;
 import '../../../shared/widgets/motion_preview_card.dart';
 import '../providers/settings_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Localized name of a level.
 String motionLevelName(AppLocalizations l, MotionLevel level) => switch (level) {
@@ -176,9 +176,8 @@ class _RadioRow extends StatelessWidget {
           color: selected ? cs.secondaryContainer : Colors.transparent,
           borderRadius: BorderRadius.circular(KuberShape.large),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: disabled ? null : onTap,
-            overlayColor: kuberPressedLayer(cs),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 64),
               child: Padding(

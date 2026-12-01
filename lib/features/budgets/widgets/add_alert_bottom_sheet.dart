@@ -8,6 +8,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../../../core/utils/formatters.dart' show CurrencyInputFormatter;
 import '../data/budget.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class AddAlertBottomSheet extends ConsumerStatefulWidget {
   final double budgetAmount;
@@ -158,19 +159,20 @@ class _AddAlertBottomSheetState extends ConsumerState<AddAlertBottomSheet> {
                   color: cs.onSurface,
                 ),
               ),
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
+              Material(
+                color: cs.surfaceContainerHigh,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Icon(
                     Icons.close,
                     size: 18,
                     color: cs.onSurfaceVariant,
+                  ),
                   ),
                 ),
               ),
@@ -398,21 +400,22 @@ class _AddAlertBottomSheetState extends ConsumerState<AddAlertBottomSheet> {
   Widget _buildToggleButton(String label, bool isSelected, VoidCallback onTap) {
     final cs = Theme.of(context).colorScheme;
     return Expanded(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            color: isSelected ? cs.surface : Colors.transparent,
-            borderRadius: BorderRadius.circular(KuberShape.medium),
-          ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: localeFont(
-              fontSize: 14,
-              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-              color: isSelected ? cs.primary : cs.onSurfaceVariant,
+      child: Material(
+        color: isSelected ? cs.surface : Colors.transparent,
+        borderRadius: BorderRadius.circular(KuberShape.medium),
+        clipBehavior: Clip.antiAlias,
+        child: KuberInkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: localeFont(
+                fontSize: 14,
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                color: isSelected ? cs.primary : cs.onSurfaceVariant,
+              ),
             ),
           ),
         ),

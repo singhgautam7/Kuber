@@ -42,6 +42,7 @@ class HomeRecurringCard extends ConsumerWidget {
             children: [
               KuberHomeWidgetTitle(
                 title: context.l10n.recurringHeader,
+                // tap-exempt: text link
                 trailing: GestureDetector(
                   onTap: () => context.push('/more/recurring'),
                   child: Text(
