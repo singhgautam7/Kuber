@@ -39,6 +39,8 @@
 - Shake to add vibration was too weak to notice on many phones.
 - The buttons at the bottom of About showed no tap feedback.
 - Search text in History was not centred in its field.
+- Searching in the category, account and tag pickers no longer hides the
+  search field behind the keyboard.
 
 ## 7.1.0+72
 

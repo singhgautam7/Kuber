@@ -49,6 +49,11 @@ class KuberBottomSheet extends StatefulWidget {
   /// Body content placed inside the scrollable area.
   final Widget child;
 
+  /// Optional widget pinned between the header and the scrolling body (e.g. a
+  /// search field), inset 20 on both sides. It does not scroll, so the sheet's
+  /// keyboard padding keeps it visible. Null leaves the layout unchanged.
+  final Widget? pinned;
+
   /// Optional actions widget pinned at the bottom.
   final Widget? actions;
 
@@ -78,6 +83,7 @@ class KuberBottomSheet extends StatefulWidget {
     this.description,
     this.leadingIcon,
     required this.child,
+    this.pinned,
     this.actions,
     this.showClose = true,
     this.headerAction,
@@ -196,6 +202,11 @@ class _KuberBottomSheetState extends State<KuberBottomSheet> {
                 color: scrolled ? cs.outlineVariant : Colors.transparent,
               ),
             ),
+            if (widget.pinned != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: widget.pinned!,
+              ),
             Flexible(
               child: NotificationListener<ScrollNotification>(
                 onNotification: _onScroll,

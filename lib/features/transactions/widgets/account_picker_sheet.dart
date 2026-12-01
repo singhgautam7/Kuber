@@ -8,7 +8,7 @@ import '../../../core/utils/account_helpers.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../../shared/widgets/add_new_button.dart';
-import '../../../shared/widgets/app_icon_button.dart';
+import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../accounts/data/account.dart';
 import '../../accounts/providers/account_provider.dart';
@@ -59,279 +59,203 @@ class _AccountPickerSheetState extends ConsumerState<AccountPickerSheet> {
     final textTheme = theme.textTheme;
     final accounts = ref.watch(accountListProvider);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            KuberSpace.screenMargin,
-            KuberSpace.sm,
-            KuberSpace.sm,
-            0,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Drag handle
-              Center(
-                child: Container(
-                  width: 32,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: cs.onSurfaceVariant.withValues(alpha: 0.4),
-                    borderRadius: KuberShape.fullR,
-                  ),
+    final list = accounts.when(
+      loading: () => const Center(child: KuberShapeLoader(size: 40)),
+      error: (e, _) => Center(child: Text('${context.l10n.errorLabel}: $e')),
+      data: (allAccs) {
+        var accs = widget.excludeAccountId != null
+            ? allAccs.where((a) => a.id != widget.excludeAccountId).toList()
+            : allAccs;
+        if (accs.isEmpty) {
+          return Center(
+            child: Text(
+              context.l10n.noAccountsYet,
+              style: textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+            ),
+          );
+        }
+
+        if (_query.isNotEmpty) {
+          accs = accs
+              .where((a) => a.name.toLowerCase().contains(_query))
+              .toList();
+        }
+
+        if (accs.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(KuberSpace.lg),
+              child: Text(
+                context.l10n.noAccountsMatch(_searchController.text),
+                textAlign: TextAlign.center,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: cs.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: KuberSpace.lg),
+            ),
+          );
+        }
 
-              // Title + subtitle
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          context.l10n.selectAccountTitle,
-                          style: textTheme.titleLarge?.copyWith(
-                            color: cs.onSurface,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          context.l10n.chooseAccountSubtitle,
-                          style: textTheme.bodySmall?.copyWith(
-                            color: cs.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  AppIconButton(
-                    icon: Icons.close_rounded,
-                    semanticLabel: MaterialLocalizations.of(
-                      context,
-                    ).closeButtonTooltip,
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
-              const SizedBox(height: KuberSpace.md),
+        // Sections by type, like the category picker's groups:
+        // Cash, Bank, Credit cards, Overdraft (empty ones hidden),
+        // each in the account list's own order. Types the account form
+        // doesn't offer (old data) go last, under Other.
+        final l = context.l10n;
+        int rank(Account a) => a.isCreditCard
+            ? 2
+            : a.isOverdraft
+            ? 3
+            : switch (a.type.toLowerCase()) {
+                'cash' => 0,
+                'bank' => 1,
+                _ => 4,
+              };
+        final titles = [
+          l.cashLabel,
+          l.bankLabel,
+          l.acctSecCards,
+          l.accountTypeOverdraft,
+          l.acctSecOther,
+        ];
+        final sections = <int, List<Account>>{};
+        for (final a in accs) {
+          sections.putIfAbsent(rank(a), () => []).add(a);
+        }
 
-              // Search field. Not autofocused (matches the category picker) so
-              // the keyboard doesn't pop up with the sheet. List is small, so
-              // no debounce is needed once the user does type.
+        final order = sections.keys.toList()..sort();
+        final first = order.first;
+
+        return ListView(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          children: [
+            for (final r in order) ...[
               Padding(
-                padding: const EdgeInsets.only(right: KuberSpace.md),
-                child: TextField(
-                  controller: _searchController,
-                  autofocus: false,
-                  onTapOutside: (_) =>
-                      FocusManager.instance.primaryFocus?.unfocus(),
-                  style: textTheme.bodyMedium?.copyWith(color: cs.onSurface),
-                  decoration: InputDecoration(
-                    hintText: context.l10n.searchAccountsHint,
-                    hintStyle: textTheme.bodyMedium?.copyWith(
-                      color: cs.onSurfaceVariant,
-                    ),
-                    prefixIcon: Icon(Icons.search, color: cs.onSurfaceVariant),
-                    filled: true,
-                    fillColor: cs.surfaceContainerHigh,
-                    contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                    border: const OutlineInputBorder(
-                      borderRadius: KuberShape.fullR,
-                      borderSide: BorderSide.none,
-                    ),
-                    enabledBorder: const OutlineInputBorder(
-                      borderRadius: KuberShape.fullR,
-                      borderSide: BorderSide.none,
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: KuberShape.fullR,
-                      borderSide: BorderSide(color: cs.primary, width: 2),
-                    ),
-                  ),
-                  onChanged: (v) =>
-                      setState(() => _query = v.trim().toLowerCase()),
+                padding: EdgeInsets.only(
+                  top: r == first ? 0 : KuberSpace.lg,
+                  bottom: KuberSpace.sm,
+                ),
+                child: Text(
+                  titles[r].toUpperCase(),
+                  style: sectionHeaderStyle(context),
                 ),
               ),
-              const SizedBox(height: KuberSpace.lg),
-            ],
-          ),
-        ),
-
-        if (widget.noneLabel != null && widget.onNone != null)
-          ListTile(
-            leading: Icon(Icons.block_rounded, color: cs.onSurfaceVariant),
-            title: Text(widget.noneLabel!, style: textTheme.bodyLarge),
-            trailing: widget.selectedAccountId == null
-                ? Icon(Icons.check_rounded, color: cs.primary)
-                : null,
-            onTap: widget.onNone,
-          ),
-
-        // Account list
-        Flexible(
-          child: accounts.when(
-            loading: () => const Center(child: KuberShapeLoader(size: 40)),
-            error: (e, _) =>
-                Center(child: Text('${context.l10n.errorLabel}: $e')),
-            data: (allAccs) {
-              var accs = widget.excludeAccountId != null
-                  ? allAccs
-                        .where((a) => a.id != widget.excludeAccountId)
-                        .toList()
-                  : allAccs;
-              if (accs.isEmpty) {
-                return Center(
-                  child: Text(
-                    context.l10n.noAccountsYet,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                );
-              }
-
-              if (_query.isNotEmpty) {
-                accs = accs
-                    .where((a) => a.name.toLowerCase().contains(_query))
-                    .toList();
-              }
-
-              if (accs.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(KuberSpace.lg),
-                    child: Text(
-                      context.l10n.noAccountsMatch(_searchController.text),
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: cs.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                );
-              }
-
-              // Sections by type, like the category picker's groups:
-              // Cash, Bank, Credit cards, Overdraft (empty ones hidden),
-              // each in the account list's own order. Types the account form
-              // doesn't offer (old data) go last, under Other.
-              final l = context.l10n;
-              int rank(Account a) => a.isCreditCard
-                  ? 2
-                  : a.isOverdraft
-                  ? 3
-                  : switch (a.type.toLowerCase()) {
-                      'cash' => 0,
-                      'bank' => 1,
-                      _ => 4,
-                    };
-              final titles = [
-                l.cashLabel,
-                l.bankLabel,
-                l.acctSecCards,
-                l.accountTypeOverdraft,
-                l.acctSecOther,
-              ];
-              final sections = <int, List<Account>>{};
-              for (final a in accs) {
-                sections.putIfAbsent(rank(a), () => []).add(a);
-              }
-
-              final order = sections.keys.toList()..sort();
-              final first = order.first;
-
-              return ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: KuberSpace.screenMargin,
-                ),
+              KuberGroup(
                 children: [
-                  for (final r in order) ...[
-                    Padding(
-                      padding: EdgeInsets.only(
-                        top: r == first ? 0 : KuberSpace.lg,
-                        bottom: KuberSpace.sm,
-                      ),
-                      child: Text(
-                        titles[r].toUpperCase(),
-                        style: sectionHeaderStyle(context),
-                      ),
-                    ),
-                    KuberGroup(
-                      children: [
-                        for (final acc in sections[r]!)
-                          () {
-                            final selected = acc.id == widget.selectedAccountId;
-                            final color = resolveAccountColor(acc);
+                  for (final acc in sections[r]!)
+                    () {
+                      final selected = acc.id == widget.selectedAccountId;
+                      final color = resolveAccountColor(acc);
 
-                            return _AccountTile(
-                              name: acc.name,
-                              type: (acc.isCreditCard
-                                  ? context.l10n.creditCardLabel
-                                  : acc.isOverdraft
-                                  ? context.l10n.accountTypeOverdraft
-                                  : switch (acc.type.toLowerCase()) {
-                                      'bank' => context.l10n.bankLabel,
-                                      'wallet' => context.l10n.walletLabel,
-                                      'cash' => context.l10n.cashLabel,
-                                      _ => acc.type,
-                                    }),
-                              icon: resolveAccountIcon(acc),
-                              color: color,
-                              selected: selected,
-                              balance: ref.watch(accountBalanceProvider(acc.id)),
-                              // Balance / limit for cards and loan accounts.
-                              isCreditCard: acc.isLiability,
-                              creditLimit: acc.creditLimit,
-                              currencySymbol: ref.watch(currencyProvider).symbol,
-                              onTap: () => widget.onSelected(acc.id),
-                            );
-                          }(),
-                      ],
-                    ),
-                  ],
+                      return _AccountTile(
+                        name: acc.name,
+                        type: (acc.isCreditCard
+                            ? context.l10n.creditCardLabel
+                            : acc.isOverdraft
+                            ? context.l10n.accountTypeOverdraft
+                            : switch (acc.type.toLowerCase()) {
+                                'bank' => context.l10n.bankLabel,
+                                'wallet' => context.l10n.walletLabel,
+                                'cash' => context.l10n.cashLabel,
+                                _ => acc.type,
+                              }),
+                        icon: resolveAccountIcon(acc),
+                        color: color,
+                        selected: selected,
+                        balance: ref.watch(accountBalanceProvider(acc.id)),
+                        // Balance / limit for cards and loan accounts.
+                        isCreditCard: acc.isLiability,
+                        creditLimit: acc.creditLimit,
+                        currencySymbol: ref.watch(currencyProvider).symbol,
+                        onTap: () => widget.onSelected(acc.id),
+                      );
+                    }(),
                 ],
-              );
-            },
+              ),
+            ],
+          ],
+        );
+      },
+    );
+
+    return KuberBottomSheet(
+      title: context.l10n.selectAccountTitle,
+      description: context.l10n.chooseAccountSubtitle,
+      // Not autofocused (matches the category picker) so the keyboard doesn't
+      // pop up with the sheet. List is small, so no debounce is needed.
+      pinned: TextField(
+        controller: _searchController,
+        autofocus: false,
+        onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+        style: textTheme.bodyMedium?.copyWith(color: cs.onSurface),
+        decoration: InputDecoration(
+          hintText: context.l10n.searchAccountsHint,
+          hintStyle: textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+          prefixIcon: Icon(Icons.search, color: cs.onSurfaceVariant),
+          filled: true,
+          fillColor: cs.surfaceContainerHigh,
+          contentPadding: const EdgeInsets.symmetric(vertical: 14),
+          border: const OutlineInputBorder(
+            borderRadius: KuberShape.fullR,
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: const OutlineInputBorder(
+            borderRadius: KuberShape.fullR,
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: KuberShape.fullR,
+            borderSide: BorderSide(color: cs.primary, width: 2),
           ),
         ),
-
-        // Add new account button
-        AddNewButton(
-          label: context.l10n.addNewAccount,
-          onTap: () {
-            Navigator.pop(context); // Close picker
-            showModalBottomSheet(
-      sheetAnimationStyle: kuberSheetStyle(context),
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Colors.transparent,
-              builder: (context) => Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surfaceContainerLow,
-                  borderRadius: KuberShape.sheetR,
-                ),
-                padding: EdgeInsets.fromLTRB(
-                  KuberSpace.lg,
-                  KuberSpace.lg,
-                  KuberSpace.lg,
-                  MediaQuery.of(context).viewInsets.bottom + KuberSpace.xl,
-                ),
-                child: const SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [AccountForm()],
-                  ),
+        onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+      ),
+      actions: AddNewButton(
+        label: context.l10n.addNewAccount,
+        onTap: () {
+          Navigator.pop(context); // Close picker
+          showModalBottomSheet(
+            sheetAnimationStyle: kuberSheetStyle(context),
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) => Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerLow,
+                borderRadius: KuberShape.sheetR,
+              ),
+              padding: EdgeInsets.fromLTRB(
+                KuberSpace.lg,
+                KuberSpace.lg,
+                KuberSpace.lg,
+                MediaQuery.of(context).viewInsets.bottom + KuberSpace.xl,
+              ),
+              child: const SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [AccountForm()],
                 ),
               ),
-            );
-          },
-        ),
-      ],
+            ),
+          );
+        },
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (widget.noneLabel != null && widget.onNone != null)
+            ListTile(
+              leading: Icon(Icons.block_rounded, color: cs.onSurfaceVariant),
+              title: Text(widget.noneLabel!, style: textTheme.bodyLarge),
+              trailing: widget.selectedAccountId == null
+                  ? Icon(Icons.check_rounded, color: cs.primary)
+                  : null,
+              onTap: widget.onNone,
+            ),
+          list,
+        ],
+      ),
     );
   }
 }

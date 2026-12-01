@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../data/tag.dart';
 import '../providers/tag_providers.dart';
+import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
 import '../../../shared/widgets/kuber_ink_well.dart';
 
@@ -85,129 +86,83 @@ class _TagSelectorBottomSheetState
     final cs = Theme.of(context).colorScheme;
     final tagsAsync = ref.watch(tagListProvider);
 
-    return DraggableScrollableSheet(
-      initialChildSize: 0.7,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      expand: false,
-      builder: (context, scrollController) {
-        return Column(
-          children: [
-            // Header
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    context.l10n.selectTags,
-                    style: localeFont(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: cs.onSurface,
-                    ),
-                  ),
-                  AppButton(
-                    label: context.l10n.doneLabel,
-                    height: 40,
-                    onPressed: () {
-                      widget.onDone(_selectedTags);
-                      Navigator.pop(context);
+    return KuberBottomSheet(
+      title: context.l10n.selectTags,
+      showClose: false,
+      headerAction: AppButton(
+        label: context.l10n.doneLabel,
+        height: 40,
+        onPressed: () {
+          widget.onDone(_selectedTags);
+          Navigator.pop(context);
+        },
+      ),
+      bodyPadding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+      pinned: TextField(
+        controller: _searchController,
+        onChanged: (val) => setState(() => _searchQuery = val),
+        decoration: InputDecoration(
+          hintText: context.l10n.searchOrCreateTagHint,
+          prefixIcon: Icon(Icons.search_rounded, color: cs.primary),
+          filled: true,
+          fillColor: cs.surfaceContainerHigh,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(KuberShape.large),
+            borderSide: BorderSide.none,
+          ),
+          contentPadding: const EdgeInsets.symmetric(vertical: 0),
+        ),
+      ),
+      child: tagsAsync.when(
+        loading: () => const Center(child: KuberShapeLoader(size: 40)),
+        error: (e, _) =>
+            Center(child: Text(context.l10n.errorWithDetails(e.toString()))),
+        data: (tags) {
+          final filteredTags = tags
+              .where((t) => t.name.contains(_searchQuery.toLowerCase().trim()))
+              .toList();
+
+          final queryExists = tags.any(
+            (t) => t.name == Tag.normalize(_searchQuery),
+          );
+
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (_searchQuery.trim().isNotEmpty && !queryExists)
+                _TagActionTile(
+                  name: _searchQuery,
+                  onTap: () => _createAndSelectTag(_searchQuery),
+                ),
+
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: filteredTags.map((tag) {
+                  final isSelected = _selectedTags.any((t) => t.id == tag.id);
+                  return _TagChip(
+                    tag: tag,
+                    isSelected: isSelected,
+                    onTap: () {
+                      if (tag.isEnabled) {
+                        _toggleTag(tag);
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(context.l10n.tagDisabledMessage),
+                            duration: const Duration(seconds: 2),
+                          ),
+                        );
+                      }
                     },
-                  ),
-                ],
-              ),
-            ),
-
-            // Search bar
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-              child: TextField(
-                controller: _searchController,
-                onChanged: (val) => setState(() => _searchQuery = val),
-                decoration: InputDecoration(
-                  hintText: context.l10n.searchOrCreateTagHint,
-                  prefixIcon: Icon(Icons.search_rounded, color: cs.primary),
-                  filled: true,
-                  fillColor: cs.surfaceContainerHigh,
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(KuberShape.large),
-                    borderSide: BorderSide.none,
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 0),
-                ),
-              ),
-            ),
-
-            // Tag list
-            Expanded(
-              child: tagsAsync.when(
-                loading: () => const Center(child: KuberShapeLoader(size: 40)),
-                error: (e, _) => Center(
-                  child: Text(context.l10n.errorWithDetails(e.toString())),
-                ),
-                data: (tags) {
-                  final filteredTags = tags
-                      .where(
-                        (t) =>
-                            t.name.contains(_searchQuery.toLowerCase().trim()),
-                      )
-                      .toList();
-
-                  final queryExists = tags.any(
-                    (t) => t.name == Tag.normalize(_searchQuery),
                   );
-
-                  return ListView(
-                    controller: scrollController,
-                    padding: EdgeInsets.only(
-                      left: 20,
-                      right: 20,
-                      top: 20,
-                      bottom: MediaQuery.of(context).padding.bottom + 16,
-                    ),
-                    children: [
-                      if (_searchQuery.trim().isNotEmpty && !queryExists)
-                        _TagActionTile(
-                          name: _searchQuery,
-                          onTap: () => _createAndSelectTag(_searchQuery),
-                        ),
-
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: filteredTags.map((tag) {
-                          final isSelected = _selectedTags.any(
-                            (t) => t.id == tag.id,
-                          );
-                          return _TagChip(
-                            tag: tag,
-                            isSelected: isSelected,
-                            onTap: () {
-                              if (tag.isEnabled) {
-                                _toggleTag(tag);
-                              } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      context.l10n.tagDisabledMessage,
-                                    ),
-                                    duration: const Duration(seconds: 2),
-                                  ),
-                                );
-                              }
-                            },
-                          );
-                        }).toList(),
-                      ),
-                    ],
-                  );
-                },
+                }).toList(),
               ),
-            ),
-          ],
-        );
-      },
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -225,7 +180,6 @@ class _TagChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return KuberChip(
       label: '#${tag.name}',
       selected: isSelected,
