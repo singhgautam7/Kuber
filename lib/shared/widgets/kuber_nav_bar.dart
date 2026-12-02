@@ -184,12 +184,16 @@ class KuberNavPill extends StatelessWidget {
 
   /// Width of the pill: border 2, padding 16, items 40 (24 glyph + 8 + 8),
   /// 2 between items; the selected one adds 11 + 8 + label + 14 - 16.
-  static double widthFor(BuildContext context, {required bool withLabel}) {
+  /// With [selected], only that tab's label is measured (only the selected
+  /// tab shows one); otherwise the widest label.
+  static double widthFor(BuildContext context,
+      {required bool withLabel, int? selected}) {
     var w = 2.0 + 16 + kuberNavItems.length * 40 + (kuberNavItems.length - 1) * 2;
     if (!withLabel) return w;
     var label = 0.0;
-    for (final item in kuberNavItems) {
-      final lw = _labelWidth(context, localNavLabel(context, item.label));
+    for (var i = 0; i < kuberNavItems.length; i++) {
+      if (selected != null && i != selected) continue;
+      final lw = _labelWidth(context, localNavLabel(context, kuberNavItems[i].label));
       if (lw > label) label = lw;
     }
     return w + 17 + label;

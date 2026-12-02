@@ -598,8 +598,10 @@ class AppPreferencesScreen extends ConsumerWidget {
                   activeTrackColor: cs.primary,
                 ),
               )),
-            if (shakeSupported && ref.watch(shakeToAddProvider))
-              SettingsAnchor('shakeIntensity', child: SettingsTile(
+            if (shakeSupported)
+              KuberGroupReveal(
+                visible: ref.watch(shakeToAddProvider),
+                child: SettingsAnchor('shakeIntensity', child: SettingsTile(
                 icon: Icons.graphic_eq_rounded,
                 label: l.v711ShakeIntensity,
                 onTap: () => _showShakeIntensitySheet(
@@ -607,6 +609,7 @@ class AppPreferencesScreen extends ConsumerWidget {
                 trailing: _trailing(context,
                     text: _shakeLevelName(l, ref.watch(shakeVibrationProvider))),
               )),
+              ),
           ],
         ),
         Padding(

@@ -80,7 +80,7 @@ class KuberButtonGroup<T> extends StatefulWidget {
 }
 
 class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin { // two controllers: press (_c) + width (_wc)
   static const double _gap = 8;
   // Side padding: 12, or 6 for the type selector's icon pills (v71.A1 spec).
   double get _hPad => widget.collapseToIcons ? 6 : 12;

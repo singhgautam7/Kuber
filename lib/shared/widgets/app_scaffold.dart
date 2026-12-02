@@ -484,10 +484,13 @@ class _ModernNavBarState extends State<_ModernNavBar> {
               child: LayoutBuilder(
                 builder: (context, c) {
                   const fabAndGap = 56.0 + 10;
-                  final labels =
-                      KuberNavPill.widthFor(context, withLabel: true) +
+                  // Only the selected tab carries a label, so measure that
+                  // one; up to 6 % over is absorbed by the scale-down below
+                  // (a 360 dp phone needs ~4 dp more for "Analytics").
+                  final labels = KuberNavPill.widthFor(context,
+                              withLabel: true, selected: widget.currentIndex) +
                           fabAndGap <=
-                      c.maxWidth;
+                      c.maxWidth * 1.06;
                   return Center(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,

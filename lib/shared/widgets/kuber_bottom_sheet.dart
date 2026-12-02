@@ -98,17 +98,24 @@ class KuberBottomSheet extends StatefulWidget {
 
 class _KuberBottomSheetState extends State<KuberBottomSheet> {
   final ValueNotifier<bool> _scrolled = ValueNotifier(false);
+  // Body content continues under the pinned actions: show the fade.
+  final ValueNotifier<bool> _more = ValueNotifier(false);
 
   @override
   void dispose() {
     _scrolled.dispose();
+    _more.dispose();
     super.dispose();
   }
 
+  void _track(int depth, ScrollMetrics m) {
+    if (depth != 0 || m.axis != Axis.vertical) return;
+    _scrolled.value = m.pixels > 0;
+    _more.value = m.extentAfter > 0;
+  }
+
   bool _onScroll(ScrollNotification n) {
-    if (n.depth == 0 && n.metrics.axis == Axis.vertical) {
-      _scrolled.value = n.metrics.pixels > 0;
-    }
+    _track(n.depth, n.metrics);
     return false;
   }
 
@@ -208,12 +215,52 @@ class _KuberBottomSheetState extends State<KuberBottomSheet> {
                 child: widget.pinned!,
               ),
             Flexible(
-              child: NotificationListener<ScrollNotification>(
-                onNotification: _onScroll,
-                child: SingleChildScrollView(
-                  controller: widget.scrollController,
-                  padding: widget.bodyPadding,
-                  child: widget.reflow ? sheetReflow(context, widget.child) : widget.child,
+              child: NotificationListener<ScrollMetricsNotification>(
+                onNotification: (n) {
+                  _track(n.depth, n.metrics);
+                  return false;
+                },
+                child: NotificationListener<ScrollNotification>(
+                  onNotification: _onScroll,
+                  child: Stack(
+                    children: [
+                      SingleChildScrollView(
+                        controller: widget.scrollController,
+                        padding: widget.bodyPadding,
+                        child: widget.reflow ? sheetReflow(context, widget.child) : widget.child,
+                      ),
+                      // Same 24 fade as KuberFormScaffold's pinned Save, only
+                      // while content runs on under the actions.
+                      if (widget.actions != null)
+                        Positioned(
+                          left: 0,
+                          right: 0,
+                          bottom: 0,
+                          height: 24,
+                          child: IgnorePointer(
+                            child: ValueListenableBuilder<bool>(
+                              valueListenable: _more,
+                              builder: (context, more, _) => AnimatedOpacity(
+                                opacity: more ? 1 : 0,
+                                duration: KuberMotion.of(context, KuberMotion.fast),
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        cs.surfaceContainerLow.withValues(alpha: 0),
+                                        cs.surfaceContainerLow,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),

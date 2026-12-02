@@ -7,9 +7,9 @@ import 'package:kuber/shared/widgets/kuber_bar_style.dart';
 
 void main() {
   test('radius table', () {
-    expect(KuberBarStyle.radius(28), 4);
-    expect(KuberBarStyle.radius(8), 2);
-    expect(KuberBarStyle.radius(1), 0.25);
+    expect(KuberBarStyle.radius(28), 8);
+    expect(KuberBarStyle.radius(12), 4);
+    expect(KuberBarStyle.radius(3), 1);
     expect(KuberBarStyle.radius(28, 2), lessThanOrEqualTo(1));
     expect(KuberBarStyle.radius(28, 0), 0);
     expect(KuberBarStyle.radius(0), 0);
@@ -23,7 +23,7 @@ void main() {
         topJoint: false, bottomJoint: false, topRadius: k, axisRadius: k);
     expect(rs.tlRadius, rs.blRadius);
     expect(rs.trRadius, rs.brRadius);
-    expect(rs.tlRadius.x, 4);
+    expect(rs.tlRadius.x, 8);
   });
 
   test('every BarChartRodData sets borderRadius via KuberBarStyle', () {

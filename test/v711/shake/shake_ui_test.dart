@@ -102,8 +102,14 @@ void main() {
     expect(find.text('Vibration intensity'), findsNothing);
     await t.runAsync(() => c.read(shakeToAddProvider.notifier).set(true));
     await t.pump();
+    await t.pump(const Duration(seconds: 1)); // eases in
     expect(find.text('Vibration intensity'), findsOneWidget);
     expect(find.text('Medium'), findsOneWidget);
+    await t.runAsync(() => c.read(shakeToAddProvider.notifier).set(false));
+    await t.pump();
+    expect(find.text('Vibration intensity'), findsOneWidget); // still easing out
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('Vibration intensity'), findsNothing);
   });
 
   androidTest('picking a level saves it and plays a preview; Off is silent', (t) async {

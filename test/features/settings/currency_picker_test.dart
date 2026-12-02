@@ -42,6 +42,13 @@ void main() {
     expect(find.text('Indian Rupee'), findsWidgets);
   });
 
+  testWidgets('builds only the rows on screen, not all currencies', (tester) async {
+    await open(tester);
+    // ~156 currencies; a lazy list builds about a screenful (was every row).
+    expect(find.byType(ListTile, skipOffstage: false).evaluate().length,
+        lessThan(30));
+  });
+
   testWidgets('search by name, code and country', (tester) async {
     await open(tester);
     final search = find.byType(TextField);

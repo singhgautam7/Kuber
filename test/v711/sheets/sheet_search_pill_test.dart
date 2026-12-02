@@ -142,7 +142,7 @@ void main() {
   testWidgets('currency selector', (t) async {
     await _open(t, (_, __) => const SizedBox(), opener: (c, ref) => showCurrencyPicker(
         context: c, ref: ref, currentCode: 'INR', onSelected: (_) {}));
-    await _typeAndClear(t, query: 'kenya', shown: find.text('KES'), hidden: find.text('JPY'));
+    await _typeAndClear(t, query: 'kenya', shown: find.text('KES'), hidden: find.text('INR')); // INR: Suggested, always built
     await _backPopsSheet(t);
   });
 

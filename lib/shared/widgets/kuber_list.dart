@@ -193,6 +193,11 @@ class KuberGroup extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var i = 0; i < children.length; i++) ...[
+            if (children[i] case final KuberGroupReveal r)
+              r._withDivider(i > 0
+                  ? Divider(height: 1, thickness: 1, indent: dividerInset, color: cs.outlineVariant)
+                  : null)
+            else ...[
             if (i > 0)
               Divider(
                 height: 1,
@@ -209,9 +214,51 @@ class KuberGroup extends StatelessWidget {
               )
             else
               children[i],
+            ],
           ],
         ],
       ),
+    );
+  }
+}
+
+/// A [KuberGroup] row that eases in and out (height + fade on the standard
+/// spring, instant at Off) instead of popping; its divider moves with it.
+/// Keep it in the children list and flip [visible].
+class KuberGroupReveal extends StatelessWidget {
+  const KuberGroupReveal({super.key, required this.visible, required this.child})
+      : _divider = null;
+  const KuberGroupReveal._(this.visible, this.child, this._divider, {super.key});
+
+  final bool visible;
+  final Widget child;
+  final Widget? _divider;
+
+  KuberGroupReveal _withDivider(Widget? d) =>
+      KuberGroupReveal._(visible, child, d, key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final level = KuberMotion.levelOf(context);
+    final curve = KuberMotion.spatialCurve(level, KuberMotion.standardCurve).clamped;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: visible ? 1 : 0),
+      duration: level == MotionLevel.off ? Duration.zero : curve.settle,
+      curve: curve,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [?_divider, child],
+      ),
+      builder: (context, t, child) => t <= 0
+          ? const SizedBox.shrink()
+          : ClipRect(
+              child: Align(
+                alignment: Alignment.topCenter,
+                heightFactor: t,
+                child: Opacity(opacity: t, child: child),
+              ),
+            ),
     );
   }
 }
