@@ -36,6 +36,7 @@ import '../domain/investment_service.dart';
 import '../providers/investment_provider.dart';
 import '../widgets/holding_sheet.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class InvestmentsScreen extends ConsumerStatefulWidget {
   const InvestmentsScreen({super.key});
@@ -285,7 +286,7 @@ class _HoldingRow extends ConsumerWidget {
         : i.behaviour == InvestmentBehaviour.other && last != null
             ? l.msInvUpdatedOn(fmtMonthYear(last))
             : investmentTypeLabel(context, i.investmentType);
-    return InkWell(
+    return KuberInkWell.row(
       onTap: () => showHoldingSheet(context, ref, i),
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 72),

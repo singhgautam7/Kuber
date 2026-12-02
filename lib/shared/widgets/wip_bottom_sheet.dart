@@ -2,6 +2,7 @@ import 'package:kuber/core/utils/locale_font.dart';
 import 'package:flutter/material.dart';
 import '../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 
 class WIPBottomSheet extends StatelessWidget {
   final IconData icon;
@@ -55,16 +56,18 @@ class WIPBottomSheet extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
-                    shape: BoxShape.circle,
+              Material(
+                color: cs.surfaceContainerHigh,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Icon(Icons.close,
+                        size: 18, color: cs.onSurfaceVariant),
                   ),
-                  child: Icon(Icons.close, size: 18, color: cs.onSurfaceVariant),
                 ),
               ),
             ],

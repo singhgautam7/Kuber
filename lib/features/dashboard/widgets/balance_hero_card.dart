@@ -347,6 +347,7 @@ class _BalanceHeroCardState extends ConsumerState<BalanceHeroCard>
                 label: label,
                 excludeSemantics: true,
                 onTap: () => _tap(p),
+                // tap-exempt: chart hit zone
                 child: GestureDetector(
                   key: key,
                   behavior: HitTestBehavior.opaque,

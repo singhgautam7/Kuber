@@ -2,15 +2,19 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/locale_font.dart';
+import 'kuber_ink_well.dart';
 
-/// A static, non-clickable 3-column Free vs Pro comparison table with a leading
+/// A 3-column Free vs Pro comparison table with a leading
 /// icon column. A shared sibling of [InfoTable] (same `surfaceContainer` fill,
 /// `cs.outlineVariant` border, `KuberShape.medium`, row rhythm and `localeFont`), not a
 /// fork of it. Used on the Kuber Pro page to state the real free-tier limit for
 /// every gated feature and name what stays free.
 ///
-/// Entirely non-interactive: no `InkWell`, no chevron, no tap target. The Pro
-/// value cell and the always-free row carry a small `tertiary` (green) check.
+/// Static unless [onRowTap] is set: then every feature row that has an
+/// [ComparisonRow.id] is one tap target (a [KuberInkWell.row], paint-only, the
+/// layout and columns do not change, no chevron so large fonts keep their
+/// room). Group headers and the header row are never tappable. The Pro value
+/// cell and the always-free row carry a small `tertiary` (green) check.
 class KuberComparisonTable extends StatelessWidget {
   final List<ComparisonEntry> rows;
 
@@ -22,10 +26,14 @@ class KuberComparisonTable extends StatelessWidget {
   /// for a staggered entrance. Null leaves the rows as they are.
   final Widget Function(int index, Widget row)? entryBuilder;
 
+  /// Called with the tapped row's [ComparisonRow.id]. Null: a static table.
+  final void Function(Object id)? onRowTap;
+
   const KuberComparisonTable({
     required this.rows,
     this.dense = false,
     this.entryBuilder,
+    this.onRowTap,
     super.key,
   });
 
@@ -47,7 +55,13 @@ class KuberComparisonTable extends StatelessWidget {
           children.add(Divider(height: 1, thickness: 1, color: dividerColor));
           final row = switch (entry) {
             ComparisonGroup() => _GroupRow(title: entry.title),
-            ComparisonRow() => _FeatureRow(row: entry, dense: effectiveDense),
+            ComparisonRow() => _FeatureRow(
+                row: entry,
+                dense: effectiveDense,
+                onTap: onRowTap != null && entry.id != null
+                    ? () => onRowTap!(entry.id!)
+                    : null,
+              ),
           };
           children.add(entryBuilder == null ? row : entryBuilder!(i, row));
         }
@@ -96,12 +110,16 @@ class ComparisonRow extends ComparisonEntry {
   final String pro;
   final bool freeChecked;
 
+  /// Passed to [KuberComparisonTable.onRowTap]. Null: the row is not tappable.
+  final Object? id;
+
   const ComparisonRow({
     required this.icon,
     required this.feature,
     required this.free,
     required this.pro,
     this.freeChecked = false,
+    this.id,
   });
 }
 
@@ -182,14 +200,15 @@ class _GroupRow extends StatelessWidget {
 class _FeatureRow extends StatelessWidget {
   final ComparisonRow row;
   final bool dense;
-  const _FeatureRow({required this.row, required this.dense});
+  final VoidCallback? onTap;
+  const _FeatureRow({required this.row, required this.dense, this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final iconSize = dense ? 22.0 : 32.0;
 
-    return Padding(
+    final content = Padding(
       padding: EdgeInsets.symmetric(horizontal: dense ? 10 : 16, vertical: 10),
       child: Row(
         children: [
@@ -243,6 +262,7 @@ class _FeatureRow extends StatelessWidget {
         ],
       ),
     );
+    return onTap == null ? content : KuberInkWell.row(onTap: onTap, child: content);
   }
 }
 

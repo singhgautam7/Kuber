@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/kuber_segmented_control.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 import '../../settings/providers/settings_provider.dart'
     show formatterProvider, NumberSystem;
 
@@ -249,7 +251,9 @@ class ToolUnitDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Builder(
-      builder: (anchor) => InkWell(
+      builder: (anchor) => KuberInkWell(
+        material: true,
+        press: PressKind.card,
         borderRadius: BorderRadius.circular(KuberShape.large),
         onTap: () async {
           final picked = await showKuberMenu<int>(

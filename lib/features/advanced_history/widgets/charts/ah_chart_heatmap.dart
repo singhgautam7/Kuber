@@ -118,6 +118,7 @@ class _AhHeatmapState extends State<_AhHeatmap> {
     final selValue = selPoint?.value ?? 0;
     final small = tt.labelSmall!.copyWith(color: cs.onSurfaceVariant);
 
+    // tap-exempt: chart hit zone
     final grid = GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapUp: (dt) {

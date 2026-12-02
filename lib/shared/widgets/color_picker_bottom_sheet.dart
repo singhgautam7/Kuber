@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/color_palette.dart';
 import 'kuber_bottom_sheet.dart';
+import 'kuber_ink_well.dart';
 
 class _ColorBank {
   final String label;
@@ -159,8 +160,8 @@ class _SwatchCell extends StatelessWidget {
           width: 2,
         ),
       ),
-      child: InkWell(
-        customBorder: const CircleBorder(),
+      child: KuberInkWell(
+        borderRadius: KuberShape.fullR,
         onTap: () {
           if (!isSelected) KuberHaptics.tick();
           onTap();

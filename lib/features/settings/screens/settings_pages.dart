@@ -126,6 +126,48 @@ void _showMoreTabLayoutSheet(BuildContext context, WidgetRef ref, MoreTabLayout 
 }
 
 
+String _shakeLevelName(AppLocalizations l, ShakeVibration v) => switch (v) {
+      ShakeVibration.off => l.v711ShakeIntensityOff,
+      ShakeVibration.light => l.v711ShakeIntensityLight,
+      ShakeVibration.medium => l.v711ShakeIntensityMedium,
+      ShakeVibration.strong => l.v711ShakeIntensityStrong,
+    };
+
+void _showShakeIntensitySheet(
+    BuildContext context, WidgetRef ref, ShakeVibration current) {
+  final l = context.l10n;
+  showModalBottomSheet(
+    sheetAnimationStyle: kuberSheetStyle(context),
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    useRootNavigator: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => SettingsChoiceSheet<ShakeVibration>(
+      title: l.v711ShakeIntensity,
+      subtitle: l.shakeTitle,
+      selectedValue: current,
+      choices: [
+        for (final v in ShakeVibration.values)
+          SettingsChoice(
+            value: v,
+            label: _shakeLevelName(l, v),
+            icon: switch (v) {
+              ShakeVibration.off => Icons.mobile_off_rounded,
+              ShakeVibration.light => Icons.signal_cellular_alt_1_bar_rounded,
+              ShakeVibration.medium => Icons.signal_cellular_alt_2_bar_rounded,
+              ShakeVibration.strong => Icons.signal_cellular_alt_rounded,
+            },
+          ),
+      ],
+      onSelected: (v) {
+        ref.read(shakeVibrationProvider.notifier).set(v);
+        KuberHaptics.shake(v);
+      },
+    ),
+  );
+}
+
 void _showNumberFormatSheet(BuildContext context, WidgetRef ref, NumberSystem current) {
   showModalBottomSheet(
       sheetAnimationStyle: kuberSheetStyle(context),
@@ -556,6 +598,18 @@ class AppPreferencesScreen extends ConsumerWidget {
                   activeTrackColor: cs.primary,
                 ),
               )),
+            if (shakeSupported)
+              KuberGroupReveal(
+                visible: ref.watch(shakeToAddProvider),
+                child: SettingsAnchor('shakeIntensity', child: SettingsTile(
+                icon: Icons.graphic_eq_rounded,
+                label: l.v711ShakeIntensity,
+                onTap: () => _showShakeIntensitySheet(
+                    context, ref, ref.read(shakeVibrationProvider)),
+                trailing: _trailing(context,
+                    text: _shakeLevelName(l, ref.watch(shakeVibrationProvider))),
+              )),
+              ),
           ],
         ),
         Padding(

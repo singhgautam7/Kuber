@@ -9,6 +9,7 @@ import '../../../shared/widgets/app_icon_button.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../shared/widgets/kuber_list.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// "Always" / "When scrolling up" / "When scrolling stops" / "Off".
 String floatingHeaderName(AppLocalizations l, FloatingHeaderMode m) => switch (m) {
@@ -179,10 +180,8 @@ class _OptionCard extends StatelessWidget {
           color: selected ? cs.secondaryContainer : cs.surfaceContainer,
           shape: shape,
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: enabled ? onTap : null,
-            customBorder: shape,
-            overlayColor: kuberPressedLayer(cs),
             child: Padding(
               // 1 dp / 2 dp border + padding = 5/13/13/5 either way.
               padding: selected

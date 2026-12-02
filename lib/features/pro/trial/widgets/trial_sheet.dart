@@ -1,6 +1,7 @@
 import 'dart:math' show min;
 
 import 'package:flutter/material.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 import '../../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../../shared/widgets/kuber_chips.dart';
 import '../../../../shared/widgets/sheet_button_section.dart';
@@ -69,7 +70,7 @@ class TrialOffersHeader extends StatelessWidget {
       button: true,
       label: expanded ? l.trialSheetOffersExpanded : l.trialSheetOffersCollapsed,
       excludeSemantics: true,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),

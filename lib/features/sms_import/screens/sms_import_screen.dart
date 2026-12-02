@@ -525,6 +525,7 @@ class _SmsImportScreenState extends ConsumerState<SmsImportScreen>
   Widget _buildListView(ColorScheme cs) {
     return _host(
       nested: true,
+      // tap-exempt: dismiss
       GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,

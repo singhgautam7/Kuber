@@ -18,6 +18,7 @@ import '../data/stored_card.dart';
 import '../providers/kuber_cards_provider.dart';
 import 'stored_card_visual.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 void showCardDetailSheet(BuildContext context, WidgetRef ref, StoredCard card) {
   showModalBottomSheet<void>(
@@ -233,7 +234,7 @@ class _CardDetailSheetState extends ConsumerState<CardDetailSheet> {
   }) {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
-    return InkWell(
+    return KuberInkWell.row(
       onLongPress: onCopy,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),

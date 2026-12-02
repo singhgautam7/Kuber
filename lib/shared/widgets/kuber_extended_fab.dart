@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 
 /// Bottom offset shared with the main nav bar (`app_scaffold.dart`): the
 /// system inset, but never less than 22.
@@ -169,7 +170,7 @@ class _KuberExtendedFabState extends State<KuberExtendedFab> {
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(radius)),
                           clipBehavior: Clip.antiAlias,
-                          child: InkWell(
+                          child: KuberInkWell(
                             onTap: widget.onSecondary,
                             child: SizedBox(
                               width: 56,
@@ -192,7 +193,7 @@ class _KuberExtendedFabState extends State<KuberExtendedFab> {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(radius)),
                 clipBehavior: Clip.antiAlias,
-                child: InkWell(
+                child: KuberInkWell(
                   onTap: widget.onPressed,
                   child: Container(
                     height: 56,

@@ -8,6 +8,8 @@ import '../../../shared/widgets/app_icon_button.dart';
 import '../../../shared/widgets/kuber_menu.dart';
 import 'kuber_mark.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// Pin spec for the Ask Kuber home-screen shortcut (overflow > Add to home
 /// screen). Mirrors the static `ask_kuber` shortcut in shortcuts.xml.
@@ -221,27 +223,37 @@ class ChatInputBar extends StatelessWidget {
             builder: (context, value, child) {
               final isEmpty = value.text.trim().isEmpty;
               final active = !isProcessing && !isEmpty;
-              return GestureDetector(
-                onTap: active ? onSend : null,
+              return Pressable(
+                kind: PressKind.iconButton,
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
-                  width: 48,
-                  height: 48,
                   decoration: BoxDecoration(
                     color: active ? cs.primary : cs.surfaceContainerHigh,
                     shape: BoxShape.circle,
                   ),
-                  child: Center(
-                    child: isProcessing
-                        ? SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: KuberShapeLoader(size: 18, color: cs.onSurfaceVariant),
-                          )
-                        : KuberSendIcon(
-                            size: 18,
-                            color: active ? cs.onPrimary : cs.onSurfaceVariant,
-                          ),
+                  child: KuberInkWell(
+                    material: true,
+                    borderRadius: BorderRadius.circular(KuberShape.full),
+                    onTap: active ? onSend : null,
+                    child: SizedBox(
+                      width: 48,
+                      height: 48,
+                      child: Center(
+                        child: isProcessing
+                            ? SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: KuberShapeLoader(
+                                  size: 18,
+                                  color: cs.onSurfaceVariant,
+                                ),
+                              )
+                            : KuberSendIcon(
+                                size: 18,
+                                color: active ? cs.onPrimary : cs.onSurfaceVariant,
+                              ),
+                      ),
+                    ),
                   ),
                 ),
               );

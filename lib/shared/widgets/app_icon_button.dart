@@ -45,6 +45,7 @@ class AppIconButton extends StatelessWidget {
     this.longPressHint,
     this.tooltip = true,
     this.iconTurns,
+    this.animateColor = false,
     super.key,
   });
 
@@ -78,6 +79,10 @@ class AppIconButton extends StatelessWidget {
   /// (springFast; Subtle springSubtle; Off snaps). For expand / collapse
   /// buttons; null keeps the plain glyph.
   final double? iconTurns;
+
+  /// Animate the disc colour when [kind] changes (a button that morphs, e.g.
+  /// History's filter to apply tick). Off snaps.
+  final bool animateColor;
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +120,9 @@ class AppIconButton extends StatelessWidget {
                   ? Color.lerp(
                       bg, cs.surfaceContainerHighest, pressed.clamp(0.0, 1.0))
                   : bg,
-              animationDuration: Duration.zero,
+              animationDuration: animateColor && !off
+                  ? KuberMotion.fxDefault
+                  : Duration.zero,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(radius)),
               clipBehavior: Clip.antiAlias,

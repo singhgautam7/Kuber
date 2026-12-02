@@ -361,6 +361,7 @@ class TransactionPreviewCard extends ConsumerWidget {
             ),
           ),
           if (onUndo != null)
+            // tap-exempt: text link
             GestureDetector(
               onTap: onUndo,
               child: Text(

@@ -64,31 +64,38 @@ class _BarsPainter extends CustomPainter {
       final cx = slot * i + slot / 2;
       if (series.isEmpty) {
         final h = pts[i].value.abs() / maxV * plotH * p;
-        canvas.drawRRect(
-            RRect.fromRectAndCorners(
-              Rect.fromLTWH(cx - w / 2, base - h, w, h),
-              topLeft: const Radius.circular(4),
-              topRight: const Radius.circular(4),
-            ),
-            Paint()..color = colors[i].withValues(alpha: alpha));
+        if (h > 0) {
+          canvas.drawRRect(
+              RRect.fromRectAndRadius(Rect.fromLTWH(cx - w / 2, base - h, w, h),
+                  Radius.circular(KuberBarStyle.radius(w, h))),
+              Paint()..color = colors[i].withValues(alpha: alpha));
+        }
       } else {
         // Stacked: first value at the bottom, 1.5 dp apart, round top.
         var top = -1;
         for (var j = 0; j < series.length; j++) {
           if (series[j].values[i].abs() > 0) top = j;
         }
+        final first = series.indexWhere((s) => s.values[i].abs() > 0);
+        final barH =
+            series.fold<double>(0, (a, s) => a + s.values[i].abs()) / maxV * plotH * p;
+        final r = Radius.circular(KuberBarStyle.radius(w, barH));
         var y = base;
         for (var j = 0; j < series.length; j++) {
           final v = series[j].values[i].abs();
           if (v <= 0) continue;
           final h = v / maxV * plotH * p;
           final gap = j == top ? 0.0 : math.min(1.5, h / 3);
-          final r = j == top ? const Radius.circular(4) : Radius.zero;
+          // Outer ends share the radius of the whole bar; joints stay square.
+          final t = j == top ? r : Radius.zero;
+          final b = j == first ? r : Radius.zero;
           canvas.drawRRect(
               RRect.fromRectAndCorners(
                 Rect.fromLTWH(cx - w / 2, y - h + gap, w, h - gap),
-                topLeft: r,
-                topRight: r,
+                topLeft: t,
+                topRight: t,
+                bottomLeft: b,
+                bottomRight: b,
               ),
               Paint()..color = sColors[j].withValues(alpha: alpha));
           y -= h;

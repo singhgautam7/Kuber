@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/kuber_chips.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +24,8 @@ import 'paywall_error_state.dart';
 import 'paywall_loading_state.dart';
 import 'paywall_manage_state.dart';
 import 'pro_faq_section.dart';
+import 'pro_feature.dart';
+import 'pro_feature_sheet.dart';
 import 'pro_page_extras.dart';
 import '../trial/trial_state.dart';
 import 'paywall_trial_section.dart';
@@ -164,7 +167,10 @@ class _KuberProPaywallScreenState extends ConsumerState<KuberProPaywallScreen> {
       const SizedBox(height: KuberSpace.xl),
       _sectionTitle('What you get with Pro'),
       const SizedBox(height: KuberSpace.sm),
-      const KuberComparisonTable(rows: kProComparisonRows),
+      KuberComparisonTable(
+        rows: kProComparisonRows,
+        onRowTap: (id) => showProFeatureSheet(context, ref, id as ProFeatureKey),
+      ),
       const SizedBox(height: KuberSpace.xl),
       const _TipJarSection(),
       const SizedBox(height: KuberSpace.xl),
@@ -181,7 +187,10 @@ class _KuberProPaywallScreenState extends ConsumerState<KuberProPaywallScreen> {
       const SizedBox(height: KuberSpace.xl),
       _sectionTitle('What Pro includes'),
       const SizedBox(height: KuberSpace.sm),
-      const KuberComparisonTable(rows: kProComparisonRows),
+      KuberComparisonTable(
+        rows: kProComparisonRows,
+        onRowTap: (id) => showProFeatureSheet(context, ref, id as ProFeatureKey),
+      ),
       const SizedBox(height: KuberSpace.xl),
       const ProFaqSection(),
     ];
@@ -520,7 +529,7 @@ class _PlanCard extends StatelessWidget {
             : BorderSide(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(KuberSpace.lg),

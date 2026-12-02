@@ -13168,4 +13168,238 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addSetFieldsLabel => 'Fields Kuber fills in';
+
+  @override
+  String get v711ShakeIntensity => 'Vibration intensity';
+
+  @override
+  String get v711ShakeIntensityOff => 'Off';
+
+  @override
+  String get v711ShakeIntensityLight => 'Light';
+
+  @override
+  String get v711ShakeIntensityMedium => 'Medium';
+
+  @override
+  String get v711ShakeIntensityStrong => 'Strong';
+
+  @override
+  String v711HomeMore(int count) {
+    return '+ $count more →';
+  }
+
+  @override
+  String get v711WelcomeBack => 'Back';
+
+  @override
+  String get v711WelcomeDashLine => 'Charts and tiles, your way.';
+
+  @override
+  String get v711ProTakeMeThere => 'Take me there';
+
+  @override
+  String get v711ProAnalyticsName => 'Advanced Analytics';
+
+  @override
+  String get v711ProAnalyticsDesc =>
+      'Go beyond the basic charts. See how your money moves over time and where it is heading.';
+
+  @override
+  String get v711ProAnalyticsP1 => 'Trends across weeks, months and years';
+
+  @override
+  String get v711ProAnalyticsP2 => 'Cash flow and forecast views';
+
+  @override
+  String get v711ProAnalyticsP3 => 'Savings rate and financial health score';
+
+  @override
+  String get v711ProAnalyticsP4 => 'Unusual spending spotted for you';
+
+  @override
+  String get v711ProDashboardName => 'Custom Dashboard';
+
+  @override
+  String get v711ProDashboardDesc =>
+      'Build your own views of your money. Pick filters and charts once, then save them to reopen any time.';
+
+  @override
+  String get v711ProDashboardP1 => 'Filter by account, category, tag or amount';
+
+  @override
+  String get v711ProDashboardP2 => 'Choose the charts you want to see';
+
+  @override
+  String get v711ProDashboardP3 => 'Save dashboards and reopen them later';
+
+  @override
+  String get v711ProDashboardP4 => 'Everything stays on your phone';
+
+  @override
+  String get v711ProSmsName => 'SMS Import';
+
+  @override
+  String get v711ProSmsDesc =>
+      'Turn bank messages into transactions. Kuber reads SMS on your phone and nothing leaves it.';
+
+  @override
+  String get v711ProSmsP1 => 'Finds bank and card messages for you';
+
+  @override
+  String get v711ProSmsP2 => 'Review each one before it is saved';
+
+  @override
+  String get v711ProSmsP3 => 'Paste a single SMS any time, always free';
+
+  @override
+  String get v711ProSmsP4 => 'Free: 5 imports a week. Pro: unlimited';
+
+  @override
+  String get v711ProRemindersName => 'Reminders';
+
+  @override
+  String get v711ProRemindersDesc =>
+      'Never miss a bill, EMI or payment. Kuber nudges you at the time you pick.';
+
+  @override
+  String get v711ProRemindersP1 => 'Pick a date and time';
+
+  @override
+  String get v711ProRemindersP2 => 'Repeat daily, weekly, monthly or yearly';
+
+  @override
+  String get v711ProRemindersP3 => 'Alerts come from your phone, no account';
+
+  @override
+  String get v711ProRemindersP4 => 'Edit or turn off any time';
+
+  @override
+  String get v711ProBackupsName => 'Automatic Backups';
+
+  @override
+  String get v711ProBackupsDesc =>
+      'Let Kuber save a backup on its own, so your data is safe without you remembering.';
+
+  @override
+  String get v711ProBackupsP1 => 'Daily, weekly or monthly';
+
+  @override
+  String get v711ProBackupsP2 => 'Saved to the folder you choose';
+
+  @override
+  String get v711ProBackupsP3 => 'Choose how many recent copies to keep';
+
+  @override
+  String get v711ProBackupsP4 => 'Manual backups stay free for everyone';
+
+  @override
+  String get v711ProThemesName => 'Custom themes';
+
+  @override
+  String get v711ProThemesDesc =>
+      'Make Kuber look like you. Pick from 17 themes, each in light, dark or pure black.';
+
+  @override
+  String get v711ProThemesP1 => '17 themes to choose from';
+
+  @override
+  String get v711ProThemesP2 => 'Light, dark and pure black for each';
+
+  @override
+  String get v711ProThemesP3 => 'Preview a theme before you apply it';
+
+  @override
+  String get v711ProThemesP4 => 'Kuber Signature stays free';
+
+  @override
+  String get v711ProNotesName => 'Kuber Notes';
+
+  @override
+  String get v711ProNotesDesc =>
+      'Jot down expenses and do quick math in the same place.';
+
+  @override
+  String get v711ProNotesP1 => 'Type a sum and see the answer';
+
+  @override
+  String get v711ProNotesP2 => 'Lists and simple formatting';
+
+  @override
+  String get v711ProNotesP3 => 'Pin, search and filter your notes';
+
+  @override
+  String get v711ProNotesP4 => 'Free: 2 notes. Pro: unlimited';
+
+  @override
+  String get v711ProAskName => 'Ask Kuber';
+
+  @override
+  String get v711ProAskDesc =>
+      'Ask about your money in plain words and get answers from your own data.';
+
+  @override
+  String get v711ProAskP1 => 'Ask how much you spent on food';
+
+  @override
+  String get v711ProAskP2 => 'Add a transaction by chatting';
+
+  @override
+  String get v711ProAskP3 => 'Answers come from data on your phone';
+
+  @override
+  String get v711ProAskP4 => 'Free: 5 questions a week. Pro: unlimited';
+
+  @override
+  String get v711ProCardsName => 'Kuber Cards';
+
+  @override
+  String get v711ProCardsDesc =>
+      'Keep your cards in an encrypted vault, locked behind your own PIN.';
+
+  @override
+  String get v711ProCardsP1 => 'Encrypted and stored only on your phone';
+
+  @override
+  String get v711ProCardsP2 => 'Locked with your own PIN';
+
+  @override
+  String get v711ProCardsP3 => 'Every card in one place';
+
+  @override
+  String get v711ProCardsP4 => 'Free: 2 cards. Pro: unlimited';
+
+  @override
+  String get v711ProCoreName => 'Core features';
+
+  @override
+  String get v711ProCoreDesc =>
+      'The things you use every day are free for everyone, and they stay that way.';
+
+  @override
+  String get v711ProCoreP1 => 'Transactions, accounts and budgets';
+
+  @override
+  String get v711ProCoreP2 => 'History, categories and tags';
+
+  @override
+  String get v711ProCoreP3 => 'Basic analytics, export and manual backup';
+
+  @override
+  String get v711ProCoreP4 => 'Home screen widgets and app lock';
+
+  @override
+  String get v711SearchBack => 'Back';
+
+  @override
+  String get v711SearchSavedCalcs => 'Saved calculations';
+
+  @override
+  String get v711SearchBills => 'Bill splits';
+
+  @override
+  String get v711SearchNoteText => 'Note text';
+
+  @override
+  String get v711HistoryCancelSearch => 'Cancel search';
 }

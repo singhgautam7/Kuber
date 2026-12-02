@@ -455,14 +455,17 @@ class SuggestionCardView extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: KuberSpace.md),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                  // Wraps only when the buttons don't fit (largest font).
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: KuberSpace.sm,
+                    runSpacing: KuberSpace.xs,
                     children: [
                       TextButton(
                         onPressed: onSecondary,
                         child: Text(secondaryLabel),
                       ),
-                      const SizedBox(width: KuberSpace.sm),
                       AppButton(
                         label: actionLabel,
                         type: AppButtonType.normal,

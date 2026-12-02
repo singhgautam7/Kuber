@@ -48,7 +48,10 @@ void main() {
     var n = 0;
     await t.pumpWidget(_host(SettingsTile(
         icon: Icons.settings, label: 'Setting', onTap: () => n++)));
-    _expectShared(t, _ink(t, find.byType(SettingsTile)), null);
+    final ink = _ink(t, find.byType(SettingsTile));
+    // 7.1.1: an inset row (4 dp, 16 dp corners) like the History row.
+    _expectShared(t, ink, KuberShape.largeR);
+    expect(ink.customBorder, isNotNull);
     await t.tap(find.text('Setting'));
     expect(n, 1);
   });
@@ -115,7 +118,7 @@ void main() {
     ];
     for (final f in files) {
       final src = File(f).readAsStringSync();
-      expect(src.contains('KuberInkWell('), isTrue, reason: f);
+      expect(RegExp(r'KuberInkWell[.(]').hasMatch(src), isTrue, reason: f);
       // No bare InkWell left in these (the Stadium pill in option card is
       // the one documented exception).
       if (!f.endsWith('kuber_option_card.dart')) {

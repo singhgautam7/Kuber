@@ -48,7 +48,7 @@
     <string name="wdg_sms_bank">வங்கி SMS</string>
     <string name="wdg_sms_caught_up">அனைத்தும் முடிந்தது</string>
     <string name="wdg_sms_none">புதிய வங்கி SMS இல்லை</string>
-    <string name="wdg_events_title">அடுத்த 30 நாட்கள்</string>
+    <string name="wdg_events_title">அனைத்தையும் காண்க</string>
     <string name="wdg_events_short">நிலுவை</string>
     <string name="wdg_more">+{n} மேலும்</string>
     <string name="wdg_events_empty">அடுத்த 30 நாட்களில் எதுவும் இல்லை</string>

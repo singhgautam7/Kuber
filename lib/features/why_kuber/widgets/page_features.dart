@@ -1,17 +1,16 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/l10n_ext.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../data/why_kuber_demo_data.dart';
 import 'why_kuber_page.dart';
 import 'why_kuber_stage.dart';
 
 /// Page 5 · Go further when you want (storyboards.md, 3740 ms): a spotlight
 /// runs through five feature lines while the stage card shows each one
-/// (Ask Kuber, Kuber Cards, Kuber Notes, Calculators, Reminders), then rests
+/// (Ask Kuber, Kuber Cards, Kuber Notes, Calculators, Custom dashboards), then rests
 /// on five icons. Stage and lines share one controller.
 class FeaturesPage extends ConsumerWidget {
   final PageArgs a;
@@ -37,7 +36,7 @@ class FeaturesPage extends ConsumerWidget {
     Icons.credit_card_rounded,
     Icons.sticky_note_2_rounded,
     Icons.calculate_rounded,
-    Icons.notifications_rounded,
+    Icons.dashboard_customize_rounded,
   ];
 
   @override
@@ -53,7 +52,7 @@ class FeaturesPage extends ConsumerWidget {
       (l.homeV33P5Cards, l.homeV33P5CardsLine),
       (l.homeV33P5Notes, l.homeV33P5NotesLine),
       (l.homeV33P5Calc, l.homeV33P5CalcLine),
-      (l.homeV33P5Rem, l.homeV33P5RemLine),
+      (l.trialFeatDash, l.v711WelcomeDashLine),
     ];
     final question = l.homeV33P5AskQ;
     final answer = l.homeV33P5AskA(demo.money(5600));
@@ -62,7 +61,6 @@ class FeaturesPage extends ConsumerWidget {
       l.homeV33P5Rate(12),
       l.homeV33P5Years(10),
     ];
-    final remDue = l.homeV33P5RemDue(demo.money(1450));
     final body = tt.bodySmall!.copyWith(color: cs.onSurface);
 
     Widget bubble(String text, {required bool mine}) => Align(
@@ -297,61 +295,83 @@ class FeaturesPage extends ConsumerWidget {
               ),
             ],
           );
-        case 4: // Reminders: the bell rings, a notification arrives
+        case 4: // Custom dashboards: four tiles pop into a 2x2 grid
           final b = _spot[4].$1;
-          final a1 = seg(t, b + 40, b + 120);
-          final a2 = seg(t, b + 120, b + 200);
-          final a3 = seg(t, b + 200, b + 280);
-          final deg = -10 * a1 + 20 * a2 - 20 * a3;
-          return Row(
-            children: [
-              Transform.rotate(
-                angle: deg * math.pi / 180,
-                child: Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(
-                    color: cs.tertiaryContainer,
-                    borderRadius: KuberShape.mediumR,
-                  ),
-                  child: Icon(
-                    Icons.notifications_active_rounded,
-                    color: cs.onTertiaryContainer,
-                  ),
-                ),
-              ),
-              const SizedBox(width: KuberSpace.md),
-              Expanded(
-                child: Opacity(
-                  opacity: seg(t, b + 140, b + 400),
-                  child: Transform.translate(
-                    offset: Offset(0, -16 * (1 - seg(t, b + 140, b + 400))),
+          Widget tile(int j, Widget child) {
+            final p = seg(t, b + 40 + 60.0 * j, b + 200 + 60.0 * j);
+            return Expanded(
+              child: Opacity(
+                opacity: p,
+                child: Transform.translate(
+                  offset: Offset(0, 10 * (1 - p)),
+                  child: Transform.scale(
+                    scale: 0.85 + 0.15 * p,
                     child: Container(
-                      padding: const EdgeInsets.all(KuberSpace.sm),
+                      margin: const EdgeInsets.all(KuberSpace.xs),
                       decoration: BoxDecoration(
                         color: cs.surfaceContainerHigh,
                         borderRadius: KuberShape.mediumR,
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            l.homeV33P5RemTitle,
-                            style: tt.labelLarge!.copyWith(color: cs.onSurface),
-                          ),
-                          Text(
-                            remDue,
-                            style: tt.bodySmall!.copyWith(
-                              color: cs.onSurfaceVariant,
-                            ),
-                          ),
-                        ],
-                      ),
+                      child: child,
                     ),
                   ),
                 ),
               ),
+            );
+          }
+
+          Widget bars() => Padding(
+            padding: const EdgeInsets.all(KuberSpace.sm),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                for (final h in const [0.4, 0.7, 0.5, 0.9])
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FractionallySizedBox(
+                        heightFactor: h,
+                        widthFactor: 0.6,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: cs.primary,
+                            borderRadius: KuberShape.smallR,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          );
+          Widget ring(Color c, double v) => Center(
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: CircularProgressIndicator(
+                value: v,
+                strokeWidth: 8,
+                color: c,
+                backgroundColor: cs.surfaceContainerHighest,
+              ),
+            ),
+          );
+          Widget kpi() => Center(
+            child: Text(
+              demo.money(14500),
+              style: tt.labelLarge!.copyWith(
+                color: cs.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          );
+          Widget line() => Center(
+            child: Icon(Icons.show_chart_rounded, size: 32, color: cs.tertiary),
+          );
+          return Column(
+            children: [
+              Expanded(child: Row(children: [tile(0, bars()), tile(1, ring(cs.secondary, 0.65))])),
+              Expanded(child: Row(children: [tile(2, kpi()), tile(3, line())])),
             ],
           );
         default: // rest: five feature icons
@@ -425,46 +445,49 @@ class FeaturesPage extends ConsumerWidget {
                   opacity: seg(t, 50.0 * i, 150 + 50.0 * i),
                   // Tap a feature once the tour has played: its slot plays
                   // again (user review).
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => WhyKuberStage.playRange(
-                      context,
-                      _spot[i].$1,
-                      _spot[i].$2,
+                  child: Container(
+                    margin: const EdgeInsets.only(bottom: KuberSpace.xs),
+                    decoration: BoxDecoration(
+                      color: cs.secondaryContainer.withValues(alpha: s),
+                      borderRadius: KuberShape.mediumR,
                     ),
-                    child: Container(
-                      margin: const EdgeInsets.only(bottom: KuberSpace.xs),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: KuberSpace.md,
-                        vertical: KuberSpace.sm,
+                    child: KuberInkWell(
+                      material: true,
+                      borderRadius: KuberShape.mediumR,
+                      onTap: () => WhyKuberStage.playRange(
+                        context,
+                        _spot[i].$1,
+                        _spot[i].$2,
                       ),
-                      decoration: BoxDecoration(
-                        color: cs.secondaryContainer.withValues(alpha: s),
-                        borderRadius: KuberShape.mediumR,
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(_icons[i], size: 20, color: fg),
-                          const SizedBox(width: KuberSpace.md),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  lines[i].$1,
-                                  style: tt.labelLarge!.copyWith(
-                                    color: fg,
-                                    fontWeight: FontWeight.w600,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: KuberSpace.md,
+                          vertical: KuberSpace.sm,
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(_icons[i], size: 20, color: fg),
+                            const SizedBox(width: KuberSpace.md),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    lines[i].$1,
+                                    style: tt.labelLarge!.copyWith(
+                                      color: fg,
+                                      fontWeight: FontWeight.w600,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  lines[i].$2,
-                                  style: tt.bodySmall!.copyWith(color: fg),
-                                ),
-                              ],
+                                  Text(
+                                    lines[i].$2,
+                                    style: tt.bodySmall!.copyWith(color: fg),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),

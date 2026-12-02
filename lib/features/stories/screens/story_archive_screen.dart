@@ -14,6 +14,8 @@ import '../models/story_models.dart';
 import '../providers/story_providers.dart';
 import '../widgets/story_viewer.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class StoryArchiveScreen extends ConsumerStatefulWidget {
   const StoryArchiveScreen({super.key});
@@ -218,81 +220,85 @@ class _ArchiveCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
     final tones = categoryTones(context, StoryPalette.ring[story.color]!);
-    return Material(
-      color: cs.surfaceContainer,
-      shape: RoundedRectangleBorder(
-        borderRadius: KuberShape.cardR,
-        side: BorderSide(color: cs.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: ColoredBox(
-                color: tones.container,
-                child: Stack(
-                  children: [
-                    Center(
-                      child: Icon(
-                        storyIcon(story.icon),
-                        size: 28,
-                        color: tones.fg,
+    return Pressable(
+      kind: PressKind.card,
+      child: Material(
+        color: cs.surfaceContainer,
+        shape: RoundedRectangleBorder(
+          borderRadius: KuberShape.cardR,
+          side: BorderSide(color: cs.outlineVariant),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: KuberInkWell(
+          borderRadius: KuberShape.cardR,
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                child: ColoredBox(
+                  color: tones.container,
+                  child: Stack(
+                    children: [
+                      Center(
+                        child: Icon(
+                          storyIcon(story.icon),
+                          size: 28,
+                          color: tones.fg,
+                        ),
                       ),
-                    ),
-                    if (!story.seen)
-                      Positioned(
-                        top: 8,
-                        right: 8,
-                        child: Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: cs.primary,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: tones.container,
-                              width: 2,
+                      if (!story.seen)
+                        Positioned(
+                          top: 8,
+                          right: 8,
+                          child: Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: cs.primary,
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: tones.container,
+                                width: 2,
+                              ),
                             ),
                           ),
                         ),
+                    ],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _kind(story.type),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: tt.labelSmall!.copyWith(
+                        letterSpacing: 0.8,
+                        color: cs.onSurfaceVariant,
                       ),
+                    ),
+                    Text(
+                      story.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: tt.titleSmall!.copyWith(color: cs.onSurface),
+                    ),
+                    Text(
+                      story.timeLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: tt.bodySmall!.copyWith(color: cs.onSurfaceVariant),
+                    ),
                   ],
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _kind(story.type),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: tt.labelSmall!.copyWith(
-                      letterSpacing: 0.8,
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                  Text(
-                    story.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: tt.titleSmall!.copyWith(color: cs.onSurface),
-                  ),
-                  Text(
-                    story.timeLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: tt.bodySmall!.copyWith(color: cs.onSurfaceVariant),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

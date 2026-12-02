@@ -4,6 +4,7 @@ import 'package:kuber/core/motion/route_styles.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Small "SMS" pill shown next to the merchant name on transactions that were
 /// imported from a bank SMS (Section 09, recommended treatment B). Tapping it
@@ -16,30 +17,36 @@ class SmsBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final pill = Container(
+    final label = Text(
+      'SMS',
+      style: localeFont(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        color: cs.onSecondaryContainer,
+        letterSpacing: 0.5,
+        height: 1.0,
+      ),
+    );
+    return Container(
       height: 20,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      alignment: Alignment.center,
       decoration: BoxDecoration(
         color: cs.secondaryContainer,
         borderRadius: KuberShape.fullR,
       ),
-      child: Text(
-        'SMS',
-        style: localeFont(
-          fontSize: 11,
-          fontWeight: FontWeight.w500,
-          color: cs.onSecondaryContainer,
-          letterSpacing: 0.5,
-          height: 1.0,
-        ),
-      ),
-    );
-    if (onTap == null) return pill;
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: pill,
+      child: onTap == null
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Center(child: label),
+            )
+          : KuberInkWell(
+              material: true,
+              borderRadius: KuberShape.fullR,
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Center(child: label),
+              ),
+            ),
     );
   }
 }

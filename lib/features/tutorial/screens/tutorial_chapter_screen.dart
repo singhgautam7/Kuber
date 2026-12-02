@@ -13,6 +13,8 @@ import '../models/tutorial_chapter.dart';
 import '../models/tutorial_l10n.dart';
 import '../providers/tutorial_provider.dart';
 import '../providers/tutorial_sandbox_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class TutorialChapterScreen extends ConsumerWidget {
   const TutorialChapterScreen({super.key});
@@ -200,9 +202,10 @@ class _ChapterCard extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
+        press: PressKind.card,
         onTap: onTap,
-        borderRadius: BorderRadius.circular(KuberShape.medium),
+        borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
         child: Ink(
           padding: const EdgeInsets.all(KuberSpace.lg),
           decoration: BoxDecoration(

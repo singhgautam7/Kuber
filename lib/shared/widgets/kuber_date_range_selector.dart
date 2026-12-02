@@ -16,6 +16,7 @@ import 'package:intl/intl.dart';
 import '../../core/utils/l10n_ext.dart';
 import 'app_button.dart';
 import 'kuber_app_bar.dart';
+import 'kuber_ink_well.dart';
 
 class KuberDateRangeResult {
   final FilterType type;
@@ -190,7 +191,7 @@ class _KuberDateRangeSelectorState
             color: cs.surfaceContainerHigh,
             borderRadius: KuberShape.cardR,
             clipBehavior: Clip.antiAlias,
-            child: InkWell(
+            child: KuberInkWell(
               onTap: _showManualInput,
               child: Padding(
                 padding: const EdgeInsets.symmetric(

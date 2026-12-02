@@ -31,6 +31,8 @@ import '../widgets/card_list_row.dart';
 import '../widgets/stored_card_visual.dart';
 import 'setup_flow_screen.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// PRO-GATE: free-tier Kuber Cards limit. Free users see and manage the first
 /// [kFreeCardLimit] cards fully; the rest are blurred behind the paywall, and
@@ -523,7 +525,9 @@ class _TappableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return KuberInkWell(
+      material: true,
+      press: PressKind.card,
       onTap: onTap,
       onLongPress: onTap,
       borderRadius: BorderRadius.circular(KuberShape.medium),

@@ -6,6 +6,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../providers/notes_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// Biometric gate for Kuber Notes (screen 1l). Wraps any Notes entry point
 /// (landing or a direct note deep link). Prompts once per app session — the
@@ -118,21 +120,28 @@ class _NotesBiometricGateState extends ConsumerState<NotesBiometricGate> {
                     ),
                   ),
                   const SizedBox(height: 20),
-                  GestureDetector(
-                    onTap: _authenticate,
+                  Pressable(
+                    kind: PressKind.button,
                     child: Container(
-                      height: 44,
-                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         border: Border.all(color: cs.outlineVariant),
                         borderRadius: BorderRadius.circular(KuberShape.medium),
                       ),
-                      child: Text(
-                        'Use PIN instead',
-                        style: localeFont(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: cs.onSurfaceVariant,
+                      child: KuberInkWell(
+                        material: true,
+                        borderRadius: BorderRadius.circular(KuberShape.medium),
+                        onTap: _authenticate,
+                        child: Container(
+                          height: 44,
+                          alignment: Alignment.center,
+                          child: Text(
+                            'Use PIN instead',
+                            style: localeFont(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              color: cs.onSurfaceVariant,
+                            ),
+                          ),
                         ),
                       ),
                     ),

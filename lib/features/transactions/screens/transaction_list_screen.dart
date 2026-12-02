@@ -138,6 +138,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen>
     final viewAsync = ref.watch(historyViewProvider);
     final isSelecting = ref.watch(isSelectionModeProvider);
 
+    // tap-exempt: dismiss
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       behavior: HitTestBehavior.opaque,

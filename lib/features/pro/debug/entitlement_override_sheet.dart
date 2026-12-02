@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -185,7 +186,7 @@ class _OptionTile extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.only(bottom: KuberSpace.sm),
-      child: InkWell(
+      child: KuberInkWell(
         borderRadius: BorderRadius.circular(KuberShape.medium),
         onTap: onTap,
         child: Container(

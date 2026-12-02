@@ -22781,6 +22781,450 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fields Kuber fills in'**
   String get addSetFieldsLabel;
+
+  /// No description provided for @v711ShakeIntensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration intensity'**
+  String get v711ShakeIntensity;
+
+  /// No description provided for @v711ShakeIntensityOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get v711ShakeIntensityOff;
+
+  /// No description provided for @v711ShakeIntensityLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get v711ShakeIntensityLight;
+
+  /// No description provided for @v711ShakeIntensityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get v711ShakeIntensityMedium;
+
+  /// No description provided for @v711ShakeIntensityStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get v711ShakeIntensityStrong;
+
+  /// No description provided for @v711HomeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'+ {count} more →'**
+  String v711HomeMore(int count);
+
+  /// No description provided for @v711WelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get v711WelcomeBack;
+
+  /// No description provided for @v711WelcomeDashLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts and tiles, your way.'**
+  String get v711WelcomeDashLine;
+
+  /// No description provided for @v711ProTakeMeThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Take me there'**
+  String get v711ProTakeMeThere;
+
+  /// No description provided for @v711ProAnalyticsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced Analytics'**
+  String get v711ProAnalyticsName;
+
+  /// No description provided for @v711ProAnalyticsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Go beyond the basic charts. See how your money moves over time and where it is heading.'**
+  String get v711ProAnalyticsDesc;
+
+  /// No description provided for @v711ProAnalyticsP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends across weeks, months and years'**
+  String get v711ProAnalyticsP1;
+
+  /// No description provided for @v711ProAnalyticsP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash flow and forecast views'**
+  String get v711ProAnalyticsP2;
+
+  /// No description provided for @v711ProAnalyticsP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate and financial health score'**
+  String get v711ProAnalyticsP3;
+
+  /// No description provided for @v711ProAnalyticsP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual spending spotted for you'**
+  String get v711ProAnalyticsP4;
+
+  /// No description provided for @v711ProDashboardName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Dashboard'**
+  String get v711ProDashboardName;
+
+  /// No description provided for @v711ProDashboardDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Build your own views of your money. Pick filters and charts once, then save them to reopen any time.'**
+  String get v711ProDashboardDesc;
+
+  /// No description provided for @v711ProDashboardP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by account, category, tag or amount'**
+  String get v711ProDashboardP1;
+
+  /// No description provided for @v711ProDashboardP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the charts you want to see'**
+  String get v711ProDashboardP2;
+
+  /// No description provided for @v711ProDashboardP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Save dashboards and reopen them later'**
+  String get v711ProDashboardP3;
+
+  /// No description provided for @v711ProDashboardP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone'**
+  String get v711ProDashboardP4;
+
+  /// No description provided for @v711ProSmsName.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS Import'**
+  String get v711ProSmsName;
+
+  /// No description provided for @v711ProSmsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn bank messages into transactions. Kuber reads SMS on your phone and nothing leaves it.'**
+  String get v711ProSmsDesc;
+
+  /// No description provided for @v711ProSmsP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds bank and card messages for you'**
+  String get v711ProSmsP1;
+
+  /// No description provided for @v711ProSmsP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Review each one before it is saved'**
+  String get v711ProSmsP2;
+
+  /// No description provided for @v711ProSmsP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a single SMS any time, always free'**
+  String get v711ProSmsP3;
+
+  /// No description provided for @v711ProSmsP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: 5 imports a week. Pro: unlimited'**
+  String get v711ProSmsP4;
+
+  /// No description provided for @v711ProRemindersName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get v711ProRemindersName;
+
+  /// No description provided for @v711ProRemindersDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Never miss a bill, EMI or payment. Kuber nudges you at the time you pick.'**
+  String get v711ProRemindersDesc;
+
+  /// No description provided for @v711ProRemindersP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date and time'**
+  String get v711ProRemindersP1;
+
+  /// No description provided for @v711ProRemindersP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat daily, weekly, monthly or yearly'**
+  String get v711ProRemindersP2;
+
+  /// No description provided for @v711ProRemindersP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts come from your phone, no account'**
+  String get v711ProRemindersP3;
+
+  /// No description provided for @v711ProRemindersP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit or turn off any time'**
+  String get v711ProRemindersP4;
+
+  /// No description provided for @v711ProBackupsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic Backups'**
+  String get v711ProBackupsName;
+
+  /// No description provided for @v711ProBackupsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Kuber save a backup on its own, so your data is safe without you remembering.'**
+  String get v711ProBackupsDesc;
+
+  /// No description provided for @v711ProBackupsP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily, weekly or monthly'**
+  String get v711ProBackupsP1;
+
+  /// No description provided for @v711ProBackupsP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to the folder you choose'**
+  String get v711ProBackupsP2;
+
+  /// No description provided for @v711ProBackupsP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how many recent copies to keep'**
+  String get v711ProBackupsP3;
+
+  /// No description provided for @v711ProBackupsP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual backups stay free for everyone'**
+  String get v711ProBackupsP4;
+
+  /// No description provided for @v711ProThemesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom themes'**
+  String get v711ProThemesName;
+
+  /// No description provided for @v711ProThemesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Kuber look like you. Pick from 17 themes, each in light, dark or pure black.'**
+  String get v711ProThemesDesc;
+
+  /// No description provided for @v711ProThemesP1.
+  ///
+  /// In en, this message translates to:
+  /// **'17 themes to choose from'**
+  String get v711ProThemesP1;
+
+  /// No description provided for @v711ProThemesP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Light, dark and pure black for each'**
+  String get v711ProThemesP2;
+
+  /// No description provided for @v711ProThemesP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview a theme before you apply it'**
+  String get v711ProThemesP3;
+
+  /// No description provided for @v711ProThemesP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuber Signature stays free'**
+  String get v711ProThemesP4;
+
+  /// No description provided for @v711ProNotesName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuber Notes'**
+  String get v711ProNotesName;
+
+  /// No description provided for @v711ProNotesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Jot down expenses and do quick math in the same place.'**
+  String get v711ProNotesDesc;
+
+  /// No description provided for @v711ProNotesP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a sum and see the answer'**
+  String get v711ProNotesP1;
+
+  /// No description provided for @v711ProNotesP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Lists and simple formatting'**
+  String get v711ProNotesP2;
+
+  /// No description provided for @v711ProNotesP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin, search and filter your notes'**
+  String get v711ProNotesP3;
+
+  /// No description provided for @v711ProNotesP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: 2 notes. Pro: unlimited'**
+  String get v711ProNotesP4;
+
+  /// No description provided for @v711ProAskName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Kuber'**
+  String get v711ProAskName;
+
+  /// No description provided for @v711ProAskDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your money in plain words and get answers from your own data.'**
+  String get v711ProAskDesc;
+
+  /// No description provided for @v711ProAskP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask how much you spent on food'**
+  String get v711ProAskP1;
+
+  /// No description provided for @v711ProAskP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a transaction by chatting'**
+  String get v711ProAskP2;
+
+  /// No description provided for @v711ProAskP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from data on your phone'**
+  String get v711ProAskP3;
+
+  /// No description provided for @v711ProAskP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: 5 questions a week. Pro: unlimited'**
+  String get v711ProAskP4;
+
+  /// No description provided for @v711ProCardsName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kuber Cards'**
+  String get v711ProCardsName;
+
+  /// No description provided for @v711ProCardsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your cards in an encrypted vault, locked behind your own PIN.'**
+  String get v711ProCardsDesc;
+
+  /// No description provided for @v711ProCardsP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted and stored only on your phone'**
+  String get v711ProCardsP1;
+
+  /// No description provided for @v711ProCardsP2.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked with your own PIN'**
+  String get v711ProCardsP2;
+
+  /// No description provided for @v711ProCardsP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Every card in one place'**
+  String get v711ProCardsP3;
+
+  /// No description provided for @v711ProCardsP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Free: 2 cards. Pro: unlimited'**
+  String get v711ProCardsP4;
+
+  /// No description provided for @v711ProCoreName.
+  ///
+  /// In en, this message translates to:
+  /// **'Core features'**
+  String get v711ProCoreName;
+
+  /// No description provided for @v711ProCoreDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'The things you use every day are free for everyone, and they stay that way.'**
+  String get v711ProCoreDesc;
+
+  /// No description provided for @v711ProCoreP1.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions, accounts and budgets'**
+  String get v711ProCoreP1;
+
+  /// No description provided for @v711ProCoreP2.
+  ///
+  /// In en, this message translates to:
+  /// **'History, categories and tags'**
+  String get v711ProCoreP2;
+
+  /// No description provided for @v711ProCoreP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic analytics, export and manual backup'**
+  String get v711ProCoreP3;
+
+  /// No description provided for @v711ProCoreP4.
+  ///
+  /// In en, this message translates to:
+  /// **'Home screen widgets and app lock'**
+  String get v711ProCoreP4;
+
+  /// No description provided for @v711SearchBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get v711SearchBack;
+
+  /// No description provided for @v711SearchSavedCalcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved calculations'**
+  String get v711SearchSavedCalcs;
+
+  /// No description provided for @v711SearchBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill splits'**
+  String get v711SearchBills;
+
+  /// No description provided for @v711SearchNoteText.
+  ///
+  /// In en, this message translates to:
+  /// **'Note text'**
+  String get v711SearchNoteText;
+
+  /// No description provided for @v711HistoryCancelSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel search'**
+  String get v711HistoryCancelSearch;
 }
 
 class _AppLocalizationsDelegate

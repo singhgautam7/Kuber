@@ -60,6 +60,7 @@ class MotionBoot {
   final AddTxnPrefs addTxn;
   final bool voiceAddBadgeSeen;
   final bool shakeToAdd;
+  final ShakeVibration shakeVibration;
   const MotionBoot({
     this.pref = MotionPreference.auto,
     this.device = DeviceClass.unknown,
@@ -68,6 +69,7 @@ class MotionBoot {
     this.addTxn = const AddTxnPrefs(),
     this.voiceAddBadgeSeen = false,
     this.shakeToAdd = false,
+    this.shakeVibration = ShakeVibration.medium,
   });
 
   factory MotionBoot.fromPrefs(SharedPreferences p) => MotionBoot(
@@ -79,6 +81,9 @@ class MotionBoot {
         addTxn: AddTxnPrefs.fromPrefs(p),
         voiceAddBadgeSeen: p.getBool(PrefsKeys.voiceAddBadgeSeen) ?? false,
         shakeToAdd: p.getBool(PrefsKeys.shakeToAdd) ?? false,
+        shakeVibration: ShakeVibration.values[
+            (p.getInt(PrefsKeys.shakeVibration) ?? ShakeVibration.medium.index)
+                .clamp(0, ShakeVibration.values.length - 1)],
       );
 }
 

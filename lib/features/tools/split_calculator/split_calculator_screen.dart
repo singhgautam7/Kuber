@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/info_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/motion/pressable.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../../../core/utils/formatters.dart';
 import '../widgets/calculator_support.dart' show parseAmount;
@@ -335,7 +337,12 @@ class _SplitCalculatorScreenState extends ConsumerState<SplitCalculatorScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: KuberSpace.sm),
-                                    GestureDetector(
+                                    KuberInkWell(
+                                      material: true,
+                                      borderRadius: BorderRadius.circular(
+                                        KuberShape.largeIncreased,
+                                      ),
+                                      press: PressKind.chip,
                                       onTap: () {
                                         if (person.name.isEmpty) {
                                           ScaffoldMessenger.of(
@@ -441,14 +448,10 @@ class _SplitTypeChips extends StatelessWidget {
       children: types.map((entry) {
         final (type, label) = entry;
         final isSelected = selected == type;
-        return GestureDetector(
-          onTap: () => onChanged(type),
+        return Pressable(
+          kind: PressKind.chip,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(
-              horizontal: KuberSpace.md,
-              vertical: KuberSpace.xs + 2,
-            ),
             decoration: BoxDecoration(
               color: isSelected ? cs.primary : cs.surfaceContainerHigh,
               borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
@@ -456,12 +459,23 @@ class _SplitTypeChips extends StatelessWidget {
                 color: isSelected ? cs.primary : cs.outlineVariant,
               ),
             ),
-            child: Text(
-              label,
-              style: localeFont(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: isSelected ? cs.onPrimary : cs.onSurface,
+            child: KuberInkWell(
+              material: true,
+              borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+              onTap: () => onChanged(type),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: KuberSpace.md,
+                  vertical: KuberSpace.xs + 2,
+                ),
+                child: Text(
+                  label,
+                  style: localeFont(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: isSelected ? cs.onPrimary : cs.onSurface,
+                  ),
+                ),
               ),
             ),
           ),
@@ -624,7 +638,10 @@ class _PersonRowState extends ConsumerState<_PersonRow> {
             ),
           ),
         const SizedBox(width: KuberSpace.sm),
-        GestureDetector(
+        KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(KuberShape.full),
+          press: PressKind.iconButton,
           onTap: widget.canRemove ? widget.onRemove : null,
           child: Icon(
             Icons.close_rounded,

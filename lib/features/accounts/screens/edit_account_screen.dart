@@ -46,6 +46,7 @@ import '../../../shared/widgets/icon_color_picker_sheet.dart';
 import '../../../shared/widgets/app_icon_button.dart';
 import '../../../shared/widgets/kuber_chips.dart';
 import '../../../shared/widgets/kuber_list.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../settings/providers/settings_provider.dart'
     show currencyProvider, formatterProvider, settingsProvider, NumberSystem;
 import '../../transactions/providers/transaction_provider.dart';
@@ -444,8 +445,8 @@ class _EditAccountScreenState extends ConsumerState<EditAccountScreen> {
                 padding: const EdgeInsets.only(bottom: 8),
                 child: Material(
                   color: Colors.transparent,
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(KuberShape.medium),
+                  child: KuberInkWell(
+                    borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
                     onTap: () => Navigator.pop(ctx, acc),
                     child: Ink(
                       padding: const EdgeInsets.symmetric(
@@ -526,6 +527,7 @@ class _EditAccountScreenState extends ConsumerState<EditAccountScreen> {
             ),
           ],
         ),
+        // tap-exempt: dismiss
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           behavior: HitTestBehavior.opaque,

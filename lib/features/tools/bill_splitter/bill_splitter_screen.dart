@@ -19,6 +19,8 @@ import 'providers/bills_provider.dart';
 import 'view_bill_sheet.dart';
 import 'widgets/bs_avatar.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class BillSplitterScreen extends ConsumerWidget {
   const BillSplitterScreen({super.key});
@@ -241,178 +243,183 @@ class _BillRow extends StatelessWidget {
 
     final formatter = AppFormatter.current;
 
-    return GestureDetector(
-      onTap: onTap,
+    return Pressable(
+      kind: PressKind.card,
       child: Container(
         decoration: ShapeDecoration(
           color: cs.surfaceContainer,
           shape: bsSquircle(14, side: BorderSide(color: cs.outlineVariant)),
         ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Top row: icon tile + name + amount
-              Row(
-                children: [
-                  // 42×42 squircle icon tile
-                  Container(
-                    width: 42,
-                    height: 42,
-                    decoration: ShapeDecoration(
-                      color: cs.surfaceContainerHigh,
-                      shape: bsSquircle(
-                        12,
-                        side: BorderSide(color: cs.outlineVariant),
+        child: KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Top row: icon tile + name + amount
+                Row(
+                  children: [
+                    // 42×42 squircle icon tile
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: ShapeDecoration(
+                        color: cs.surfaceContainerHigh,
+                        shape: bsSquircle(
+                          12,
+                          side: BorderSide(color: cs.outlineVariant),
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.receipt_long_rounded,
+                        color: isArchived ? cs.onSurfaceVariant : cs.primary,
+                        size: 18,
                       ),
                     ),
-                    alignment: Alignment.center,
-                    child: Icon(
-                      Icons.receipt_long_rounded,
-                      color: isArchived ? cs.onSurfaceVariant : cs.primary,
-                      size: 18,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          bill.name,
-                          style: localeFont(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.1,
-                            color: cs.onSurface,
+                    const SizedBox(width: 12),
+    
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            bill.name,
+                            style: localeFont(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.1,
+                              color: cs.onSurface,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          'Paid by ${bill.paidByPersonName} · ${bill.participants.length} people · ${DateFormat('d MMM').format(bill.createdAt)}',
-                          style: localeFont(
-                            fontSize: 11,
-                            color: cs.onSurfaceVariant,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  const SizedBox(width: 8),
-                  Text(
-                    formattedAmount,
-                    style: localeFont(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: -0.3,
-                      color: cs.onSurface,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
-              ),
-
-              // Bottom strip: avatar stack + split badge + your share
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Container(
-                  padding: const EdgeInsets.only(top: 10),
-                  decoration: BoxDecoration(
-                    border: Border(
-                      top: BorderSide(color: cs.outlineVariant, width: 1),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      // Avatar stack
-                      _AvatarStack(
-                        names: bill.participants
-                            .map((p) => p.personName)
-                            .toList(),
-                        isMuted: isArchived,
-                      ),
-                      const SizedBox(width: 4),
-
-                      // Split type badge
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
-                        ),
-                        decoration: BoxDecoration(
-                          color: cs.surfaceContainerHigh,
-                          borderRadius: BorderRadius.circular(
-                            KuberShape.medium,
-                          ),
-                          border: Border.all(color: cs.outlineVariant),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              _splitIcon(bill.splitType),
-                              size: 10,
+                          const SizedBox(height: 3),
+                          Text(
+                            'Paid by ${bill.paidByPersonName} · ${bill.participants.length} people · ${DateFormat('d MMM').format(bill.createdAt)}',
+                            style: localeFont(
+                              fontSize: 11,
                               color: cs.onSurfaceVariant,
                             ),
-                            const SizedBox(width: 4),
-                            Text(
-                              _splitLabel(bill.splitType),
-                              style: localeFont(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.6,
-                                color: cs.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
-
-                      const Spacer(),
-
-                      // Your share
-                      if (youInBill) ...[
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Text(
-                              statusLabel,
-                              style: localeFont(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 0.8,
+                    ),
+    
+                    const SizedBox(width: 8),
+                    Text(
+                      formattedAmount,
+                      style: localeFont(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.3,
+                        color: cs.onSurface,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ),
+    
+                // Bottom strip: avatar stack + split badge + your share
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Container(
+                    padding: const EdgeInsets.only(top: 10),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(color: cs.outlineVariant, width: 1),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        // Avatar stack
+                        _AvatarStack(
+                          names: bill.participants
+                              .map((p) => p.personName)
+                              .toList(),
+                          isMuted: isArchived,
+                        ),
+                        const SizedBox(width: 4),
+    
+                        // Split type badge
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 6,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: cs.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(
+                              KuberShape.medium,
+                            ),
+                            border: Border.all(color: cs.outlineVariant),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                _splitIcon(bill.splitType),
+                                size: 10,
                                 color: cs.onSurfaceVariant,
                               ),
-                            ),
-                            Text(
-                              _signedShare(status, formatter, yourShare),
-                              style: localeFont(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: -0.2,
-                                color: statusColor,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
+                              const SizedBox(width: 4),
+                              Text(
+                                _splitLabel(bill.splitType),
+                                style: localeFont(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 0.6,
+                                  color: cs.onSurfaceVariant,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
+    
+                        const Spacer(),
+    
+                        // Your share
+                        if (youInBill) ...[
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                statusLabel,
+                                style: localeFont(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 0.8,
+                                  color: cs.onSurfaceVariant,
+                                ),
+                              ),
+                              Text(
+                                _signedShare(status, formatter, yourShare),
+                                style: localeFont(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: -0.2,
+                                  color: statusColor,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

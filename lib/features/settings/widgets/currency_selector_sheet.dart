@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:kuber/core/utils/locale_font.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
@@ -84,59 +85,30 @@ class _CurrencyPickerSheetState extends State<_CurrencyPickerSheet> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
 
+    // Suggested block, then the full list, as one lazily built list: only
+    // the rows on screen are built (was all ~156 ListTiles on open and on
+    // every keystroke, during the sheet's open animation). Bounded height
+    // like the icon picker; the search is pinned so it never scrolls away.
+    final lead = _searchCtrl.text.trim().isEmpty
+        ? [
+            _header(context, context.l10n.currencySuggested),
+            for (final c in _suggested) _row(context, c),
+            _header(context, context.l10n.currencyAll),
+          ]
+        : const <Widget>[];
     return KuberBottomSheet(
       title: context.l10n.selectCurrency,
+      pinned: KuberSearchPill(
+        controller: _searchCtrl,
+        hint: context.l10n.currencySearchHint,
+        autofocus: false,
+        onChanged: _onSearch,
+      ),
       // ListTile ink needs a Material between it and the sheet's background.
       child: Material(
         type: MaterialType.transparency,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              controller: _searchCtrl,
-              onChanged: _onSearch,
-              style: localeFont(fontSize: 14, color: cs.onSurface),
-              decoration: InputDecoration(
-                hintText: context.l10n.currencySearchHint,
-                hintStyle: localeFont(fontSize: 14, color: cs.onSurfaceVariant),
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  size: 20,
-                  color: cs.onSurfaceVariant,
-                ),
-                suffixIcon: _searchCtrl.text.isNotEmpty
-                    ? IconButton(
-                        icon: Icon(
-                          Icons.close_rounded,
-                          size: 18,
-                          color: cs.onSurfaceVariant,
-                        ),
-                        onPressed: () {
-                          _searchCtrl.clear();
-                          _onSearch('');
-                        },
-                      )
-                    : null,
-                filled: true,
-                fillColor: cs.surfaceContainerHigh,
-                contentPadding: const EdgeInsets.symmetric(vertical: 0),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(KuberShape.large),
-                  borderSide: BorderSide(color: cs.outlineVariant),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(KuberShape.large),
-                  borderSide: BorderSide(color: cs.outlineVariant),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(KuberShape.large),
-                  borderSide: BorderSide(color: cs.outlineVariant),
-                ),
-              ),
-            ),
-            const SizedBox(height: KuberSpace.sm),
-            if (_filtered.isEmpty)
-              Padding(
+        child: _filtered.isEmpty
+            ? Padding(
                 padding: const EdgeInsets.symmetric(vertical: KuberSpace.xl),
                 child: Center(
                   child: Text(
@@ -145,21 +117,16 @@ class _CurrencyPickerSheetState extends State<_CurrencyPickerSheet> {
                   ),
                 ),
               )
-            else ...[
-              if (_searchCtrl.text.trim().isEmpty) ...[
-                _header(context, context.l10n.currencySuggested),
-                for (final c in _suggested) _row(context, c),
-                _header(context, context.l10n.currencyAll),
-              ],
-              ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: _filtered.length,
-                itemBuilder: (ctx, i) => _row(ctx, _filtered[i]),
+            : SizedBox(
+                height: MediaQuery.sizeOf(context).height * 0.6,
+                child: ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: lead.length + _filtered.length,
+                  itemBuilder: (ctx, i) => i < lead.length
+                      ? lead[i]
+                      : _row(ctx, _filtered[i - lead.length]),
+                ),
               ),
-            ],
-          ],
-        ),
       ),
     );
   }

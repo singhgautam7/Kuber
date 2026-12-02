@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import '../../../shared/widgets/app_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -124,7 +125,7 @@ class _SupportTierCard extends ConsumerWidget {
         side: BorderSide(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: () {
           // Close the picker first, then launch the Play consumable flow; the
           // thank-you sheet is shown by PurchaseService on success.

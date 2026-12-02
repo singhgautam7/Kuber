@@ -17,6 +17,7 @@ import '../../../shared/widgets/category_icon.dart';
 import '../../../shared/widgets/kuber_path.dart';
 import '../../../shared/widgets/info_table.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/sheet_button_section.dart';
 import '../../history/providers/history_filter_provider.dart';
 import '../../../shared/widgets/app_button.dart';
@@ -236,12 +237,12 @@ class AccountDetailSheet extends ConsumerWidget {
       padding: const EdgeInsets.only(top: 12),
       child: Material(
         color: Colors.transparent,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: () {
             Navigator.pop(context);
             context.push('/cards');
           },
-          borderRadius: BorderRadius.circular(KuberShape.medium),
+          borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
           child: Ink(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(

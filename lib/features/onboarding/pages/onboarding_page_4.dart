@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kuber/l10n/app_localizations.dart';
 
+import '../../../core/motion/theme_ripple.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_data.dart';
 import '../../../core/utils/formatters.dart';
@@ -40,6 +41,7 @@ class OnboardingPageFour extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    var themeDown = Offset.zero; // last pointer-down, the ripple origin
     final cs = Theme.of(context).colorScheme;
     final localizations = AppLocalizations.of(context);
 
@@ -141,7 +143,10 @@ class OnboardingPageFour extends ConsumerWidget {
                   const SizedBox(height: KuberSpace.xl),
                   _SectionLabel(themeLabel),
                   const SizedBox(height: KuberSpace.sectionHeaderGap),
-                  KuberSegmentedControl<ThemeMode>(
+                  // Same reveal as Settings > Theme: ripple from the tap.
+                  Listener(
+                    onPointerDown: (e) => themeDown = e.position,
+                    child: KuberSegmentedControl<ThemeMode>(
                     values: const [
                       ThemeMode.light,
                       ThemeMode.dark,
@@ -153,10 +158,11 @@ class OnboardingPageFour extends ConsumerWidget {
                       sentenceCase(themeSystem),
                     ],
                     selected: selectedTheme,
-                    onSelected: (mode) {
+                    onSelected: (mode) => ThemeRipple.of(context).run(themeDown, () {
                       onThemeChanged(mode);
-                      ref.read(settingsProvider.notifier).setThemeMode(mode);
-                    },
+                      return ref.read(settingsProvider.notifier).setThemeMode(mode);
+                    }),
+                  ),
                   ),
                 ],
               ),

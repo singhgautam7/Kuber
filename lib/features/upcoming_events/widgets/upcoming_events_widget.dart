@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../shared/widgets/kuber_home_widget_title.dart';
@@ -35,16 +36,15 @@ class UpcomingEventsWidget extends ConsumerWidget {
     final moreCount = events.length - visible.length;
 
     final theme = Theme.of(context);
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         KuberHomeWidgetTitle(
-          title: 'Upcoming Events',
-          trailing: Text(
-            'Next 30 days',
-            style: theme.textTheme.bodySmall!.copyWith(
-              color: cs.onSurfaceVariant,
-            ),
+          title: l.ueTitle,
+          trailing: KuberSectionAction(
+            label: l.wdgViewAll,
+            onTap: () => context.push('/more/upcoming-events'),
           ),
         ),
         if (events.isEmpty)
@@ -58,7 +58,7 @@ class UpcomingEventsWidget extends ConsumerWidget {
                 ),
                 const SizedBox(height: KuberSpace.sm),
                 Text(
-                  'No upcoming events in the next 30 days',
+                  l.ueEmptyList(30),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium!.copyWith(
                     color: cs.onSurfaceVariant,
@@ -73,13 +73,13 @@ class UpcomingEventsWidget extends ConsumerWidget {
             children: [
               for (final e in visible) UpcomingEventRow(event: e),
               if (moreCount > 0)
-                InkWell(
+                KuberInkWell.row(
                   onTap: () => context.push('/more/upcoming-events'),
                   child: SizedBox(
                     height: 48,
                     child: Center(
                       child: Text(
-                        '+ $moreCount more →',
+                        l.v711HomeMore(moreCount),
                         style: theme.textTheme.labelLarge!.copyWith(
                           color: cs.primary,
                         ),

@@ -48,7 +48,7 @@
     <string name="wdg_sms_bank">Bank SMS</string>
     <string name="wdg_sms_caught_up">All caught up</string>
     <string name="wdg_sms_none">No new bank SMS</string>
-    <string name="wdg_events_title">Next 30 days</string>
+    <string name="wdg_events_title">View all</string>
     <string name="wdg_events_short">Due</string>
     <string name="wdg_more">+{n} more</string>
     <string name="wdg_events_empty">Nothing due in the next 30 days</string>

@@ -26,6 +26,7 @@ import '../../core/utils/formatters.dart' show CurrencyInputFormatter;
 
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
+import 'kuber_ink_well.dart';
 
 /// Scroll padding for a text field: a focused field is revealed 8 dp below
 /// the floating header, never under it (0 inset outside a KuberHeaderPage).
@@ -395,7 +396,7 @@ class KuberPickerRow extends StatelessWidget {
         side: BorderSide(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: () {
           FocusScope.of(context).unfocus();
           onTap();
@@ -530,7 +531,7 @@ class KuberSwitchRow extends StatelessWidget {
       child: Pressable(
         kind: PressKind.card,
         enabled: enabled,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: enabled ? () => toggle(!value) : null,
           borderRadius: KuberShape.cardR,
           child: rowBody,
@@ -644,7 +645,7 @@ class KuberChipGrid<T> extends StatelessWidget {
           kind: PressKind.card,
           child: Material(
           color: Colors.transparent,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: () {
               if (!isSelected) KuberHaptics.tick();
               onChanged(opt.value);
@@ -729,12 +730,12 @@ class KuberDayGrid extends StatelessWidget {
           kind: PressKind.card,
           child: Material(
           color: Colors.transparent,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: () {
               if (!isSelected) KuberHaptics.tick();
               onChanged(day);
             },
-            customBorder: const CircleBorder(),
+            borderRadius: KuberShape.fullR,
             child: Ink(
               decoration: BoxDecoration(
                 color: isSelected ? cs.primary : Colors.transparent,
@@ -1348,7 +1349,7 @@ class KuberSelectCard extends StatelessWidget {
             width: selected ? 2 : 1),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: () {
           if (!selected) KuberHaptics.tick();
           onTap();
@@ -1493,6 +1494,7 @@ class KuberFormScaffold extends StatelessWidget {
       ],
     );
     if (dismissKeyboardOnTap) {
+      // tap-exempt: dismiss
       content = GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,

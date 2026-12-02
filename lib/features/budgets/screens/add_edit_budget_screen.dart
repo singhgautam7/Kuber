@@ -288,6 +288,7 @@ class _AddEditBudgetScreenState extends ConsumerState<AddEditBudgetScreen> {
       sheetAnimationStyle: kuberSheetStyle(context),
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (context) => CategoryPickerSheet(
         selectedCategoryId: _selectedCategory?.id,

@@ -9,6 +9,7 @@ import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../data/add_action_catalog.dart';
 import 'voice_add_tile.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Opens the FAB long-press "Add new" sheet. The three core actions
 /// (expense/income/transfer) always lead, the customizable tail comes from
@@ -117,13 +118,15 @@ class _AddActionRow extends StatelessWidget {
     // tint).
     final bg = cs.secondaryContainer;
     final fg = cs.onSecondaryContainer;
-    return GestureDetector(
+    return KuberInkWell(
+      material: true,
+      borderRadius: KuberShape.largeR,
+      press: PressKind.card,
       onTap: onTap,
-      behavior: HitTestBehavior.opaque,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
+          Ink(
             width: 56,
             height: 56,
             decoration: BoxDecoration(

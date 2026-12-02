@@ -3,6 +3,8 @@ import 'package:kuber/core/theme/app_theme.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 
 import '../../../core/utils/locale_font.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// Samsung-Notes-style bottom toolbar for the note editor (screen 1d):
 /// Undo | Redo | Bold | Bullet list | Checkbox list | Dismiss keyboard.
@@ -159,8 +161,9 @@ class _ToolbarButton extends StatelessWidget {
         : active
         ? cs.primary
         : cs.onSurfaceVariant;
-    return InkWell(
+    return KuberInkWell(
       borderRadius: BorderRadius.circular(KuberShape.medium),
+      press: PressKind.iconButton,
       onTap: enabled ? onTap : null,
       child: Padding(
         padding: const EdgeInsets.all(8),
@@ -184,8 +187,9 @@ class _ToolbarTextButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return InkWell(
+    return KuberInkWell(
       borderRadius: BorderRadius.circular(KuberShape.medium),
+      press: PressKind.button,
       onTap: onTap,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

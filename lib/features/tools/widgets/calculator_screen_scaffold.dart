@@ -91,6 +91,7 @@ class ToolScreenScaffold extends ConsumerWidget {
           infoConfig: infoConfig,
           overflowConfig: mergedOverflow,
         ),
+        // tap-exempt: dismiss
         body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.translucent,

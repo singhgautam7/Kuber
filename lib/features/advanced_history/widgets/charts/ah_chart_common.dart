@@ -132,6 +132,7 @@ class _ChartTooltip extends StatelessWidget {
                       fontFeatures: kAhTabular)),
             ),
           if (onView != null)
+            // tap-exempt: text link
             GestureDetector(
               key: const ValueKey('ah-chart-view'),
               behavior: HitTestBehavior.opaque,

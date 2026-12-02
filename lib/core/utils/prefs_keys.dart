@@ -205,4 +205,5 @@ class PrefsKeys {
   static const voiceAddBadgeSeen = 'kuber_voice_add_badge_seen';
   // Shake to add transaction (Android, default off). Read once at boot.
   static const shakeToAdd = 'kuber_shake_to_add';
+  static const shakeVibration = 'kuber_shake_vibration';
 }

@@ -6,6 +6,8 @@
          (flutter_local_notifications boot receiver below). -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+    <!-- Shake to add vibration (normal permission, no prompt). -->
+    <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- Read-only access to the SMS inbox, used solely to detect bank
          transaction messages for the Import from SMS feature. Read-only;
          nothing is stored or transmitted without the user's approval. -->

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -83,7 +84,7 @@ class PremiumHomeButton extends ConsumerWidget {
         color: bg,
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           // Always the Pro page, trial or not (the checklist sheet opens from
           // "Explore Pro features" there). Guarded by premium_home_button_test.
           onTap: () => context.push('/pro'),

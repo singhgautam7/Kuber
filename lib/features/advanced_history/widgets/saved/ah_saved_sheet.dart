@@ -17,6 +17,7 @@ import '../../providers/ah_providers.dart';
 import '../common/ah_common.dart';
 import 'ah_save_sheet.dart';
 import 'ah_saved_state.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 /// Applies a saved view (restores the whole page) and marks it used.
 void ahApplySaved(WidgetRef ref, SavedFilter f) {
@@ -105,7 +106,7 @@ class AhSavedSheet extends ConsumerWidget {
                     borderRadius: KuberShape.mediumR,
                     side: BorderSide(color: cs.outlineVariant),
                   ),
-                  child: InkWell(
+                  child: KuberInkWell(
                     borderRadius: KuberShape.mediumR,
                     onTap: () {
                       Navigator.of(context, rootNavigator: true).pop();

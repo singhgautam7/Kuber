@@ -18,6 +18,7 @@ import '../../../shared/widgets/timed_snackbar.dart';
 import '../providers/data_provider.dart';
 import 'settings_widgets.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 // ---------------------------------------------------------------------------
 // Show helper
@@ -95,19 +96,20 @@ class _DataImportBottomSheetState extends ConsumerState<DataImportBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
+              Material(
+                color: cs.surfaceContainerHigh,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Icon(
                     Icons.close,
                     size: 18,
                     color: cs.onSurfaceVariant,
+                  ),
                   ),
                 ),
               ),
@@ -381,23 +383,26 @@ class _DataImportBottomSheetState extends ConsumerState<DataImportBottomSheet> {
                         height: 20,
                         child: KuberShapeLoader(size: 20, color: cs.primary),
                       )
-                    : GestureDetector(
-                        onTap: _downloadTemplate,
-                        child: Container(
-                          padding: const EdgeInsets.all(KuberSpace.sm),
-                          decoration: BoxDecoration(
-                            color: cs.secondaryContainer.withValues(alpha: 0.3),
-                            borderRadius: BorderRadius.circular(
-                              KuberShape.largeIncreased,
-                            ),
-                            border: Border.all(
-                              color: cs.primary.withValues(alpha: 0.2),
-                            ),
+                    : Material(
+                        color: cs.secondaryContainer.withValues(alpha: 0.3),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(
+                            KuberShape.largeIncreased,
                           ),
-                          child: Icon(
-                            Icons.download_rounded,
-                            size: 20,
-                            color: cs.primary,
+                          side: BorderSide(
+                            color: cs.primary.withValues(alpha: 0.2),
+                          ),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: KuberInkWell(
+                          onTap: _downloadTemplate,
+                          child: Padding(
+                            padding: const EdgeInsets.all(KuberSpace.sm),
+                            child: Icon(
+                              Icons.download_rounded,
+                              size: 20,
+                              color: cs.primary,
+                            ),
                           ),
                         ),
                       ),

@@ -221,7 +221,9 @@ class NotebookPage extends ConsumerWidget {
           const SizedBox(height: KuberSpace.xs),
           for (final r in rows)
             Padding(
-              padding: const EdgeInsets.only(bottom: KuberSpace.sm),
+              // No gap under the last card: the frame is a fixed 324 dp box.
+              padding: EdgeInsets.only(
+                  bottom: identical(r, rows.last) ? 0 : KuberSpace.sm),
               child: Container(
                 decoration: BoxDecoration(
                   color: cs.surfaceContainer,

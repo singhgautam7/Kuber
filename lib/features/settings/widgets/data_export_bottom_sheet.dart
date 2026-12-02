@@ -19,6 +19,7 @@ import '../../../shared/widgets/timed_snackbar.dart';
 import '../providers/data_provider.dart';
 import 'settings_widgets.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 // ---------------------------------------------------------------------------
 // Show helper
@@ -110,19 +111,20 @@ class _DataExportBottomSheetState extends ConsumerState<DataExportBottomSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              GestureDetector(
-                onTap: () => Navigator.pop(context),
-                child: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: cs.surfaceContainerHigh,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
+              Material(
+                color: cs.surfaceContainerHigh,
+                shape: const CircleBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  onTap: () => Navigator.pop(context),
+                  child: SizedBox(
+                    width: 36,
+                    height: 36,
+                    child: Icon(
                     Icons.close,
                     size: 18,
                     color: cs.onSurfaceVariant,
+                  ),
                   ),
                 ),
               ),

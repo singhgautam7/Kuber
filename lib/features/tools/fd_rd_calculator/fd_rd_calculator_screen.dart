@@ -17,6 +17,8 @@ import '../widgets/calculator_screen_scaffold.dart';
 import '../widgets/calculator_support.dart';
 import '../widgets/calculator_widgets.dart';
 import '../widgets/tool_accents.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class FdRdCalculatorScreen extends ConsumerStatefulWidget {
   final int? savedId;
@@ -340,11 +342,9 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(KuberShape.medium),
+    return Pressable(
+      kind: PressKind.chip,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         decoration: BoxDecoration(
           color: selected
               ? cs.primary.withValues(alpha: 0.12)
@@ -352,12 +352,20 @@ class _Chip extends StatelessWidget {
           borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
           border: Border.all(color: selected ? cs.primary : cs.outlineVariant),
         ),
-        child: Text(
-          label,
-          style: localeFont(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: selected ? cs.primary : cs.onSurfaceVariant,
+        child: KuberInkWell(
+          material: true,
+          borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+            child: Text(
+              label,
+              style: localeFont(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: selected ? cs.primary : cs.onSurfaceVariant,
+              ),
+            ),
           ),
         ),
       ),

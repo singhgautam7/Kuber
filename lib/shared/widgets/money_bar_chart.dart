@@ -12,6 +12,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/motion/motion.dart';
 import '../../features/settings/providers/settings_provider.dart';
 import 'chart_motion.dart';
+import 'kuber_bar_style.dart';
 
 class MoneyBar {
   final String label;
@@ -120,7 +121,7 @@ class MoneyBarChart extends ConsumerWidget {
                     width: width,
                     rodStackItems: stack,
                     color: colors.first.withValues(alpha: alpha),
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(4)),
+                    borderRadius: KuberBarStyle.rod(width),
                   );
                 }(),
               ]),

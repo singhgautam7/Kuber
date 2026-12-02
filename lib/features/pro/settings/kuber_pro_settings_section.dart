@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -37,9 +38,8 @@ class KuberProCard extends StatelessWidget {
       color: cs.primaryContainer,
       borderRadius: KuberShape.cardR,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
-        overlayColor: kuberPressedLayer(cs),
         child: Padding(
           padding: const EdgeInsets.all(KuberSpace.lg),
           child: Row(

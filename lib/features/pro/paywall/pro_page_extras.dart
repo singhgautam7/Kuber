@@ -5,6 +5,7 @@ import '../../../core/database/isar_service.dart';
 import '../../../core/models/info_config.dart';
 import '../../../shared/widgets/kuber_comparison_table.dart';
 import '../data/user_entitlement.dart';
+import 'pro_feature.dart';
 import 'pro_state.dart';
 
 /// True when the current device previously held a real Pro entitlement that has
@@ -75,36 +76,42 @@ const kAboutProInfoConfig = KuberInfoConfig(
 const kProComparisonRows = <ComparisonEntry>[
   ComparisonGroup('Advanced features'),
   ComparisonRow(
+    id: ProFeatureKey.analytics,
     icon: Icons.insert_chart_outlined_rounded,
     feature: 'Advanced Analytics',
     free: 'Basic charts',
     pro: 'Full trends + filters',
   ),
   ComparisonRow(
+    id: ProFeatureKey.dashboard,
     icon: Icons.dashboard_customize_outlined,
     feature: 'Custom Dashboard',
     free: 'Not included',
     pro: 'Filters, charts, saved',
   ),
   ComparisonRow(
+    id: ProFeatureKey.sms,
     icon: Icons.sms_outlined,
     feature: 'SMS Import',
     free: '5 per week',
     pro: 'Unlimited',
   ),
   ComparisonRow(
+    id: ProFeatureKey.reminders,
     icon: Icons.notifications_active_outlined,
     feature: 'Reminders',
     free: 'Not included',
     pro: 'Included',
   ),
   ComparisonRow(
+    id: ProFeatureKey.backups,
     icon: Icons.backup_outlined,
     feature: 'Automatic Backups',
     free: 'Manual only',
     pro: 'Automatic',
   ),
   ComparisonRow(
+    id: ProFeatureKey.themes,
     icon: Icons.palette_outlined,
     feature: 'Custom themes',
     free: 'Signature only',
@@ -112,18 +119,21 @@ const kProComparisonRows = <ComparisonEntry>[
   ),
   ComparisonGroup('Usage limits'),
   ComparisonRow(
+    id: ProFeatureKey.notes,
     icon: Icons.sticky_note_2_outlined,
     feature: 'Kuber Notes',
     free: '2 notes',
     pro: 'Unlimited',
   ),
   ComparisonRow(
+    id: ProFeatureKey.ask,
     icon: Icons.auto_awesome_rounded,
     feature: 'Ask Kuber',
     free: '5 per week',
     pro: 'Unlimited',
   ),
   ComparisonRow(
+    id: ProFeatureKey.cards,
     icon: Icons.credit_card_rounded,
     feature: 'Kuber Cards',
     free: '2 cards',
@@ -131,6 +141,7 @@ const kProComparisonRows = <ComparisonEntry>[
   ),
   ComparisonGroup('Always free for everyone'),
   ComparisonRow(
+    id: ProFeatureKey.core,
     icon: Icons.favorite_border_rounded,
     feature: 'Core features',
     free: 'All included',

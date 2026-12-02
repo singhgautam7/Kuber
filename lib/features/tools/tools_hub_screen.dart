@@ -70,6 +70,7 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
                     onChanged: (v) => setState(() => _query = v),
                   ),
                 ),
+        // tap-exempt: dismiss
         body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.translucent,

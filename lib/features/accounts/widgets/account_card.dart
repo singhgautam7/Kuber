@@ -6,7 +6,6 @@
 
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
-import '../../../core/motion/motion.dart';
 import '../../../shared/widgets/animated_amount.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -139,8 +138,7 @@ class AccountCard extends ConsumerWidget {
       ),
     );
 
-    return KuberInkWell(
-      press: PressKind.card,
+    return KuberInkWell.row(
       onTap: onTap,
       child: account.isDisabled ? Opacity(opacity: 0.38, child: row) : row,
     );

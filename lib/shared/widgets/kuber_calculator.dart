@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/settings/providers/settings_provider.dart'
     show formatterProvider, currencyProvider;
+import 'kuber_ink_well.dart';
 
 class KuberCalculator extends ConsumerStatefulWidget {
   final double initialValue;
@@ -542,7 +543,7 @@ class _KuberCalculatorState extends ConsumerState<KuberCalculator> {
       color: cs.primary,
       shape: const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: _onConfirm,
         child: Container(
           height: 56,

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
 import 'kuber_menu.dart';
+import 'kuber_ink_well.dart';
 
 /// M3 chip (components/controls.md): h32, radius 8. Unselected = 1dp
 /// outlineVariant; selected = secondaryContainer (+ an 18 check unless
@@ -141,9 +142,9 @@ class KuberChip extends StatelessWidget {
               ],
               if (onDeleted != null) ...[
                 const SizedBox(width: 8),
-                GestureDetector(
+                KuberInkWell(
                   onTap: onDeleted,
-                  behavior: HitTestBehavior.opaque,
+                  borderRadius: KuberShape.fullR,
                   child: Icon(Icons.close_rounded, size: 18, color: fg),
                 ),
               ],
@@ -177,14 +178,14 @@ class KuberChip extends StatelessWidget {
             animationDuration: Duration.zero,
             shape: _chipShape(sq, cs.outlineVariant, selected),
             clipBehavior: Clip.antiAlias,
-            child: InkWell(
+            child: KuberInkWell(
               onTap: onTap == null
                   ? null
                   : () {
                       if (!dropdown && onDeleted == null) KuberHaptics.tick();
                       onTap!();
                     },
-              child: child,
+              child: child!,
             ),
           ),
           child: child,

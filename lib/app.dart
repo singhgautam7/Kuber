@@ -526,10 +526,13 @@ class _KuberAppState extends ConsumerState<KuberApp>
       return true;
     }
 
-    // 2. Pop from the active shell branch navigator.
+    // 2. Pop from the active shell branch navigator. Asked even when it
+    // has only the tab's root page, so a PopScope on that page (History's
+    // open search) gets the back first; an unblocked root page bubbles.
     final currentIndex = ref.read(currentShellTabIndexProvider);
     if (currentIndex >= 0 && currentIndex < shellNavigatorKeys.length) {
-      if (await _maybePop(shellNavigatorKeys[currentIndex].currentState)) {
+      if (await shellNavigatorKeys[currentIndex].currentState?.maybePop() ??
+          false) {
         return true;
       }
     }

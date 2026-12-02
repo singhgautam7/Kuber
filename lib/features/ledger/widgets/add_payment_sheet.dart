@@ -16,6 +16,8 @@ import '../../settings/providers/settings_provider.dart'
 import '../../transactions/widgets/account_picker_sheet.dart';
 import '../data/ledger.dart';
 import '../providers/ledger_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 class AddPaymentSheet extends ConsumerStatefulWidget {
   final Ledger ledger;
@@ -108,19 +110,23 @@ class _AddPaymentSheetState extends ConsumerState<AddPaymentSheet> {
                 fontWeight: FontWeight.w400,
                 color: cs.onSurfaceVariant,
               ),
-              suffixIcon: GestureDetector(
-                onTap: () => _openCalculator(context),
+              suffixIcon: Pressable(
+                kind: PressKind.iconButton,
                 child: Container(
-                  width: 44,
-                  height: 44,
                   margin: const EdgeInsets.only(right: 4),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(KuberShape.medium),
                     border: Border.all(color: cs.outlineVariant),
                   ),
-                  child: Icon(
-                    Icons.calculate_outlined,
-                    color: cs.onSurfaceVariant,
+                  child: KuberInkWell(
+                    material: true,
+                    borderRadius: BorderRadius.circular(KuberShape.medium),
+                    onTap: () => _openCalculator(context),
+                    child: SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: Icon(Icons.calculate_outlined, color: cs.onSurfaceVariant),
+                    ),
                   ),
                 ),
               ),
@@ -146,35 +152,38 @@ class _AddPaymentSheetState extends ConsumerState<AddPaymentSheet> {
             ),
           ),
           const SizedBox(height: 8),
-          GestureDetector(
-            onTap: () => _pickAccount(context),
+          Pressable(
+            kind: PressKind.card,
             child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 color: cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(KuberShape.medium),
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      selectedAccount?.name ?? context.l10n.selectAccountTitle,
-                      style: localeFont(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: selectedAccount != null
-                            ? cs.onSurface
-                            : cs.onSurfaceVariant,
+              child: KuberInkWell(
+                material: true,
+                borderRadius: BorderRadius.circular(KuberShape.medium),
+                onTap: () => _pickAccount(context),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          selectedAccount?.name ?? context.l10n.selectAccountTitle,
+                          style: localeFont(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: selectedAccount != null
+                                ? cs.onSurface
+                                : cs.onSurfaceVariant,
+                          ),
+                        ),
                       ),
-                    ),
+                      Icon(Icons.chevron_right, color: cs.onSurfaceVariant, size: 20),
+                    ],
                   ),
-                  Icon(
-                    Icons.chevron_right,
-                    color: cs.onSurfaceVariant,
-                    size: 20,
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -192,32 +201,35 @@ class _AddPaymentSheetState extends ConsumerState<AddPaymentSheet> {
             ),
           ),
           const SizedBox(height: 8),
-          GestureDetector(
-            onTap: () => _pickDate(context),
+          Pressable(
+            kind: PressKind.card,
             child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               decoration: BoxDecoration(
                 color: cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(KuberShape.medium),
               ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today,
-                    size: 16,
-                    color: cs.onSurfaceVariant,
+              child: KuberInkWell(
+                material: true,
+                borderRadius: BorderRadius.circular(KuberShape.medium),
+                onTap: () => _pickDate(context),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                  child: Row(
+                    children: [
+                      Icon(Icons.calendar_today, size: 16, color: cs.onSurfaceVariant),
+                      const SizedBox(width: 10),
+                      Text(
+                        DateFormat('MMM d, yyyy').format(_selectedDate),
+                        style: localeFont(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: cs.onSurface,
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
-                  Text(
-                    DateFormat('MMM d, yyyy').format(_selectedDate),
-                    style: localeFont(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: cs.onSurface,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

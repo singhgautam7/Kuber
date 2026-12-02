@@ -1,3 +1,4 @@
+import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:flutter/material.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,7 +9,7 @@ import '../../../core/utils/locale_font.dart';
 import '../../../core/utils/supported_locales.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
-import '../../../shared/widgets/kuber_list.dart' show kuberPressedLayer;
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 Future<void> showLanguagePicker({
   required BuildContext context,
@@ -97,9 +98,8 @@ class _RadioLanguageRow extends StatelessWidget {
         color: selected ? cs.secondaryContainer : Colors.transparent,
         borderRadius: BorderRadius.circular(KuberShape.large),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
-          overlayColor: kuberPressedLayer(cs),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: KuberSpace.listItem1),
             child: Padding(
@@ -188,34 +188,11 @@ class _LanguagePickerSheetState extends State<_LanguagePickerSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextField(
+          KuberSearchPill(
             controller: _searchCtrl,
+            hint: l10n.searchLanguage,
+            autofocus: false,
             onChanged: _onSearch,
-            style: localeFont(fontSize: 14, color: cs.onSurface),
-            decoration: InputDecoration(
-              hintText: l10n.searchLanguage,
-              hintStyle: localeFont(fontSize: 14, color: cs.onSurfaceVariant),
-              prefixIcon: Icon(
-                Icons.search_rounded,
-                size: 20,
-                color: cs.onSurfaceVariant,
-              ),
-              filled: true,
-              fillColor: cs.surfaceContainerHigh,
-              contentPadding: const EdgeInsets.symmetric(vertical: 0),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(KuberShape.large),
-                borderSide: BorderSide(color: cs.outlineVariant),
-              ),
-              enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(KuberShape.large),
-                borderSide: BorderSide(color: cs.outlineVariant),
-              ),
-              focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(KuberShape.large),
-                borderSide: BorderSide(color: cs.outlineVariant),
-              ),
-            ),
           ),
           const SizedBox(height: KuberSpace.md),
 
@@ -281,7 +258,7 @@ class _LanguageRow extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(KuberShape.medium),
         child: Padding(

@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../settings/providers/settings_provider.dart';
 
 /// Progress of one storyboard row: 0 before [start] ms, 1 after [end] ms,
@@ -136,8 +137,7 @@ class _WhyKuberStageState extends State<WhyKuberStage>
 
   @override
   Widget build(BuildContext context) {
-    Widget animated = GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    Widget animated = KuberInkWell(
       onTap: () => _play(0, widget.durationMs.toDouble()),
       child: RepaintBoundary(
         child: AnimatedBuilder(

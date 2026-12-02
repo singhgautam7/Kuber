@@ -239,10 +239,9 @@ class KuberLanguageButton extends StatelessWidget {
       duration: KuberMotion.fast,
       child: Material(
         type: MaterialType.transparency,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: enabled ? onTap : null,
-          customBorder: const StadiumBorder(),
-          overlayColor: kuberPressedLayer(cs),
+          borderRadius: KuberShape.fullR,
           child: Container(
             constraints: const BoxConstraints(minHeight: 40),
             padding: const EdgeInsets.fromLTRB(12, 0, 10, 0),

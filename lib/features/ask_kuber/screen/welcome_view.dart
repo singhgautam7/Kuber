@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import 'kuber_mark.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// One starter prompt: a label plus a registry (Material) icon.
 class _StarterPrompt {
@@ -181,43 +183,46 @@ class _StarterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 7),
-      child: Material(
-        // Material + InkWell gives the pill a primary-tinted ripple, clipped to
-        // the stadium shape; the border lives on the shape.
-        color: cs.surfaceContainer,
-        shape: StadiumBorder(side: BorderSide(color: cs.outlineVariant)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-            child: Row(
-              children: [
-                Container(
-                  width: 28,
-                  height: 28,
-                  decoration: BoxDecoration(
-                    color: cs.secondaryContainer,
-                    shape: BoxShape.circle,
+      child: Pressable(
+        kind: PressKind.chip,
+        child: Material(
+          // Material + InkWell gives the pill a primary-tinted ripple, clipped to
+          // the stadium shape; the border lives on the shape.
+          color: cs.surfaceContainer,
+          shape: StadiumBorder(side: BorderSide(color: cs.outlineVariant)),
+          clipBehavior: Clip.antiAlias,
+          child: KuberInkWell(
+            borderRadius: KuberShape.fullR,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
+              child: Row(
+                children: [
+                  Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: cs.secondaryContainer,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      prompt.icon,
+                      size: 16,
+                      color: cs.onSecondaryContainer,
+                    ),
                   ),
-                  child: Icon(
-                    prompt.icon,
-                    size: 16,
-                    color: cs.onSecondaryContainer,
+                  const SizedBox(width: KuberSpace.md),
+                  Expanded(
+                    child: Text(
+                      prompt.text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.labelLarge!
+                          .copyWith(color: cs.onSurface),
+                    ),
                   ),
-                ),
-                const SizedBox(width: KuberSpace.md),
-                Expanded(
-                  child: Text(
-                    prompt.text,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.labelLarge!.copyWith(color: cs.onSurface),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

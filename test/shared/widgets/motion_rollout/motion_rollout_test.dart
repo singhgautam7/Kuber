@@ -52,7 +52,7 @@ void main() {
 
   for (final l in MotionLevel.values) {
     group('at ${l.name}', () {
-      testWidgets('AppButton: corners morph only at Expressive, idle at rest',
+      testWidgets('AppButton: corners morph at every level, idle at rest',
           (t) async {
         await t.pumpWidget(host(
             l, AppButton(label: 'Save', height: 40, onPressed: () {})));
@@ -61,12 +61,8 @@ void main() {
         final g = await t.startGesture(t.getCenter(f));
         await t.pump();
         await t.pump(const Duration(milliseconds: 60));
-        final r = radiusOf(t, f);
-        if (l == MotionLevel.expressive) {
-          expect(r, lessThan(20));
-        } else {
-          expect(r, 20);
-        }
+        // Squircle on press at every level (Off: at once, no animation).
+        expect(radiusOf(t, f), lessThan(20));
         final s = scaleOf(t, f);
         if (l == MotionLevel.off) expect(s, 1.0);
         if (l == MotionLevel.subtle) expect(s, lessThan(1.0));

@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/card_palette.dart';
 import '../../core/utils/locale_font.dart';
 import 'kuber_bottom_sheet.dart';
+import 'kuber_ink_well.dart';
 
 /// Bottom-sheet color/gradient picker for Kuber Cards, following the same
 /// pattern as the Accounts/Category `showColorPicker` (a `KuberBottomSheet` with
@@ -187,7 +188,7 @@ class _SwatchCell extends StatelessWidget {
           ),
         Material(
           color: Colors.transparent,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(KuberShape.medium),
             child: Ink(

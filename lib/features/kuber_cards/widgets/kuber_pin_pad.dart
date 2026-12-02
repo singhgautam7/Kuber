@@ -138,6 +138,7 @@ class _PadKeyState extends State<_PadKey> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    // tap-exempt: pin pad
     return GestureDetector(
       onTapDown: (_) => _setPressed(true),
       onTapUp: (_) => _setPressed(false),

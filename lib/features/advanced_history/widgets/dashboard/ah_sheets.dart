@@ -11,6 +11,7 @@ import '../../../../shared/widgets/kuber_segmented_control.dart';
 import '../../models/ah_view.dart';
 import '../../providers/ah_providers.dart';
 import '../common/ah_common.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 Future<T?> ahShowSheet<T>(BuildContext context, WidgetBuilder builder) =>
     showModalBottomSheet<T>(
@@ -45,7 +46,7 @@ class AhOptionRow extends StatelessWidget {
       child: Material(
         color: selected ? cs.secondaryContainer : Colors.transparent,
         borderRadius: KuberShape.mediumR,
-        child: InkWell(
+        child: KuberInkWell(
           borderRadius: KuberShape.mediumR,
           onTap: onTap,
           child: ConstrainedBox(

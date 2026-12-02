@@ -1,4 +1,5 @@
 import 'dart:io';
+import '../../../core/motion/pressable.dart';
 import 'package:kuber/core/motion/route_styles.dart';
 
 import 'package:file_picker/file_picker.dart';
@@ -14,6 +15,7 @@ import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/timed_snackbar.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Shared attachments section used by both normal and transfer forms.
 /// Manages its own file picking state internally.
@@ -100,8 +102,8 @@ class _AttachmentsSectionState extends State<AttachmentsSection> {
                   return Stack(
                     clipBehavior: Clip.none,
                     children: [
-                      GestureDetector(
-                        onTap: () => OpenFilex.open(path),
+                      Pressable(
+                        kind: PressKind.card,
                         child: Container(
                           width: 80,
                           height: 80,
@@ -110,7 +112,10 @@ class _AttachmentsSectionState extends State<AttachmentsSection> {
                             borderRadius: KuberShape.mediumR,
                           ),
                           clipBehavior: Clip.antiAlias,
-                          child: isImage
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                          isImage
                               ? Image.file(
                                   File(path),
                                   fit: BoxFit.cover,
@@ -128,24 +133,33 @@ class _AttachmentsSectionState extends State<AttachmentsSection> {
                                     size: 32,
                                   ),
                                 ),
+                              KuberInkWell(
+                                material: true,
+                                borderRadius: KuberShape.mediumR,
+                                onTap: () => OpenFilex.open(path),
+                                child: const SizedBox.expand(),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                       Positioned(
                         top: -6,
                         right: -6,
-                        child: GestureDetector(
-                          onTap: () => widget.onFileRemoved(path),
-                          child: Container(
-                            width: 22,
-                            height: 22,
-                            decoration: BoxDecoration(
-                              color: cs.error,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.close,
-                              size: 14,
-                              color: cs.onError,
+                        child: Material(
+                          color: cs.error,
+                          shape: const CircleBorder(),
+                          clipBehavior: Clip.antiAlias,
+                          child: KuberInkWell(
+                            onTap: () => widget.onFileRemoved(path),
+                            child: SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: Icon(
+                                Icons.close,
+                                size: 14,
+                                color: cs.onError,
+                              ),
                             ),
                           ),
                         ),
@@ -223,7 +237,7 @@ class _AttachmentsSectionState extends State<AttachmentsSection> {
         color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
           child: SizedBox(
             height: 96,

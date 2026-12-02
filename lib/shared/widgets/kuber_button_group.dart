@@ -5,7 +5,7 @@ import '../../core/motion/kuber_haptics.dart';
 import '../../core/motion/motion_level.dart';
 import '../../core/motion/spring_curve.dart';
 import '../../core/theme/app_theme.dart';
-import 'kuber_list.dart' show kuberPressedLayer;
+import 'kuber_ink_well.dart';
 
 /// One choice of a [KuberButtonGroup].
 class KuberButtonOption<T> {
@@ -80,7 +80,7 @@ class KuberButtonGroup<T> extends StatefulWidget {
 }
 
 class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin { // two controllers: press (_c) + width (_wc)
   static const double _gap = 8;
   // Side padding: 12, or 6 for the type selector's icon pills (v71.A1 spec).
   double get _hPad => widget.collapseToIcons ? 6 : 12;
@@ -298,9 +298,8 @@ class _KuberButtonGroupState<T> extends State<KuberButtonGroup<T>>
                       animationDuration: Duration.zero,
                       borderRadius: BorderRadius.circular(r),
                       clipBehavior: Clip.antiAlias,
-                      child: InkWell(
+                      child: KuberInkWell(
                         onTap: widget.enabled ? () => _select(o.value) : null,
-                        overlayColor: kuberPressedLayer(cs),
                         child: SizedBox(
                           height: widget.height,
                           child: Padding(

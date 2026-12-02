@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +9,8 @@ import '../../core/utils/icon_mapper.dart';
 import '../../core/utils/prefs_keys.dart';
 import '../../l10n/app_localizations.dart';
 import '../accounts/data/account.dart';
+import '../advanced_history/data/saved_filter.dart';
+import '../budgets/data/budget.dart';
 import '../categories/data/category.dart';
 import '../categories/data/category_group.dart';
 import '../investments/data/investment.dart';
@@ -17,6 +21,8 @@ import '../notes/data/kuber_note.dart';
 import '../recurring/data/recurring_rule.dart';
 import '../reminders/data/reminder.dart';
 import '../tags/data/tag.dart';
+import '../tools/bill_splitter/data/bill.dart';
+import '../tools/saved/data/saved_calculation.dart';
 
 /// Result groups, in the order they always appear.
 enum MoreSearchKind {
@@ -24,6 +30,7 @@ enum MoreSearchKind {
   accounts,
   categories,
   tags,
+  budgets,
   recurring,
   loans,
   investments,
@@ -31,7 +38,12 @@ enum MoreSearchKind {
   reminders,
   cards,
   notes,
+  dashboards,
+  savedCalcs,
+  bills,
   calculators,
+  widgets,
+  themes,
   features,
 }
 
@@ -63,6 +75,9 @@ class MoreSearchItem {
 
   final String lower;
 
+  /// Lowercased plain text searched after the title (note text), never shown.
+  final String? body;
+
   MoreSearchItem({
     required this.kind,
     required this.title,
@@ -74,7 +89,45 @@ class MoreSearchItem {
     this.color,
     this.target,
     this.matches,
+    this.body,
   }) : lower = title.toLowerCase();
+
+  /// This row as a hit on its [body]: same row plus a "Matches:" line. No
+  /// snippet of the text is ever shown.
+  MoreSearchItem withMatches(String m) => MoreSearchItem(
+        kind: kind,
+        title: title,
+        subtitle: subtitle,
+        maskedSubtitle: maskedSubtitle,
+        icon: icon,
+        amount: amount,
+        tone: tone,
+        color: color,
+        target: target,
+        matches: m,
+      );
+}
+
+/// Most of a note's text kept for search.
+const int kNoteSearchChars = 5000;
+
+/// A note's plain text, lowercased and capped, from its Quill delta; null if
+/// empty or unreadable. Done once when search opens, never per keystroke.
+String? notePlainText(String delta) {
+  try {
+    final ops = jsonDecode(delta);
+    if (ops is! List) return null;
+    final b = StringBuffer();
+    for (final op in ops) {
+      if (op is Map && op['insert'] is String) b.write(op['insert']);
+      if (b.length >= kNoteSearchChars) break;
+    }
+    final t = b.toString().trim().toLowerCase();
+    if (t.isEmpty) return null;
+    return t.length > kNoteSearchChars ? t.substring(0, kNoteSearchChars) : t;
+  } catch (_) {
+    return null;
+  }
 }
 
 /// One line of data for [MoreSearchItems.build], so the pure part needs no
@@ -98,6 +151,16 @@ class MoreSearchData {
   final List<StoredCard> cards;
   final List<KuberNote> notes;
 
+  /// By note id: [notePlainText]. Empty when Notes is locked.
+  final Map<int, String> noteText;
+  final List<Budget> budgets;
+
+  /// Category id (as Budget.categoryId) to category name.
+  final Map<String, String> budgetCategoryNames;
+  final List<SavedFilter> dashboards;
+  final List<SavedCalculation> savedCalcs;
+  final List<Bill> bills;
+
   const MoreSearchData({
     this.accounts = const [],
     this.balances = const {},
@@ -114,6 +177,12 @@ class MoreSearchData {
     this.reminders = const [],
     this.cards = const [],
     this.notes = const [],
+    this.noteText = const {},
+    this.budgets = const [],
+    this.budgetCategoryNames = const {},
+    this.dashboards = const [],
+    this.savedCalcs = const [],
+    this.bills = const [],
   });
 }
 
@@ -129,6 +198,7 @@ class MoreSearchItems {
     required String mask,
     required String Function(Investment) typeOf,
     required String locale,
+    String Function(String toolKey)? toolName,
   }) {
     String money(num v) => fmt.formatCurrency(v.round());
     final day = DateFormat('d MMM', locale);
@@ -259,6 +329,50 @@ class MoreSearchItems {
         subtitle: '${l.appDrawerNotes} · ${l.searchEdited(day.format(n.updatedAt))}',
         icon: Icons.sticky_note_2_outlined,
         target: n.id,
+        body: d.noteText[n.id],
+      ));
+    }
+    final now = DateTime.now();
+    for (final b in d.budgets) {
+      final name = d.budgetCategoryNames[b.categoryId];
+      // An ended budget opens nothing from the Budgets list either.
+      if (name == null || (!b.isRecurring && b.endDate != null && b.endDate!.isBefore(now))) continue;
+      String sub(String amount) => '${l.menuBudgets} · $amount';
+      out.add(MoreSearchItem(
+        kind: MoreSearchKind.budgets,
+        title: name,
+        subtitle: sub(money(b.amount)),
+        maskedSubtitle: sub(mask),
+        icon: Icons.pie_chart_outline_rounded,
+        target: b,
+      ));
+    }
+    for (final v in d.dashboards) {
+      out.add(MoreSearchItem(
+        kind: MoreSearchKind.dashboards,
+        title: v.name,
+        subtitle: l.ahdTitle,
+        icon: Icons.dashboard_customize_outlined,
+        target: v,
+      ));
+    }
+    for (final c in d.savedCalcs) {
+      out.add(MoreSearchItem(
+        kind: MoreSearchKind.savedCalcs,
+        title: c.name,
+        subtitle: toolName?.call(c.tool) ?? c.tool,
+        icon: Icons.bookmark_border_rounded,
+        target: '/more/tools/${c.tool}?savedId=${c.id}',
+      ));
+    }
+    for (final b in d.bills) {
+      out.add(MoreSearchItem(
+        kind: MoreSearchKind.bills,
+        title: b.name,
+        subtitle: toolName?.call('split-calculator') ?? l.v711SearchBills,
+        icon: Icons.receipt_long_outlined,
+        amount: money(b.totalAmount),
+        target: '/more/tools/split-calculator',
       ));
     }
     return out;
@@ -266,12 +380,20 @@ class MoreSearchItems {
 
   /// Titles containing [query], one list per kind, kinds in order. Runs over
   /// lists already in memory: no query per keystroke.
-  static Map<MoreSearchKind, List<MoreSearchItem>> match(List<MoreSearchItem> items, String query) {
+  static Map<MoreSearchKind, List<MoreSearchItem>> match(
+    List<MoreSearchItem> items,
+    String query, {
+    String noteTextHit = '',
+  }) {
     final q = query.trim().toLowerCase();
     final out = <MoreSearchKind, List<MoreSearchItem>>{};
     if (q.isEmpty) return out;
     for (final i in items) {
-      if (i.lower.contains(q)) (out[i.kind] ??= []).add(i);
+      if (i.lower.contains(q)) {
+        (out[i.kind] ??= []).add(i);
+      } else if (i.body != null && i.body!.contains(q)) {
+        (out[i.kind] ??= []).add(i.withMatches(noteTextHit));
+      }
     }
     return out;
   }

@@ -284,8 +284,8 @@ object WidgetRenderers {
             if (!ui.big && total > 1) ui.content(r, ui.linkInline(ui.str.fmt("more", "n" to (total - 1).toString()), tap))
             return r
         }
-        val slot = if (ui.cols == 4 && !ui.big) ui.linkInline(ui.str["viewAll"], tap) else null
-        val r = frame(ui, tap, icon, titleText, slot)
+        // The header title is now "View all"; the whole shell taps through to more/upcoming-events.
+        val r = frame(ui, tap, icon, titleText)
         ui.spacer(r, 4)
         val n = ui.fit(list.size, 0f, if (ui.big) 30f else 40f)
         val box = ui.rv(R.layout.w_vbox)

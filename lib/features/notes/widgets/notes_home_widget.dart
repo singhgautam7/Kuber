@@ -11,6 +11,8 @@ import '../../pro/feature_gates/gate_sheet_notes_limit.dart';
 import '../../pro/paywall/pro_state.dart';
 import '../data/notes_repository.dart';
 import '../providers/notes_provider.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 /// Home tab widget for Kuber Notes (screens 1j latest-note preview / 1n
 /// empty state). Registered in the home widget editor as
@@ -64,16 +66,15 @@ class NotesHomeWidget extends ConsumerWidget {
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    GestureDetector(
-                      behavior: HitTestBehavior.opaque,
-                      onTap: () =>
-                          context.push('/notes/editor?id=${latest.id}'),
+                    KuberInkWell(
+                      material: true,
+                      press: PressKind.row,
+                      borderRadius: BorderRadius.circular(KuberShape.medium),
+                      onTap: () => context.push('/notes/editor?id=${latest.id}'),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const KuberIconTile(
-                            icon: Icons.sticky_note_2_outlined,
-                          ),
+                          const KuberIconTile(icon: Icons.sticky_note_2_outlined),
                           const SizedBox(width: KuberSpace.lg),
                           Expanded(
                             child: Column(
@@ -86,9 +87,7 @@ class NotesHomeWidget extends ConsumerWidget {
                                   ),
                                 ),
                                 Text(
-                                  latest.title.isEmpty
-                                      ? 'Untitled note'
-                                      : latest.title,
+                                  latest.title.isEmpty ? 'Untitled note' : latest.title,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.titleMedium!.copyWith(
@@ -96,9 +95,7 @@ class NotesHomeWidget extends ConsumerWidget {
                                   ),
                                 ),
                                 Text(
-                                  notePlainText(
-                                    latest,
-                                  ).replaceAll('\n', ' · ').trim(),
+                                  notePlainText(latest).replaceAll('\n', ' · ').trim(),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: theme.textTheme.bodyMedium!.copyWith(

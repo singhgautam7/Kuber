@@ -10,6 +10,8 @@ import '../../../core/theme/app_theme.dart';
 import '../models/story_icons.dart';
 import '../models/story_models.dart';
 import 'story_slide_view.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 // Matches `applicationId` in android/app/build.gradle.kts. Appended to text
 // shares so recipients can download Kuber directly.
@@ -300,6 +302,7 @@ class _StoryViewerState extends State<StoryViewer>
         child: Container(
           color: Colors.black,
           child: LayoutBuilder(
+            // tap-exempt: drag area
             builder: (context, constraints) => GestureDetector(
               onTapUp: (details) => _onTapUp(details, constraints),
               onLongPressStart: (_) => _progress.stop(),
@@ -474,38 +477,46 @@ class _TopChrome extends StatelessWidget {
               ],
             ),
           ),
-          GestureDetector(
-            onTap: onShare,
-            behavior: HitTestBehavior.opaque,
+          Pressable(
+            kind: PressKind.iconButton,
             child: Container(
-              width: 32,
-              height: 32,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.14),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.ios_share_rounded,
-                size: 18,
-                color: Colors.white,
+              child: KuberInkWell(
+                material: true,
+                borderRadius: BorderRadius.circular(KuberShape.full),
+                onTap: onShare,
+                child: SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: const Icon(
+                    Icons.ios_share_rounded,
+                    size: 18,
+                    color: Colors.white,
+                  ),
+                ),
               ),
             ),
           ),
           const SizedBox(width: 10),
-          GestureDetector(
-            onTap: onClose,
-            behavior: HitTestBehavior.opaque,
+          Pressable(
+            kind: PressKind.iconButton,
             child: Container(
-              width: 32,
-              height: 32,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.14),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.close_rounded,
-                size: 20,
-                color: Colors.white,
+              child: KuberInkWell(
+                material: true,
+                borderRadius: BorderRadius.circular(KuberShape.full),
+                onTap: onClose,
+                child: SizedBox(
+                  width: 32,
+                  height: 32,
+                  child: const Icon(Icons.close_rounded, size: 20, color: Colors.white),
+                ),
               ),
             ),
           ),

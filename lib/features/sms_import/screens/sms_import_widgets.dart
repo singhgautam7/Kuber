@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../core/utils/color_harmonizer.dart';
 import '../../../core/utils/locale_font.dart' show monoFont;
 import '../../accounts/providers/account_provider.dart';
@@ -209,7 +210,7 @@ class SmsImportCard extends ConsumerWidget {
 
     final row = Material(
       color: selected ? cs.secondaryContainer : Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: onTap,
         onLongPress: onLongPress,
         child: Padding(

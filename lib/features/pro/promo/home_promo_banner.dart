@@ -85,6 +85,7 @@ class HomePromoBanner extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: KuberSpace.sm),
+                // tap-exempt: text link
                 GestureDetector(
                   onTap: () => showPromoCodeSheet(context, ref),
                   child: Text(

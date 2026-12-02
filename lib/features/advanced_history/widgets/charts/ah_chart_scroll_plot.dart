@@ -95,6 +95,7 @@ extension _ScrollPlot on _AhChartViewState {
           clipBehavior: Clip.none,
           children: [
             Positioned.fill(
+              // tap-exempt: chart hit zone
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTapUp: (d) => _tap(n == 0

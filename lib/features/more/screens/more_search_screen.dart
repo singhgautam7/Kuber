@@ -9,10 +9,12 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/schedule/schedule_engine.dart' show dayOf;
 import '../../../core/schedule/schedule_text.dart' show fmtDayShort;
 import '../../../core/utils/l10n_ext.dart';
+import '../../../core/theme/theme_families.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/app_button.dart';
 import '../../../shared/widgets/category_icon.dart';
 import '../../../shared/widgets/kuber_chips.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_list.dart';
 import '../../../shared/widgets/kuber_progress.dart';
 import '../../../shared/widgets/kuber_search_pill.dart';
@@ -20,6 +22,11 @@ import '../../../shared/widgets/kuber_search_result.dart';
 import '../../accounts/data/account.dart';
 import '../../accounts/providers/account_provider.dart';
 import '../../accounts/widgets/account_detail_sheet.dart';
+import '../../advanced_history/data/saved_filter.dart';
+import '../../advanced_history/providers/ah_saved_repository.dart';
+import '../../budgets/data/budget.dart';
+import '../../budgets/providers/budget_provider.dart';
+import '../../budgets/widgets/budget_details_sheet.dart';
 import '../../categories/data/category.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../dev/providers/dev_mode_provider.dart';
@@ -28,6 +35,7 @@ import '../../investments/data/investment.dart';
 import '../../investments/providers/investment_provider.dart';
 import '../../investments/widgets/holding_sheet.dart';
 import '../../kuber_cards/providers/kuber_cards_provider.dart';
+import '../../notes/data/kuber_note.dart';
 import '../../ledger/data/ledger.dart';
 import '../../ledger/providers/ledger_provider.dart';
 import '../../ledger/utils/ledger_calculations.dart' as calc;
@@ -38,6 +46,8 @@ import '../../loans/providers/loan_provider.dart';
 import '../../loans/widgets/loan_sheet.dart';
 import '../../notes/providers/notes_provider.dart';
 import '../../onboarding/widgets/onboarding_entrance.dart';
+import '../../pro/feature_gates/gate_sheet_advanced_history.dart';
+import '../../pro/feature_gates/pro_gate.dart';
 import '../../recurring/data/recurring_rule.dart';
 import '../../recurring/providers/recurring_provider.dart';
 import '../../recurring/widgets/rule_sheet.dart';
@@ -49,7 +59,10 @@ import '../../settings/settings_index.dart';
 import '../../tags/data/tag.dart';
 import '../../tags/providers/tag_providers.dart';
 import '../../tags/widgets/tag_bottom_sheets.dart';
+import '../../tools/bill_splitter/providers/bills_provider.dart';
+import '../../tools/saved/providers/saved_calculations_provider.dart';
 import '../../tools/tool_catalog.dart';
+import '../../widgets_gallery/data/widget_catalog.dart';
 import '../../transactions/providers/transaction_provider.dart';
 import '../more_content.dart';
 import '../more_search_index.dart';
@@ -119,6 +132,11 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
     _static ??= _buildStatic();
   }
 
+  static final Map<String, String> _toolNames = {
+    for (final g in ToolCatalog.groups)
+      for (final t in g.tools) t.key: t.name,
+  };
+
   List<MoreSearchItem> _buildStatic() {
     final l = context.l10n;
     final isDevMode = ref.read(devModeProvider).valueOrNull ?? false;
@@ -140,6 +158,22 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
           subtitle: l.settingsTitle,
           icon: Icons.bug_report_outlined,
           target: '/more/dev-tools',
+        ),
+      for (final s in kWidgetSpecs)
+        MoreSearchItem(
+          kind: MoreSearchKind.widgets,
+          title: widgetName(l, s.kind),
+          subtitle: widgetGroupName(l, s.group),
+          icon: s.icon,
+          target: '/more/widgets-gallery',
+        ),
+      for (final v in kSelectableVariants)
+        MoreSearchItem(
+          kind: MoreSearchKind.themes,
+          title: themeFamilyName(v),
+          subtitle: SettingsArea.theme.crumb(l) ?? l.themeLabel,
+          icon: Icons.palette_outlined,
+          target: '/more/settings/theme',
         ),
       for (final s in buildMoreSections(widget.hostContext, ref))
         for (final e in s.entries)
@@ -174,6 +208,10 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
       ref.read(notesStreamProvider.future),
       ref.read(transactionListProvider.future),
       ref.read(loanDeletedDaysProvider.future),
+      ref.read(budgetListProvider.future),
+      ref.read(savedFiltersProvider.future),
+      ref.read(savedCalculationsProvider.future),
+      ref.read(billsListProvider.future),
     ]);
     if (!mounted) return;
     final tagUse = <int, int>{};
@@ -187,11 +225,15 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
     final deleted = results[13]! as Map<String, Set<int>>;
     final loanInfo = <String, ({double? outstanding, String? next})>{};
     if (loans.isNotEmpty) {
+      // One pass over the ledger, not one per loan.
+      final byLoan = <String, List<dynamic>>{};
+      for (final t in txns) {
+        if (t.linkedRuleType == 'loan' && t.linkedRuleId != null) {
+          (byLoan[t.linkedRuleId as String] ??= []).add(t);
+        }
+      }
       for (final loan in loans) {
-        final linked = [
-          for (final t in txns)
-            if (t.linkedRuleType == 'loan' && t.linkedRuleId == loan.uid) t,
-        ];
+        final linked = byLoan[loan.uid] ?? const [];
         final st = loanStatus(loan, linked.cast(), deletedDays: deleted[loan.uid] ?? const {});
         loanInfo[loan.uid] = (
           outstanding: st.closed ? null : st.outstanding,
@@ -199,12 +241,23 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
         );
       }
     }
+    final categories = results[1]! as List<Category>;
+    final notes = (results[11]! as List).cast<KuberNote>();
+    // Note text is searched only while Notes has no lock; the Notes lock
+    // covers the text, so a locked vault never matches it.
+    final noteText = <int, String>{};
+    if (!ref.read(notesBiometricRequiredProvider)) {
+      for (final n in notes) {
+        final t = notePlainText(n.content);
+        if (t != null) noteText[n.id] = t;
+      }
+    }
     final ledgers = results[8]! as List<Ledger>;
     final items = MoreSearchItems.build(
       MoreSearchData(
         accounts: accounts,
         balances: results[0]! as Map<int, double>,
-        categories: results[1]! as List<Category>,
+        categories: categories,
         groups: (results[2]! as List).cast(),
         tags: (results[3]! as List).cast(),
         tagCounts: tagUse,
@@ -219,13 +272,20 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
         },
         reminders: (results[9]! as List).cast(),
         cards: (results[10]! as List).cast(),
-        notes: (results[11]! as List).cast(),
+        notes: notes,
+        noteText: noteText,
+        budgets: (results[14]! as List).cast(),
+        budgetCategoryNames: {for (final c in categories) c.id.toString(): c.name},
+        dashboards: (results[15]! as List).cast(),
+        savedCalcs: (results[16]! as List).cast(),
+        bills: (results[17]! as List).cast(),
       ),
       l: l,
       fmt: fmt,
       mask: '$symbol ••••',
       locale: locale,
       typeOf: (i) => investmentTypeLabel(context, i.investmentType),
+      toolName: (k) => _toolNames[k] ?? k,
     );
     if (!mounted) return;
     _waiting?.cancel();
@@ -274,6 +334,7 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
         MoreSearchKind.accounts => l.menuAccounts,
         MoreSearchKind.categories => l.menuCategories,
         MoreSearchKind.tags => l.menuTags,
+        MoreSearchKind.budgets => l.menuBudgets,
         MoreSearchKind.recurring => l.menuRecurring,
         MoreSearchKind.loans => l.menuLoans,
         MoreSearchKind.investments => l.menuInvestments,
@@ -281,7 +342,12 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
         MoreSearchKind.reminders => l.appDrawerReminders,
         MoreSearchKind.cards => l.appDrawerCards,
         MoreSearchKind.notes => l.appDrawerNotes,
+        MoreSearchKind.dashboards => l.ahdTitle,
+        MoreSearchKind.savedCalcs => l.v711SearchSavedCalcs,
+        MoreSearchKind.bills => l.v711SearchBills,
         MoreSearchKind.calculators => l.menuCalculators,
+        MoreSearchKind.widgets => l.menuWidgets,
+        MoreSearchKind.themes => l.themeLabel,
         MoreSearchKind.features => l.searchFeatures,
       };
 
@@ -290,7 +356,11 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
     final q = _query.trim();
     if (q.isEmpty) return const {};
     final search = SettingsSearch.of(l);
-    final found = MoreSearchItems.match([..._static ?? const [], ..._data ?? const []], q);
+    final found = MoreSearchItems.match(
+      [..._static ?? const [], ..._data ?? const []],
+      q,
+      noteTextHit: l.searchMatches(l.v711SearchNoteText),
+    );
     final settings = [
       for (final e in search.search(q))
         MoreSearchItem(
@@ -341,6 +411,26 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
         _sheet(host, LedgerDetailSheet(ledger: p));
       case Reminder r:
         showReminderViewSheet(host, r);
+      case Budget b:
+        final cat = hostRef
+            .read(categoryListProvider)
+            .valueOrNull
+            ?.where((c) => c.id.toString() == b.categoryId)
+            .firstOrNull;
+        if (cat == null) return;
+        showModalBottomSheet<void>(
+          sheetAnimationStyle: kuberSheetStyle(host),
+          context: host,
+          useRootNavigator: true,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (_) => BudgetDetailsSheet(budgetId: b.id, category: cat),
+        );
+      case SavedFilter v:
+        // Same Pro gate as More > Custom Dashboard; the page applies the view.
+        if (proGate(host, hostRef, showAdvancedHistoryGateSheet)) {
+          host.push('/advanced-history?saved=${v.id}');
+        }
       case int id when item.kind == MoreSearchKind.notes:
         // The Notes lock sits on the Notes page: its result goes through there.
         final locked = hostRef.read(notesBiometricRequiredProvider) &&
@@ -522,9 +612,8 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
             KuberGroup(
               children: [
                 for (final r in _recents)
-                  InkWell(
+                  KuberInkWell.row(
                     onTap: () => _search(r),
-                    overlayColor: kuberPressedLayer(cs),
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 52),
                       padding: const EdgeInsetsDirectional.only(start: KuberSpace.lg, end: KuberSpace.xs),
@@ -679,7 +768,7 @@ class _MoreSearchScreenState extends ConsumerState<MoreSearchScreen> {
                   hint: l.searchHint,
                   textInputAction: TextInputAction.done,
                   interceptBack: false,
-                  backLabel: 'Back',
+                  backLabel: l.v711SearchBack,
                   onChanged: _onChanged,
                   onClose: () => Navigator.of(context).pop(),
                 ),

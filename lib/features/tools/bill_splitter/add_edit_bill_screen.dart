@@ -17,6 +17,8 @@ import 'people_picker_sheet.dart';
 import 'providers/bills_provider.dart';
 import 'providers/bill_net_provider.dart';
 import 'widgets/bs_avatar.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
+import '../../../core/motion/pressable.dart';
 
 const _splitTabs = [
   _SplitTab('equal', 'Equal', Icons.drag_handle_rounded),
@@ -287,7 +289,10 @@ class _AddEditBillScreenState extends ConsumerState<AddEditBillScreen> {
         backgroundColor: cs.surface,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: GestureDetector(
+        leading: KuberInkWell(
+          material: true,
+          press: PressKind.iconButton,
+          borderRadius: BorderRadius.circular(KuberShape.full),
           onTap: () => context.pop(),
           child: Icon(Icons.close_rounded, color: cs.onSurface),
         ),
@@ -455,6 +460,7 @@ class _AddEditBillScreenState extends ConsumerState<AddEditBillScreen> {
                     children: [
                       _FieldLabel('PARTICIPANTS · ${_participants.length}'),
                       const Spacer(),
+                      // tap-exempt: text link
                       GestureDetector(
                         onTap: canPickParticipants
                             ? () async {
@@ -560,58 +566,65 @@ class _AddEditBillScreenState extends ConsumerState<AddEditBillScreen> {
                 children: [
                   _FieldLabel('PAID BY'),
                   const SizedBox(height: 8),
-                  GestureDetector(
-                    onTap: canPickPayer
-                        ? () {
-                            _unfocus();
-                            _showPaidByPicker(context, cs);
-                          }
-                        : null,
+                  Pressable(
+                    kind: PressKind.card,
                     child: Container(
-                      height: 48,
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
                         color: cs.surfaceContainer,
                         borderRadius: BorderRadius.circular(KuberShape.medium),
                         border: Border.all(color: cs.outlineVariant),
                       ),
-                      child: Row(
-                        children: [
-                          if (_paidBy != null && canPickPayer) ...[
-                            BsAvatar(name: _paidBy!, size: 28),
-                            const SizedBox(width: 10),
-                          ] else
-                            Icon(
-                              canPickPayer
-                                  ? Icons.person_outline_rounded
-                                  : Icons.lock_outline_rounded,
-                              size: 18,
-                              color: cs.onSurfaceVariant,
-                            ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              canPickPayer
-                                  ? (_paidBy ?? 'Select person')
-                                  : 'Add participants first',
-                              style: localeFont(
-                                fontSize: 16,
-                                fontWeight: _paidBy != null && canPickPayer
-                                    ? FontWeight.w600
-                                    : FontWeight.w500,
-                                color: _paidBy != null && canPickPayer
-                                    ? cs.onSurface
-                                    : cs.onSurfaceVariant,
-                                letterSpacing: -0.1,
+                      child: KuberInkWell(
+                        material: true,
+                        borderRadius: BorderRadius.circular(KuberShape.medium),
+                        onTap: canPickPayer
+                            ? () {
+                                _unfocus();
+                                _showPaidByPicker(context, cs);
+                              }
+                            : null,
+                        child: Container(
+                          height: 48,
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Row(
+                            children: [
+                              if (_paidBy != null && canPickPayer) ...[
+                                BsAvatar(name: _paidBy!, size: 28),
+                                const SizedBox(width: 10),
+                              ] else
+                                Icon(
+                                  canPickPayer
+                                      ? Icons.person_outline_rounded
+                                      : Icons.lock_outline_rounded,
+                                  size: 18,
+                                  color: cs.onSurfaceVariant,
+                                ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  canPickPayer
+                                      ? (_paidBy ?? 'Select person')
+                                      : 'Add participants first',
+                                  style: localeFont(
+                                    fontSize: 16,
+                                    fontWeight: _paidBy != null && canPickPayer
+                                        ? FontWeight.w600
+                                        : FontWeight.w500,
+                                    color: _paidBy != null && canPickPayer
+                                        ? cs.onSurface
+                                        : cs.onSurfaceVariant,
+                                    letterSpacing: -0.1,
+                                  ),
+                                ),
                               ),
-                            ),
+                              Icon(
+                                Icons.keyboard_arrow_down_rounded,
+                                size: 18,
+                                color: cs.onSurfaceVariant,
+                              ),
+                            ],
                           ),
-                          Icon(
-                            Icons.keyboard_arrow_down_rounded,
-                            size: 18,
-                            color: cs.onSurfaceVariant,
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   ),
@@ -640,10 +653,8 @@ class _AddEditBillScreenState extends ConsumerState<AddEditBillScreen> {
                       children: _splitTabs.map((tab) {
                         final sel = _splitType == tab.value;
                         return Expanded(
-                          child: GestureDetector(
-                            onTap: canConfigureSplit
-                                ? () => setState(() => _splitType = tab.value)
-                                : null,
+                          child: Pressable(
+                            kind: PressKind.chip,
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 150),
                               margin: const EdgeInsets.all(3),
@@ -651,27 +662,30 @@ class _AddEditBillScreenState extends ConsumerState<AddEditBillScreen> {
                                 color: sel && canConfigureSplit
                                     ? cs.primary.withValues(alpha: 0.14)
                                     : Colors.transparent,
-                                borderRadius: BorderRadius.circular(
-                                  KuberShape.small,
-                                ),
+                                borderRadius: BorderRadius.circular(KuberShape.small),
                                 border: sel && canConfigureSplit
-                                    ? Border.all(
-                                        color: cs.primary.withValues(
-                                          alpha: 0.35,
-                                        ),
-                                      )
+                                    ? Border.all(color: cs.primary.withValues(alpha: 0.35))
                                     : null,
                               ),
-                              alignment: Alignment.center,
-                              child: Text(
-                                tab.label,
-                                style: localeFont(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 0.3,
-                                  color: sel && canConfigureSplit
-                                      ? cs.primary
-                                      : cs.onSurfaceVariant,
+                              child: KuberInkWell(
+                                material: true,
+                                borderRadius: BorderRadius.circular(KuberShape.small),
+                                onTap: canConfigureSplit
+                                    ? () => setState(() => _splitType = tab.value)
+                                    : null,
+                                child: Container(
+                                  alignment: Alignment.center,
+                                  child: Text(
+                                    tab.label,
+                                    style: localeFont(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      letterSpacing: 0.3,
+                                      color: sel && canConfigureSplit
+                                          ? cs.primary
+                                          : cs.onSurfaceVariant,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -1243,27 +1257,29 @@ class _LendBorrowSummary extends StatelessWidget {
                         ],
                       ),
                     ),
-                    GestureDetector(
-                      onTap: () => onAdd(debt),
+                    Pressable(
+                      kind: PressKind.chip,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 7,
-                        ),
                         decoration: BoxDecoration(
                           color: cs.primary.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(KuberShape.small),
-                          border: Border.all(
-                            color: cs.primary.withValues(alpha: 0.35),
-                          ),
+                          border: Border.all(color: cs.primary.withValues(alpha: 0.35)),
                         ),
-                        child: Text(
-                          'ADD',
-                          style: localeFont(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 0.5,
-                            color: cs.primary,
+                        child: KuberInkWell(
+                          material: true,
+                          borderRadius: BorderRadius.circular(KuberShape.small),
+                          onTap: () => onAdd(debt),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+                            child: Text(
+                              'ADD',
+                              style: localeFont(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                letterSpacing: 0.5,
+                                color: cs.primary,
+                              ),
+                            ),
                           ),
                         ),
                       ),

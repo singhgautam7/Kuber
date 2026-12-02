@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/theme/app_theme.dart';
@@ -97,7 +98,7 @@ class _AskKuberHomeWidgetState extends State<AskKuberHomeWidget>
                 color: cs.surfaceContainerHigh,
                 shape: const StadiumBorder(),
                 clipBehavior: Clip.antiAlias,
-                child: InkWell(
+                child: KuberInkWell(
                   onTap: () => _open(context),
                   child: SizedBox(
                     height: 48,
@@ -178,7 +179,7 @@ class _SuggestionChip extends StatelessWidget {
         side: BorderSide(color: cs.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
+      child: KuberInkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.only(left: 8, right: 16),

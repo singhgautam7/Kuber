@@ -4,6 +4,7 @@ import 'dart:ui' show PathMetric;
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 import '../../../../core/utils/l10n_ext.dart';
 import '../../../../core/utils/locale_font.dart';
 import '../../query/query_ast.dart';
@@ -181,22 +182,25 @@ class TokenChip extends StatelessWidget {
       label: semantic,
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: onTap,
-        child: AnimatedContainer(
+      child: AnimatedContainer(
           duration: KuberMotion.fxFast,
           curve: KuberMotion.curveEffects,
           constraints: const BoxConstraints(minHeight: 32),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(KuberShape.small),
             border: Border.all(color: edge, width: width),
           ),
-          // Center with widthFactor 1 keeps the chip as wide as its content
-          // inside the Wrap (an aligned container would fill the row).
-          child: Center(
+          child: KuberInkWell(
+            material: true,
+            borderRadius: BorderRadius.circular(KuberShape.small),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              // Center with widthFactor 1 keeps the chip as wide as its
+              // content inside the Wrap (an aligned container would fill the
+              // row).
+              child: Center(
             widthFactor: 1,
             child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -230,7 +234,8 @@ class TokenChip extends StatelessWidget {
             ],
           ),
           ),
-        ),
+            ),
+          ),
       ),
     );
   }
@@ -290,10 +295,10 @@ class JoinerChip extends StatelessWidget {
           : l.ahfJoinerSemantics(word, isOr ? 'and' : 'or'),
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
+      // 32 dp tap target around the 24 dp word pill (design `jn`).
+      child: KuberInkWell(
+        borderRadius: BorderRadius.circular(KuberShape.small),
         onTap: onTap,
-        // 32 dp tap target around the 24 dp word pill (design `jn`).
         child: SizedBox(
           height: 32,
           child: Center(

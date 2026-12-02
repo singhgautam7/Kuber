@@ -46,6 +46,7 @@ import '../providers/loan_provider.dart';
 import 'loan_add_sheet.dart';
 import 'loan_adjust_sheet.dart';
 import 'loan_split_fix.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 void showLoanSheet(BuildContext context, WidgetRef ref, Loan loan) =>
     showMoneySheet<void>(context, LoanSheet(loan: loan));
@@ -510,12 +511,12 @@ class _LoanFullScreenState extends ConsumerState<LoanFullScreen> {
         _RowState.next => cs.primary,
         _RowState.upcoming => cs.outlineVariant,
       };
-      return Container(
+      return Material(
         key: s == _RowState.next ? _nextKey : null,
         color: s == _RowState.next
             ? cs.primary.withValues(alpha: Theme.of(context).brightness == Brightness.dark ? 0.12 : 0.06)
-            : null,
-        child: InkWell(
+            : Colors.transparent,
+        child: KuberInkWell.row(
           onTap: s == _RowState.paid && txn != null
               ? () => showTransactionDetailSheet(context, ref, txn)
               : null,
@@ -572,7 +573,7 @@ class _LoanFullScreenState extends ConsumerState<LoanFullScreen> {
     // Adjustments and extra payments open their edit / delete from here.
     Widget eventRow(IconData icon, String title, String sub, {VoidCallback? onTap}) => Material(
           color: cs.surfaceContainerHigh,
-          child: InkWell(
+          child: KuberInkWell.row(
             onTap: onTap,
             child: Container(
               constraints: const BoxConstraints(minHeight: 56),
@@ -675,7 +676,7 @@ class _LoanFullScreenState extends ConsumerState<LoanFullScreen> {
     Widget cycleRow(PreEmiCycle c) {
       final paid = a!.preEmi!.mode == PreEmiInterest.paid;
       final txn = txnByDay[c.day];
-      return InkWell(
+      return KuberInkWell.row(
         onTap: txn == null ? null : () => showTransactionDetailSheet(context, ref, txn),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -800,8 +801,9 @@ class _LoanFullScreenState extends ConsumerState<LoanFullScreen> {
           // Tap the year to jump to any year.
           Expanded(
             child: Builder(
-              builder: (anchor) => InkWell(
+              builder: (anchor) => KuberInkWell(
                 borderRadius: KuberShape.mediumR,
+                press: PressKind.chip,
                 onTap: () async {
                   final y = await showKuberMenu<int>(
                     context: anchor,

@@ -9,6 +9,8 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/breakpoints.dart';
 import '../../../core/constants/about_l10n.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
+import '../../../shared/widgets/kuber_list.dart';
+import '../../settings/widgets/settings_section.dart';
 import '../../settings/providers/settings_provider.dart';
 import '../../dev/widgets/version_tap_detector.dart';
 import '../widgets/about_sections.dart';
@@ -415,23 +417,11 @@ class _DeveloperLetter extends StatelessWidget {
                 ),
                 const SizedBox(height: 26),
                 // Signature Card
-                Material(
-                  color: Colors.transparent,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: cs.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(
-                        KuberShape.largeIncreased,
-                      ),
-                      border: Border.all(color: cs.outlineVariant),
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: InkWell(
-                      onTap: () {
-                        final uri = Uri.parse("https://singhgautam.com");
-                        launchUrl(uri);
-                      },
-                      child: Column(
+                KuberCard(
+                  color: cs.surfaceContainerLow,
+                  padding: EdgeInsets.zero,
+                  onTap: () => launchUrl(Uri.parse("https://singhgautam.com")),
+                  child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           // Top Row
@@ -520,7 +510,8 @@ class _DeveloperLetter extends StatelessWidget {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
+                                Flexible(
+                                  child: Text(
                                   "singhgautam.com",
                                   style: monoFont(
                                     fontSize: 12,
@@ -529,6 +520,8 @@ class _DeveloperLetter extends StatelessWidget {
                                     letterSpacing: 0.1,
                                   ),
                                 ),
+                                ),
+                                const SizedBox(width: 8),
                                 Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -553,8 +546,6 @@ class _DeveloperLetter extends StatelessWidget {
                             ),
                           ),
                         ],
-                      ),
-                    ),
                   ),
                 ),
               ],
@@ -566,178 +557,59 @@ class _DeveloperLetter extends StatelessWidget {
   }
 }
 
-class _FeedbackTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String subtitle;
-  final VoidCallback onTap;
-
-  const _FeedbackTile({
-    required this.icon,
-    required this.label,
-    required this.subtitle,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-        child: Row(
-          children: [
-            // Squircle Icon
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(
-                color: cs.surfaceContainerHigh,
-                borderRadius: BorderRadius.circular(KuberShape.medium),
-                border: Border.all(color: cs.outlineVariant),
-              ),
-              child: Icon(icon, size: 18, color: cs.primary),
-            ),
-            const SizedBox(width: 12),
-            // Text Column
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    label,
-                    style: localeFont(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: cs.onSurface,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle,
-                    style: localeFont(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w400,
-                      color: cs.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            // Chevron
-            Opacity(
-              opacity: 0.6,
-              child: Icon(
-                Icons.chevron_right_rounded,
-                size: 18,
-                color: cs.onSurfaceVariant,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
+/// The bottom buttons: Settings rows in a Settings group.
 class _FeedbackCard extends StatelessWidget {
   const _FeedbackCard();
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
     final lang = Localizations.localeOf(context).languageCode;
+    Future<void> open(String url) =>
+        launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
 
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: cs.surfaceContainer,
-        borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
-        border: Border.all(color: cs.outlineVariant),
-      ),
-      child: Column(
-        children: [
-          _FeedbackTile(
-            icon: Icons.mode_comment_outlined,
-            label: abL10n("Send feedback", lang),
-            subtitle: abL10n("Suggestions, bugs, or just to say hi", lang),
-            onTap: () => context.push('/more/feedback'),
+    return KuberGroup(
+      children: [
+        SettingsTile(
+          icon: Icons.mode_comment_outlined,
+          label: abL10n("Send feedback", lang),
+          subtitle: abL10n("Suggestions, bugs, or just to say hi", lang),
+          trailing: const KuberChevron(),
+          onTap: () => context.push('/more/feedback'),
+        ),
+        SettingsTile(
+          icon: Icons.forum_outlined,
+          label: context.l10n.communityTelegramTitle,
+          subtitle: context.l10n.communityTelegramSubtitle,
+          trailing: const KuberChevron(),
+          onTap: () => open(kKuberTelegramUrl),
+        ),
+        SettingsTile(
+          icon: Icons.star_outline_rounded,
+          label: abL10n("Rate Kuber", lang),
+          subtitle: abL10n("Help others discover the app", lang),
+          trailing: const KuberChevron(),
+          onTap: () => open(
+            'https://play.google.com/store/apps/details?id=com.grs.kuber',
           ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: cs.outlineVariant,
-            indent: 16,
-            endIndent: 16,
+        ),
+        SettingsTile(
+          icon: Icons.history_rounded,
+          label: context.l10n.aboutChangelogTitle,
+          subtitle: context.l10n.aboutChangelogSubtitle,
+          trailing: const KuberChevron(),
+          onTap: () => open(kKuberChangelogUrl),
+        ),
+        // Same entry as Mull's About: the developer's Play Store page.
+        SettingsTile(
+          icon: Icons.apps_rounded,
+          label: abL10n("More apps from the developer", lang),
+          subtitle: abL10n("Everything else on Google Play", lang),
+          trailing: const KuberChevron(),
+          onTap: () => open(
+            'https://play.google.com/store/apps/developer?id=Gautam+Rajeev+Singh',
           ),
-          _FeedbackTile(
-            icon: Icons.forum_outlined,
-            label: context.l10n.communityTelegramTitle,
-            subtitle: context.l10n.communityTelegramSubtitle,
-            onTap: () => launchUrl(Uri.parse(kKuberTelegramUrl),
-                mode: LaunchMode.externalApplication),
-          ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: cs.outlineVariant,
-            indent: 16,
-            endIndent: 16,
-          ),
-          _FeedbackTile(
-            icon: Icons.star_outline_rounded,
-            label: abL10n("Rate Kuber", lang),
-            subtitle: abL10n("Help others discover the app", lang),
-            onTap: () {
-              launchUrl(
-                Uri.parse(
-                  'https://play.google.com/store/apps/details?id=com.grs.kuber',
-                ),
-                mode: LaunchMode.externalApplication,
-              );
-            },
-          ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: cs.outlineVariant,
-            indent: 16,
-            endIndent: 16,
-          ),
-          _FeedbackTile(
-            icon: Icons.history_rounded,
-            label: context.l10n.aboutChangelogTitle,
-            subtitle: context.l10n.aboutChangelogSubtitle,
-            onTap: () => launchUrl(Uri.parse(kKuberChangelogUrl),
-                mode: LaunchMode.externalApplication),
-          ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: cs.outlineVariant,
-            indent: 16,
-            endIndent: 16,
-          ),
-          // Same entry as Mull's About: the developer's Play Store page.
-          _FeedbackTile(
-            icon: Icons.apps_rounded,
-            label: abL10n("More apps from the developer", lang),
-            subtitle: abL10n("Everything else on Google Play", lang),
-            onTap: () {
-              launchUrl(
-                Uri.parse(
-                  'https://play.google.com/store/apps/developer?id=Gautam+Rajeev+Singh',
-                ),
-                mode: LaunchMode.externalApplication,
-              );
-            },
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/l10n_ext.dart';
+import 'kuber_ink_well.dart';
 
 // ---------------------------------------------------------------------------
 // Nav item data
@@ -183,12 +184,16 @@ class KuberNavPill extends StatelessWidget {
 
   /// Width of the pill: border 2, padding 16, items 40 (24 glyph + 8 + 8),
   /// 2 between items; the selected one adds 11 + 8 + label + 14 - 16.
-  static double widthFor(BuildContext context, {required bool withLabel}) {
+  /// With [selected], only that tab's label is measured (only the selected
+  /// tab shows one); otherwise the widest label.
+  static double widthFor(BuildContext context,
+      {required bool withLabel, int? selected}) {
     var w = 2.0 + 16 + kuberNavItems.length * 40 + (kuberNavItems.length - 1) * 2;
     if (!withLabel) return w;
     var label = 0.0;
-    for (final item in kuberNavItems) {
-      final lw = _labelWidth(context, localNavLabel(context, item.label));
+    for (var i = 0; i < kuberNavItems.length; i++) {
+      if (selected != null && i != selected) continue;
+      final lw = _labelWidth(context, localNavLabel(context, kuberNavItems[i].label));
       if (lw > label) label = lw;
     }
     return w + 17 + label;
@@ -412,11 +417,14 @@ class _PillItemState extends State<_PillItem> {
       button: true,
       selected: widget.selected,
       label: widget.label,
-      child: InkWell(
+      child: Listener(
+        onPointerDown: (_) => setState(() => _pressed = true),
+        onPointerUp: (_) => setState(() => _pressed = false),
+        onPointerCancel: (_) => setState(() => _pressed = false),
+        child: KuberInkWell(
         onTap: widget.onTap,
         onLongPress: widget.onLongPress,
-        onHighlightChanged: (v) => setState(() => _pressed = v),
-        customBorder: const StadiumBorder(),
+        borderRadius: KuberShape.fullR,
         child: SizedBox(
           height: 40,
           // Label width 0 -> auto on springDefault (clamped: it never goes
@@ -467,6 +475,7 @@ class _PillItemState extends State<_PillItem> {
               ),
             ),
           ),
+        ),
         ),
       ),
     );
@@ -573,7 +582,7 @@ class KuberNavRail extends StatelessWidget {
                   color: cs.primaryContainer,
                   shape: const StadiumBorder(),
                   clipBehavior: Clip.antiAlias,
-                  child: InkWell(
+                  child: KuberInkWell(
                     onTap: () {
                       KuberHaptics.tick();
                       onAddTapped();
@@ -630,7 +639,7 @@ class _RailItem extends StatelessWidget {
         animationDuration: KuberMotion.of(context, KuberMotion.fxFast),
         shape: const StadiumBorder(),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: KuberInkWell(
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),

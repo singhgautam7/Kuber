@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/locale_font.dart';
+import '../../../shared/widgets/kuber_bar_style.dart';
 import '../../settings/providers/settings_provider.dart';
 
 class BarCompareSeries {
@@ -85,8 +86,12 @@ class ToolBarCompare extends ConsumerWidget {
                                           .toDouble(),
                                   decoration: BoxDecoration(
                                     color: s.color,
-                                    borderRadius: const BorderRadius.vertical(
-                                      top: Radius.circular(KuberShape.medium),
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(KuberBarStyle.radius(
+                                          30,
+                                          (s.values[ci] / safeMax * barAreaHeight)
+                                              .clamp(4, barAreaHeight)
+                                              .toDouble())),
                                     ),
                                   ),
                                 ),

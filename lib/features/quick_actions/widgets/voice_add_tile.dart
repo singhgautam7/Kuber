@@ -7,6 +7,7 @@ import '../../../core/motion/motion.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/l10n_ext.dart';
 import '../../transactions/providers/add_txn_prefs.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 /// Voice add in the + menu (v71.E1): always there, full width, outside the
 /// configurable slots. primaryContainer, 28 dp corners, 80 dp min, a 52 dp mic
@@ -84,7 +85,7 @@ class _VoiceAddTileState extends ConsumerState<VoiceAddTile>
             ),
           ),
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: widget.onTap,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 80),

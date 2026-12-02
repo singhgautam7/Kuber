@@ -24,6 +24,7 @@ import '../../../core/utils/prefs_keys.dart';
 import '../../../shared/widgets/kuber_info_bottom_sheet.dart';
 import '../../settings/providers/info_provider.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class BudgetsScreen extends ConsumerStatefulWidget {
   const BudgetsScreen({super.key});
@@ -222,7 +223,7 @@ class BudgetCard extends ConsumerWidget {
 
     // Board 3.18 row: tile, name (+ status pill), "₹x of ₹y", percentage in
     // the status colour, wavy bar, the existing caps footer.
-    final row = InkWell(
+    final row = KuberInkWell.row(
       onTap: (isExpired || category == null)
           ? null
           : () {

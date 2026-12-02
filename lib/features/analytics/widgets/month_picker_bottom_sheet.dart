@@ -1,8 +1,10 @@
 import 'package:kuber/core/utils/locale_font.dart';
+import '../../../core/motion/pressable.dart';
 import 'package:kuber/core/theme/app_theme.dart';
 import 'package:kuber/core/utils/l10n_ext.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class MonthPickerBottomSheet extends StatefulWidget {
   final DateTime initialDate;
@@ -129,31 +131,34 @@ class _MonthPickerBottomSheetState extends State<MonthPickerBottomSheet> {
                   widget.initialDate.year == _selectedYear &&
                   widget.initialDate.month == month;
 
-              return GestureDetector(
-                onTap: () {
-                  widget.onMonthSelected(date);
-                  Navigator.pop(context);
-                },
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? cs.primary.withValues(alpha: 0.1)
-                        : cs.surfaceContainerHigh,
-                    borderRadius: BorderRadius.circular(
-                      KuberShape.largeIncreased,
-                    ),
-                    border: isSelected
-                        ? Border.all(color: cs.primary, width: 2)
-                        : null,
+              return Material(
+                color: isSelected
+                    ? cs.primary.withValues(alpha: 0.1)
+                    : cs.surfaceContainerHigh,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(
+                    KuberShape.largeIncreased,
                   ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    DateFormat('MMM').format(date).toUpperCase(),
-                    style: localeFont(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: isSelected ? cs.primary : cs.onSurfaceVariant,
-                      letterSpacing: 1,
+                  side: isSelected
+                      ? BorderSide(color: cs.primary, width: 2)
+                      : BorderSide.none,
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: KuberInkWell(
+                  press: PressKind.card,
+                  onTap: () {
+                    widget.onMonthSelected(date);
+                    Navigator.pop(context);
+                  },
+                  child: Center(
+                    child: Text(
+                      DateFormat('MMM').format(date).toUpperCase(),
+                      style: localeFont(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: isSelected ? cs.primary : cs.onSurfaceVariant,
+                        letterSpacing: 1,
+                      ),
                     ),
                   ),
                 ),

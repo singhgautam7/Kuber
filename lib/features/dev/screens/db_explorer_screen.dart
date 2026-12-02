@@ -39,6 +39,7 @@ import '../../kuber_cards/data/card_vault_meta.dart';
 import '../../pro/data/user_entitlement.dart';
 import '../../search/data/recent_search.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class CollectionMeta {
   final String name;
@@ -230,7 +231,7 @@ class _CollectionCardState extends State<_CollectionCard> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final tt = Theme.of(context).textTheme;
-    return InkWell(
+    return KuberInkWell.row(
       onTap: () =>
           context.push('/more/dev-tools/db-explorer/${widget.meta.name}'),
       child: Padding(

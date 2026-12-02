@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/locale_font.dart';
 import '../../../shared/widgets/kuber_app_bar.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 import '../../../shared/widgets/kuber_skeleton.dart';
 import '../../pro/settings/kuber_pro_settings_section.dart';
 import '../../pro/paywall/pro_state.dart';
@@ -176,7 +177,7 @@ class _RowCard extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: KuberInkWell.row(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),

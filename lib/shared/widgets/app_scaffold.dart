@@ -16,6 +16,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/utils/breakpoints.dart';
 import 'kuber_nav_bar.dart';
 import 'kuber_shape_loader.dart';
+import 'kuber_ink_well.dart';
 
 final currentShellTabIndexProvider = StateProvider<int>((ref) => 0);
 
@@ -483,10 +484,13 @@ class _ModernNavBarState extends State<_ModernNavBar> {
               child: LayoutBuilder(
                 builder: (context, c) {
                   const fabAndGap = 56.0 + 10;
-                  final labels =
-                      KuberNavPill.widthFor(context, withLabel: true) +
+                  // Only the selected tab carries a label, so measure that
+                  // one; up to 6 % over is absorbed by the scale-down below
+                  // (a 360 dp phone needs ~4 dp more for "Analytics").
+                  final labels = KuberNavPill.widthFor(context,
+                              withLabel: true, selected: widget.currentIndex) +
                           fabAndGap <=
-                      c.maxWidth;
+                      c.maxWidth * 1.06;
                   return Center(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
@@ -633,8 +637,9 @@ class _NavBarItemState extends State<_NavBarItem>
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return KuberInkWell(
+      material: true,
+      borderRadius: KuberShape.largeR,
       onTap: () {
         if (!widget.isSelected) KuberHaptics.tick();
         widget.onTap();

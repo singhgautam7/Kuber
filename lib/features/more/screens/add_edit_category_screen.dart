@@ -25,6 +25,7 @@ import '../../categories/data/category.dart';
 import '../../categories/data/category_group.dart';
 import '../../categories/providers/category_provider.dart';
 import '../../../shared/widgets/kuber_shape_loader.dart';
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 // From the pickers-and-setup pass:
 
@@ -112,6 +113,7 @@ class _AddEditCategoryScreenState extends ConsumerState<AddEditCategoryScreen> {
             ? context.l10n.editCategory
             : context.l10n.newCategory,
       ),
+        // tap-exempt: dismiss
         body: Builder(builder: (context) => GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         behavior: HitTestBehavior.opaque,
@@ -591,14 +593,15 @@ class _GroupPickerSheetState extends ConsumerState<_GroupPickerSheet> {
     required bool isSelected,
   }) {
     final cs = Theme.of(context).colorScheme;
-    return InkWell(
+    return Material(
+      color: isSelected ? cs.primary.withValues(alpha: 0.1) : Colors.transparent,
+      child: KuberInkWell(
       onTap: () {
         widget.onSelected(id);
         Navigator.pop(context);
       },
-      child: Container(
+      child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-        color: isSelected ? cs.primary.withValues(alpha: 0.1) : null,
         child: Row(
           children: [
             Expanded(
@@ -615,6 +618,7 @@ class _GroupPickerSheetState extends ConsumerState<_GroupPickerSheet> {
               Icon(Icons.check_circle_rounded, color: cs.primary, size: 20),
           ],
         ),
+      ),
       ),
     );
   }

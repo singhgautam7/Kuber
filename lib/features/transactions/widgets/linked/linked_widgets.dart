@@ -11,6 +11,7 @@ import '../../../../shared/widgets/sheet_button_section.dart';
 import '../../../why_kuber/widgets/why_kuber_stage.dart' show DashedRRectPainter;
 import '../../helpers/transaction_display.dart';
 import 'linked_source.dart';
+import '../../../../shared/widgets/kuber_ink_well.dart';
 
 IconData linkedKindIcon(LinkedKind k) => switch (k) {
       LinkedKind.loan => Icons.home_work_rounded,
@@ -154,7 +155,7 @@ class LockedField extends StatelessWidget {
           color: cs.surfaceContainerLow,
           borderRadius: KuberShape.largeR,
           clipBehavior: Clip.antiAlias,
-          child: InkWell(
+          child: KuberInkWell(
             onTap: onTap,
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 56),

@@ -99,11 +99,29 @@ void main() {
 
     test('10,000 keystrokes over 500 rows stay far under a frame each', () {
       final all = items(MoreSearchData(accounts: [for (var i = 0; i < 500; i++) account('Account $i')]));
-      final sw = Stopwatch()..start();
-      for (var i = 0; i < 10000; i++) {
-        MoreSearchItems.match(all, 'acc');
+      // The matcher as it was before v7.1.1 (title only), for the comparison.
+      Map<MoreSearchKind, List<MoreSearchItem>> oldMatch(String query) {
+        final q = query.trim().toLowerCase();
+        final out = <MoreSearchKind, List<MoreSearchItem>>{};
+        for (final i in all) {
+          if (i.lower.contains(q)) (out[i.kind] ??= []).add(i);
+        }
+        return out;
       }
-      expect(sw.elapsedMicroseconds / 10000, lessThan(1000));
+
+      double bench(void Function() f) {
+        final sw = Stopwatch()..start();
+        for (var i = 0; i < 10000; i++) {
+          f();
+        }
+        return sw.elapsedMicroseconds / 10000;
+      }
+
+      final before = bench(() => oldMatch('acc'));
+      final after = bench(() => MoreSearchItems.match(all, 'acc'));
+      // ignore: avoid_print
+      print('MICROBENCH 500 rows, us/keystroke: before ${before.toStringAsFixed(2)}, after ${after.toStringAsFixed(2)}');
+      expect(after, lessThan(1000));
     });
   });
 
@@ -129,7 +147,8 @@ void main() {
       }
     });
 
-    test('note text', () {
+    test('note text, unless it was indexed (Notes without a lock)', () {
+      // The screen indexes text only when Notes has no lock; none given here.
       for (final q in ['secret', 'hunter2', 'password']) {
         expect(MoreSearchItems.match(everything(), q), isEmpty, reason: q);
       }

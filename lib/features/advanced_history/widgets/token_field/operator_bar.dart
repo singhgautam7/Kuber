@@ -146,6 +146,7 @@ class _OpButtonState extends State<_OpButton> {
       label: widget.semantics,
       excludeSemantics: true,
       onTap: widget.enabled ? widget.onTap : null,
+      // tap-exempt: pin pad
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: widget.enabled ? (_) => setState(() => _down = true) : null,

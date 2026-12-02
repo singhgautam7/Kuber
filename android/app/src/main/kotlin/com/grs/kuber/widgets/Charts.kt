@@ -25,14 +25,14 @@ object Charts {
         val max = (values.maxOrNull() ?: 0.0).takeIf { it > 0 } ?: 1.0
         val n = values.size
         val bw = (b.width - gapPx * (n - 1)) / n
-        val rTop = bw.coerceAtMost(hPx.toFloat()) * 0.25f
+        val maxR = 4f * android.content.res.Resources.getSystem().displayMetrics.density
         for (i in 0 until n) {
             val h = (values[i] / max * b.height).toFloat().coerceAtLeast(b.height * 0.06f)
             val x = i * (bw + gapPx)
             val r = RectF(x, b.height - h, x + bw, b.height.toFloat())
-            c.drawRoundRect(r, rTop, rTop, paint(if (i == highlight) hi else lo))
-            // Square the bottom corners.
-            c.drawRect(RectF(x, b.height - rTop.coerceAtMost(h), x + bw, b.height.toFloat()), paint(if (i == highlight) hi else lo))
+            // Same rule as KuberBarStyle: min(4dp, quarter width, half height), all corners.
+            val rad = minOf(maxR, bw * 0.25f, h / 2f).coerceAtLeast(0f)
+            c.drawRoundRect(r, rad, rad, paint(if (i == highlight) hi else lo))
         }
         return b
     }

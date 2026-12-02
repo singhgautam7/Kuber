@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/kuber_bottom_sheet.dart';
 import 'settings_widgets.dart' show SquircleIcon;
+import '../../../shared/widgets/kuber_ink_well.dart';
 
 class SettingsChoice<T> {
   final T value;
@@ -49,13 +50,14 @@ class SettingsChoiceSheet<T> extends StatelessWidget {
           final isSel = c.value == selectedValue;
           return Padding(
             padding: const EdgeInsets.only(bottom: KuberSpace.xs),
-            child: InkWell(
+            child: KuberInkWell(
+              material: true,
               borderRadius: BorderRadius.circular(KuberShape.largeIncreased),
               onTap: () {
                 onSelected(c.value);
                 Navigator.of(context).pop();
               },
-              child: Container(
+              child: Ink(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
                   color: isSel

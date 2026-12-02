@@ -26,13 +26,16 @@ import '../widgets/saved/ah_saved_sheet.dart';
 /// Advanced History. Free users only ever see the Pro gate page and no query
 /// provider is watched for them.
 class AdvancedHistoryScreen extends ConsumerWidget {
-  const AdvancedHistoryScreen({super.key});
+  /// A saved view to open with (More search): applied once, as the Saved
+  /// views sheet does.
+  final int? savedId;
+  const AdvancedHistoryScreen({super.key, this.savedId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final hasAccess =
         ref.watch(kuberProStateProvider.select((s) => s.hasProAccess));
-    return hasAccess ? const AhPage() : const AhGatePage();
+    return hasAccess ? AhPage(savedId: savedId) : const AhGatePage();
   }
 }
 
@@ -183,7 +186,8 @@ class AhGatePage extends StatelessWidget {
 /// the start screen or the dashboard. On the dashboard the action row pins
 /// under the status bar and folds into one compact row as the page scrolls.
 class AhPage extends ConsumerStatefulWidget {
-  const AhPage({super.key});
+  final int? savedId;
+  const AhPage({super.key, this.savedId});
 
   @override
   ConsumerState<AhPage> createState() => _AhPageState();
@@ -194,6 +198,14 @@ class _AhPageState extends ConsumerState<AhPage> {
   void initState() {
     super.initState();
     AhViewNotifier.pageOpened(this);
+    final id = widget.savedId;
+    if (id != null) _applySaved(id);
+  }
+
+  Future<void> _applySaved(int id) async {
+    final all = await ref.read(savedFiltersProvider.future);
+    final f = all.where((v) => v.id == id).firstOrNull;
+    if (f != null && mounted) ref.read(ahViewProvider.notifier).applySaved(f);
   }
 
   @override
