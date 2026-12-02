@@ -25,6 +25,10 @@ import 'package:kuber/features/more/screens/more_search_screen.dart';
 import 'package:kuber/features/onboarding/screens/onboarding_flow.dart';
 import 'package:kuber/features/sms_import/screens/sms_import_screen.dart';
 import 'package:kuber/features/transactions/data/transaction.dart';
+import 'package:kuber/features/transactions/screens/add_transaction_screen.dart';
+import 'package:kuber/features/transactions/widgets/category_picker_sheet.dart';
+import 'package:kuber/features/tutorial/models/tutorial_step_keys.dart';
+import 'package:kuber/shared/widgets/kuber_ink_well.dart';
 import 'package:kuber/shared/widgets/kuber_list.dart';
 import 'package:kuber/shared/widgets/kuber_search_pill.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -341,6 +345,42 @@ void main() {
       await pop();
     });
     await prefs.setBool(PrefsKeys.onboarded, true);
+
+    // 7. Category picker open from Add Transaction (5 opens): the frames
+    // while the sheet builds and animates in. Cells = category tiles built.
+    await section('category_picker_open', () async {
+      router.push<void>('/add-transaction').ignore();
+      await pumpUntil(t, find.byType(AddTransactionScreen));
+      await settle(t, const Duration(seconds: 1));
+      final maxes = <double>[], sums = <double>[], janks = <int>[];
+      var cells = 0;
+      for (var i = 0; i < 10; i++) {
+        final timings = <FrameTiming>[];
+        void cb(List<FrameTiming> l) => timings.addAll(l);
+        SchedulerBinding.instance.addTimingsCallback(cb);
+        await t.tap(find.byKey(TutorialStepKeys.categoryPicker));
+        await pumpUntil(t, find.byType(CategoryPickerSheet));
+        await settle(t, const Duration(milliseconds: 1500)); // anim + timing batch
+        SchedulerBinding.instance.removeTimingsCallback(cb);
+        cells = find.descendant(of: find.byType(CategoryPickerSheet), matching: find.byType(KuberInkWell), skipOffstage: false).evaluate().length;
+        final build = timings.map((f) => f.buildDuration.inMicroseconds / 1000).toList();
+        maxes.add(build.isEmpty ? 0 : build.reduce(max));
+        sums.add(build.fold(0.0, (a, b) => a + b));
+        janks.add(timings.where((f) => f.totalSpan.inMicroseconds > 16700).length);
+        Navigator.of(t.element(find.byType(CategoryPickerSheet))).pop();
+        await settle(t, const Duration(milliseconds: 800));
+      }
+      report['category_picker_open'] = {
+        'cells': cells,
+        'buildMaxMs': maxes,
+        'buildMaxMedianMs': median(maxes),
+        'buildSumMs': sums,
+        'buildSumMedianMs': median(sums),
+        'jank>16.7': janks,
+      };
+      debugPrint('KUBER_PERF category_picker_open ${report['category_picker_open']}');
+      await pop();
+    });
 
     binding.reportData = report;
     debugPrint('KUBER_PERF ${report.toString()}');
